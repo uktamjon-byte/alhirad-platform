@@ -1,0 +1,214 @@
+# Product Overview — Education Platform
+
+This document captures the complete product vision as described by stakeholders, across both the admin panel (current implementation phase) and the student interface (future phase). Every item is tagged with its current status so that nothing is lost or silently upgraded into a confirmed requirement:
+
+- **Confirmed** — explicitly established requirement.
+- **Partially defined** — the feature itself is established, but important details are missing.
+- **TODO** — requires discussion/clarification before it can be implemented.
+- **Future** — outside the current (admin-panel) implementation phase.
+
+See [product-scope.md](./product-scope.md) for the current-phase vs. future-phase boundary and the architectural constraints this creates for the admin panel.
+
+---
+
+## A. Authorization and Authentication
+
+**Confirmed**
+- Authorization page has two tabs: (1) Teachers and administrators, (2) Students.
+- Email + password login.
+- JWT-based authentication.
+- Separate experiences for staff and students.
+- Staff accounts (teachers, administrators, top management) require email activation before login.
+- During staff registration, an activation code is sent by email; after successful activation, the account's activation status becomes `true`.
+- Post-authentication routing is determined by authenticated role/permissions, not by any client-side signal:
+  - Administrators, main administrators, teachers, top management → admin dashboard.
+  - Students → student interface (future).
+
+**Partially defined — Operating system detection**
+- Original product idea: detect the user's OS and default to an authorization experience — Windows/macOS → staff tab, other OS → student tab.
+- This is a **proposed convenience UX mechanism only**, never a security or authorization mechanism. Actual access must always be determined by authenticated identity and server-provided roles/permissions. A student may use Windows; a teacher may use another OS.
+- Recommendation carried into scope: provide a manual portal-selection control so a user can override the OS-based default when it guesses wrong.
+
+**TODO / Unresolved**
+- Whether students authenticate with email/password, username/password, or another method.
+- Whether students can self-register or must be created by administrators.
+- Password reset functionality for all user types.
+- Exact activation-code workflow and expiration rules.
+
+---
+
+## B. Admin Panel Functionality
+
+### 1. Dashboard
+**Partially defined** — A dashboard page exists for authorized staff users. Its widgets, statistics, and charts are **TODO** (not yet defined).
+
+### 2. Roles and Permissions
+**Confirmed**
+- Supported roles: Admin, Main admin, Administrator, Teacher, Student.
+- Role-based **and** permission-based access control.
+- Initial roles and permissions are predefined and seeded during deployment; the backend maintains a static default definition (backend seed implementation itself is out of scope for this documentation — only frontend requirements/behavior are documented here).
+
+**Future**
+- Adding/updating roles, editing role information.
+- Adding/updating permissions, assigning permissions to roles.
+
+**TODO**
+- Whether deletion of roles and permissions should be supported is unresolved.
+
+### 3. User Management
+**Confirmed**
+- Separate management pages: Users/Agents (administrators, main administrators, top management), Teachers, Students.
+- Each page supports appropriate CRUD operations.
+- Individual user profiles; users can view and edit permitted profile information.
+- Different roles may have different editable fields and permissions — do not assume every user can edit every field.
+
+**Partially defined**
+- Whether Users/Agents, Teachers, and Students share one underlying `User` model at the data level has not been finalized (noted for awareness; does not block the three separate management pages at the UI level).
+
+**TODO**
+- Password reset functionality for all user types.
+
+### 4. Library
+**Confirmed**
+- Centralized educational library (books, presentations, PDFs, other documents/resources).
+- Admin-side: upload, view, download, remove files; manage available resources.
+- Students have **read-only** access (future interface).
+
+### 5. Themes
+**Confirmed**
+- Educational themes, each with a description and explanation.
+- Create themes manually; generate descriptions using AI; edit descriptions manually.
+- Review and approve/reject AI-generated content.
+- Teachers can review themes.
+- Approved themes become available for use in lessons.
+
+**TODO**
+- Exact approval workflow and which roles are responsible for approval.
+
+### 6. Groups
+**Confirmed**
+- Create, view, edit groups.
+- Delete groups, subject to permissions.
+- Add students while creating a group, or to an existing group.
+- Manage group membership.
+
+### 7. Levels
+**Confirmed**
+- Educational levels with full CRUD functionality.
+- Initial levels may be introduced through deployment seeds.
+
+**TODO**
+- The exact initial levels and their relationship with themes, tasks, and lessons.
+
+### 8. Notifications
+**Confirmed (initial use case)**
+- Teacher assigns homework to a student → student receives a notification in the student interface.
+
+**TODO / Future**
+- Additional notification types may be introduced later — not to be invented ahead of time.
+
+### 9. Task Management and AI Generation
+**Confirmed**
+- Tasks can be generated by AI or created manually.
+- Initial task types:
+  1. **Multiple-choice question** — four answer options, exactly one correct answer.
+  2. **Picture description** — student receives an image and writes a description.
+  3. **Essay** — student writes an essay in response to a prompt.
+- Create, view, edit tasks; delete tasks subject to permissions.
+- Review and approve/reject tasks; approved tasks become available for lessons.
+
+**TODO**
+- Tasks should be unique according to their theme and level — but the exact definition of "unique" (unique prompts? unique content? no repeated combinations?) is unresolved; do not assume.
+- The task approval workflow and which roles can approve tasks.
+
+### 10. Preferences
+**Confirmed**
+- Light and dark UI themes.
+- Multiple interface languages.
+- The selected language also influences AI-generated tasks and AI feedback shown to students (not just UI chrome).
+
+**TODO**
+- Whether language preference is account-specific or device-specific.
+- Whether UI theme preference is account-specific or device-specific.
+- How preferences behave across multiple devices.
+
+### 11. AI Dashboard
+**Partially defined**
+- Eventually should support: selecting AI models used by the application, viewing model usage information, monitoring token consumption, displaying relevant AI usage statistics.
+
+**TODO**
+- Model-provider configuration, permissions, and exact dashboard content are not yet defined.
+
+### 12. Teacher Ratings
+**Confirmed**
+- Students can rate their teachers; ratings must be anonymous.
+- Top management can review ratings for individual teachers.
+- Ordinary teachers must **not** have access to information that identifies individual reviewers.
+
+**TODO**
+- Rating scale, criteria, and reporting format.
+
+### 13. Attendance
+**Partially defined**
+- Teachers can define student attendance after a lesson starts.
+
+**TODO**
+- Exact attendance workflow, statuses, and relationship with lessons.
+
+### 14. Progress and Teacher Performance
+**Future / Unconfirmed**
+- Potential functionality: student progress tracking, teacher progress/performance tracking, student feedback and reviews, attendance-based indicators.
+- Whether this functionality will be included in the product at all is **not yet decided** — must not be treated as a confirmed MVP requirement.
+
+### 15. Parent Communication
+**Future**
+- Platform may eventually communicate with parents through a Telegram bot: student progress, attendance, other relevant student information, recommendations for parents.
+- Requires clarification; not yet specified beyond this idea.
+
+### 16. Accounting
+**Documentation dependency — blocked**
+- Expected to be specified in `functional_requirement_education_platform.pdf`, section "10. Бухгалтерский и финансовый учёт".
+- **This PDF was searched for in the repository and is not present.** Accounting requirements cannot be specified until this document is provided. No accounting functionality has been invented here.
+
+### 17. Lessons
+**Partially defined**
+- Expected to include: starting a lesson, assigning AI-generated tasks, providing AI feedback, viewing lesson history, monitoring student progress.
+
+**TODO — blocked on the same missing PDF**
+- The complete lesson workflow and progression rules require the functional requirements PDF referenced above, which is not present in the repository. No lesson states, progression rules, or assessment workflows have been invented here.
+
+---
+
+## C. Student Interface — Future Scope
+
+Everything in this section is **Future** — part of the overall product vision, but not the current implementation target.
+
+### C.1 Student Profile
+Students can view and edit permitted profile information.
+
+### C.2 Notifications
+Students can see tasks assigned by their teachers through notifications in the header.
+
+### C.3 Preferences
+Students can switch between supported interface languages and light/dark themes.
+
+### C.4 Active Lessons
+Students can view all active lessons they are currently attending. A student may participate in multiple subjects simultaneously (e.g. English, JavaScript programming), each represented as a separate lesson.
+
+### C.5 Library
+Students can browse and view available educational resources, read-only.
+
+### C.6 Assigned Tasks
+Students can view tasks assigned to them, grouped/organized by the relevant lesson.
+
+### C.7 Progress and Recommendations
+Students can view their own progress, task-related feedback, and recommendations for improving performance.
+
+### C.8 Lessons
+**TODO — blocked on the same missing PDF.** The complete student lesson experience and progression workflow must be clarified using the functional requirements PDF; no workflow has been invented here.
+
+---
+
+## Outstanding Documentation Dependency
+
+`functional_requirement_education_platform.pdf` is referenced by the source requirements (for Accounting §16 and Lessons §17/C.8) but **does not exist in this repository**. Until it is provided, Accounting cannot be specified at all, and the Lessons workflow (both admin-side and student-side) remains only partially defined.
