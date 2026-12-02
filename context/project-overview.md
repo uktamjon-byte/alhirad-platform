@@ -4,7 +4,7 @@ This is the condensed, structured entry point into the product. The full feature
 
 ## Product overview and the problem it solves
 
-An education-platform product for a learning center, consisting of:
+**alhirad AI** is an education-platform product for a learning center, consisting of:
 - An **admin panel** (current implementation phase) used by administrators, main administrators, teachers, and top management to run the center's operations: staff/student accounts, groups, educational content, and content-approval workflows.
 - A **student interface** (future phase) where students attend lessons, receive AI-generated tasks and feedback, and track their own progress.
 
@@ -39,7 +39,7 @@ The problem it solves: give a learning center a single system to manage staff an
 | Themes | Confirmed (workflow details TODO) | §B.5 |
 | Groups | Confirmed | §B.6 |
 | Levels | Confirmed (relationships TODO) | §B.7 |
-| Notifications | Confirmed (one use case only) | §B.8 |
+| Notifications | Confirmed (one student-facing use case); staff notifications out of scope for the MVP shell | §B.8 |
 | Task Management & AI Generation | Confirmed (uniqueness/approval TODO) | §B.9 |
 | Preferences (light/dark, language) | Confirmed (scoping TODO) | §B.10 |
 | AI Dashboard | Partially defined | §B.11 |

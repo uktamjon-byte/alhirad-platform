@@ -1,0 +1,4 @@
+// Lets a long breadcrumb shorten with an ellipsis instead of widening the page.
+.page-header-heading {
+  min-inline-size: 0;
+}

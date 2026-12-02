@@ -1,0 +1,51 @@
+@import '../../../styles/tokens/sass-context';
+
+.shell-skip-link:focus {
+  position: fixed;
+  z-index: $zindex-tooltip;
+  inset-block-start: $spacer;
+  inset-inline-start: $spacer;
+}
+
+.shell {
+  min-block-size: 100vh;
+}
+
+.shell-sidebar {
+  position: fixed;
+  z-index: $zindex-fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  overflow: hidden;
+  inline-size: $app-sidebar-width;
+  border-inline-end: var(--bs-border-width) solid var(--bs-border-color);
+  @include transition(inline-size $app-transition-fast $app-transition-easing);
+}
+
+.shell-sidebar-rail {
+  inline-size: $app-sidebar-rail-width;
+}
+
+// Hover can't reveal the rail on touch devices, so the first tap does.
+.shell-tap-target {
+  position: absolute;
+  inset: 0;
+  display: none;
+  border: 0;
+  background: none;
+
+  @media (hover: none) {
+    display: block;
+  }
+}
+
+@include media-breakpoint-up(xl) {
+  .shell-page {
+    padding-inline-start: $app-sidebar-width;
+    @include transition(padding-inline-start $app-transition-fast $app-transition-easing);
+  }
+
+  .shell-collapsed .shell-page {
+    padding-inline-start: $app-sidebar-rail-width;
+  }
+}

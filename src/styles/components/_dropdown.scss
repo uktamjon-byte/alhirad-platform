@@ -1,0 +1,32 @@
+// Menus stay in layout and hide with visibility, so closing can fade. Hidden visibility keeps closed
+// items out of the tab order. This needs a stable position, so dropdowns use display="static":
+// Popper's styles are removed the moment a menu closes, which would make it jump.
+.dropdown-menu {
+  --bs-dropdown-item-border-radius: #{$border-radius-sm};
+
+  display: block;
+  box-shadow: var(--bs-box-shadow);
+  opacity: 0;
+  translate: 0 (-$app-dropdown-shift);
+  visibility: hidden;
+  @include transition(
+    opacity $app-transition-fast $app-transition-easing,
+    translate $app-transition-fast $app-transition-easing,
+    visibility $app-transition-fast
+  );
+
+  &.show {
+    opacity: 1;
+    translate: 0;
+    visibility: visible;
+  }
+}
+
+.dropdown-item {
+  @include transition($nav-link-transition);
+
+  &:focus-visible {
+    outline: ($border-width * 2) solid currentcolor;
+    outline-offset: -($border-width * 2);
+  }
+}

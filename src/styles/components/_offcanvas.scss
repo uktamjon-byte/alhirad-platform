@@ -1,0 +1,4 @@
+// Global because ng-bootstrap renders the panel outside the shell's component styles.
+.offcanvas.app-sidebar-offcanvas {
+  --bs-offcanvas-width: #{$app-sidebar-width};
+}

@@ -1,0 +1,75 @@
+import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import {
+  IsActiveMatchOptions,
+  NavigationEnd,
+  Router,
+  RouterLink,
+  RouterLinkActive
+} from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { filter } from 'rxjs';
+
+import { Logo } from '../../shared/ui/logo/logo';
+import { NavGroup, NavItem, navigation } from '../navigation';
+
+const activeMatch: IsActiveMatchOptions = {
+  paths: 'subset',
+  queryParams: 'ignored',
+  fragment: 'ignored',
+  matrixParams: 'ignored'
+};
+
+@Component({
+  selector: 'app-sidebar',
+  imports: [Logo, RouterLink, RouterLinkActive, TranslocoPipe],
+  templateUrl: './sidebar.html',
+  styleUrl: './sidebar.scss'
+})
+export class Sidebar {
+  private readonly router = inject(Router);
+  private readonly navigationEnd = toSignal(
+    this.router.events.pipe(filter((event) => event instanceof NavigationEnd))
+  );
+  private readonly openGroups = signal<ReadonlySet<string>>(new Set());
+
+  readonly collapsed = input(false);
+  readonly rail = input(false);
+  readonly offcanvas = input(false);
+  readonly toggleCollapse = output<void>();
+  readonly closeRequest = output<void>();
+  readonly navigated = output<void>();
+
+  protected readonly sections = navigation;
+  protected readonly activeGroup = computed(() => {
+    this.navigationEnd();
+    return navigation
+      .flatMap((section) => section.items)
+      .find((item) =>
+        item.children?.some((child) => this.router.isActive(child.route, activeMatch))
+      )?.label;
+  });
+
+  constructor() {
+    effect(() => {
+      const group = this.activeGroup();
+      if (group) {
+        this.openGroups.update((open) => new Set(open).add(group));
+      }
+    });
+  }
+
+  protected isOpen(item: NavItem): boolean {
+    return this.openGroups().has(item.label);
+  }
+
+  protected toggleGroup(group: NavGroup): void {
+    this.openGroups.update((open) => {
+      const next = new Set(open);
+      if (!next.delete(group.label)) {
+        next.add(group.label);
+      }
+      return next;
+    });
+  }
+}

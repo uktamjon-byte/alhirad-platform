@@ -1,5 +1,7 @@
 # Product Overview — Education Platform
 
+The current product name is **alhirad AI**.
+
 This document captures the complete product vision as described by stakeholders, across both the admin panel (current implementation phase) and the student interface (future phase). Every item is tagged with its current status so that nothing is lost or silently upgraded into a confirmed requirement:
 
 - **Confirmed** — explicitly established requirement.
@@ -106,6 +108,7 @@ See [product-scope.md](./product-scope.md) for the current-phase vs. future-phas
 
 **TODO / Future**
 - Additional notification types may be introduced later — not to be invented ahead of time.
+- Staff notifications are out of scope for the MVP admin shell (decided 2026-11-05). The shell must stay extensible so they can be added later.
 
 ### 9. Task Management and AI Generation
 **Confirmed**
@@ -124,12 +127,12 @@ See [product-scope.md](./product-scope.md) for the current-phase vs. future-phas
 ### 10. Preferences
 **Confirmed**
 - Light and dark UI themes.
-- Multiple interface languages.
+- Multiple interface languages: English, Russian, Tajik, and Uzbek (Cyrillic script).
 - The selected language also influences AI-generated tasks and AI feedback shown to students (not just UI chrome).
 
 **TODO**
-- Whether language preference is account-specific or device-specific.
-- Whether UI theme preference is account-specific or device-specific.
+- Whether language preference is account-specific or device-specific. Interim since 2026-11-06: saved per browser.
+- Whether UI theme preference is account-specific or device-specific. Interim since 2026-11-06: saved per browser.
 - How preferences behave across multiple devices.
 
 ### 11. AI Dashboard

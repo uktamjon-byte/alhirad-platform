@@ -1,0 +1,13 @@
+:root,
+[data-bs-theme='light'] {
+  --app-paper-bg: #{$app-paper-bg};
+  --app-logo-color: #{$app-logo-color};
+}
+
+[data-bs-theme='dark'] {
+  --app-paper-bg: #{$app-paper-bg-dark};
+  --app-logo-color: #{$app-logo-color-dark};
+  --bs-box-shadow-sm: #{$app-box-shadow-sm-dark};
+  --bs-box-shadow: #{$app-box-shadow-dark};
+  --bs-box-shadow-lg: #{$app-box-shadow-lg-dark};
+}

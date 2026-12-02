@@ -1,0 +1,58 @@
+{
+  "nav": {
+    "dashboard": "Панель управления",
+    "management": "Управление",
+    "users": "Пользователи",
+    "usersAgents": "Пользователи / Агенты",
+    "teachers": "Преподаватели",
+    "students": "Студенты",
+    "groups": "Группы",
+    "attendance": "Посещаемость",
+    "education": "Обучение",
+    "themes": "Темы",
+    "levels": "Уровни",
+    "tasks": "Задания",
+    "library": "Библиотека",
+    "insights": "Аналитика",
+    "teacherRatings": "Рейтинг преподавателей",
+    "aiDashboard": "Панель ИИ",
+    "profile": "Мой профиль"
+  },
+  "actions": {
+    "addUser": "Добавить пользователя",
+    "addTeacher": "Добавить преподавателя",
+    "addStudent": "Добавить студента",
+    "createGroup": "Создать группу",
+    "createTheme": "Создать тему",
+    "addLevel": "Добавить уровень",
+    "createTask": "Создать задание",
+    "generateWithAi": "Сгенерировать с помощью ИИ",
+    "uploadFile": "Загрузить файл"
+  },
+  "shell": {
+    "skipToContent": "Перейти к содержимому",
+    "mainNavigation": "Основная навигация",
+    "breadcrumb": "Навигационная цепочка",
+    "openMenu": "Открыть меню",
+    "closeMenu": "Закрыть меню",
+    "expandSidebar": "Развернуть боковую панель",
+    "collapseSidebar": "Свернуть боковую панель",
+    "language": "Язык",
+    "switchToLight": "Включить светлую тему",
+    "switchToDark": "Включить тёмную тему",
+    "greetingMorning": "Доброе утро, {{name}}",
+    "greetingAfternoon": "Добрый день, {{name}}",
+    "greetingEvening": "Добрый вечер, {{name}}",
+    "userMenu": "Меню пользователя",
+    "logOut": "Выйти",
+    "placeholder": "Эта страница пока является заглушкой."
+  },
+  "status": {
+    "notFoundTitle": "Страница не найдена",
+    "notFoundMessage": "Открытый вами адрес не соответствует ни одной странице.",
+    "goHome": "Перейти на главную"
+  },
+  "roles": {
+    "administrator": "Администратор"
+  }
+}

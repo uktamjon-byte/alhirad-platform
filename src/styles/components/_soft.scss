@@ -1,0 +1,25 @@
+$app-soft-colors: primary, secondary, success, info, warning, danger;
+
+@each $color in $app-soft-colors {
+  .bg-label-#{$color} {
+    background-color: var(--bs-#{$color}-bg-subtle);
+    color: var(--bs-#{$color}-text-emphasis);
+  }
+
+  // Hover keeps the fill and text, because a stronger tint would drop below AA contrast.
+  .btn-label-#{$color} {
+    --bs-btn-color: var(--bs-#{$color}-text-emphasis);
+    --bs-btn-bg: var(--bs-#{$color}-bg-subtle);
+    --bs-btn-border-color: var(--bs-#{$color}-bg-subtle);
+    --bs-btn-hover-color: var(--bs-#{$color}-text-emphasis);
+    --bs-btn-hover-bg: var(--bs-#{$color}-bg-subtle);
+    --bs-btn-hover-border-color: var(--bs-#{$color}-text-emphasis);
+    --bs-btn-active-color: var(--bs-#{$color}-text-emphasis);
+    --bs-btn-active-bg: var(--bs-#{$color}-bg-subtle);
+    --bs-btn-active-border-color: var(--bs-#{$color}-text-emphasis);
+    --bs-btn-disabled-color: var(--bs-#{$color}-text-emphasis);
+    --bs-btn-disabled-bg: var(--bs-#{$color}-bg-subtle);
+    --bs-btn-disabled-border-color: var(--bs-#{$color}-bg-subtle);
+    --bs-btn-focus-shadow-rgb: var(--bs-#{$color}-rgb);
+  }
+}

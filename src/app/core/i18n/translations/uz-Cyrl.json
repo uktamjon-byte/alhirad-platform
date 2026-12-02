@@ -1,0 +1,58 @@
+{
+  "nav": {
+    "dashboard": "Бошқарув панели",
+    "management": "Бошқарув",
+    "users": "Фойдаланувчилар",
+    "usersAgents": "Фойдаланувчилар / Агентлар",
+    "teachers": "Ўқитувчилар",
+    "students": "Ўқувчилар",
+    "groups": "Гуруҳлар",
+    "attendance": "Давомат",
+    "education": "Таълим",
+    "themes": "Мавзулар",
+    "levels": "Даражалар",
+    "tasks": "Топшириқлар",
+    "library": "Кутубхона",
+    "insights": "Таҳлил",
+    "teacherRatings": "Ўқитувчилар рейтинги",
+    "aiDashboard": "Сунъий интеллект панели",
+    "profile": "Профилим"
+  },
+  "actions": {
+    "addUser": "Фойдаланувчи қўшиш",
+    "addTeacher": "Ўқитувчи қўшиш",
+    "addStudent": "Ўқувчи қўшиш",
+    "createGroup": "Гуруҳ яратиш",
+    "createTheme": "Мавзу яратиш",
+    "addLevel": "Даража қўшиш",
+    "createTask": "Топшириқ яратиш",
+    "generateWithAi": "Сунъий интеллект билан яратиш",
+    "uploadFile": "Файл юклаш"
+  },
+  "shell": {
+    "skipToContent": "Асосий мазмунга ўтиш",
+    "mainNavigation": "Асосий навигация",
+    "breadcrumb": "Навигация йўли",
+    "openMenu": "Менюни очиш",
+    "closeMenu": "Менюни ёпиш",
+    "expandSidebar": "Ён панелни кенгайтириш",
+    "collapseSidebar": "Ён панелни йиғиш",
+    "language": "Тил",
+    "switchToLight": "Ёруғ режимга ўтиш",
+    "switchToDark": "Қоронғи режимга ўтиш",
+    "greetingMorning": "Хайрли тонг, {{name}}",
+    "greetingAfternoon": "Хайрли кун, {{name}}",
+    "greetingEvening": "Хайрли кеч, {{name}}",
+    "userMenu": "Фойдаланувчи менюси",
+    "logOut": "Чиқиш",
+    "placeholder": "Бу саҳифа вақтинчалик."
+  },
+  "status": {
+    "notFoundTitle": "Саҳифа топилмади",
+    "notFoundMessage": "Сиз очган манзил ҳеч қайси саҳифага мос келмайди.",
+    "goHome": "Бош саҳифага ўтиш"
+  },
+  "roles": {
+    "administrator": "Администратор"
+  }
+}

@@ -1,0 +1,11 @@
+<div class="d-flex align-items-center gap-3">
+  <span [class]="'greeting-icon greeting-icon-' + part().scene" aria-hidden="true">
+    <i [class]="'ti ' + part().icon"></i>
+  </span>
+  <div class="greeting-text">
+    <p class="text-body-emphasis fw-medium text-truncate mb-0">
+      {{ part().greeting | transloco: { name: firstName } }}
+    </p>
+    <p class="small text-body-secondary text-truncate mb-0">{{ date() }}</p>
+  </div>
+</div>

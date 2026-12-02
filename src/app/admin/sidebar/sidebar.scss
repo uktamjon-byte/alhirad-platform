@@ -1,0 +1,186 @@
+@import '../../../styles/tokens/sass-context';
+
+:host {
+  display: block;
+  block-size: 100%;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  background-color: var(--app-paper-bg);
+}
+
+.sidebar-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacer $app-nav-link-padding-x;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: $app-nav-link-gap;
+  padding-inline-start: $app-nav-link-padding-x;
+  color: var(--bs-heading-color);
+  font-size: $h5-font-size;
+  font-weight: $font-weight-semibold;
+  white-space: nowrap;
+}
+
+.sidebar-nav {
+  flex-grow: 1;
+  overflow: hidden auto;
+  padding: 0 $app-nav-link-padding-x $spacer;
+}
+
+.sidebar-section {
+  margin-block: $spacer $app-nav-link-gap;
+  padding-inline: $app-nav-link-padding-x;
+  color: var(--bs-secondary-color);
+  font-size: $font-size-sm;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: $app-nav-link-gap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Stays rendered so its height can animate. Hidden visibility keeps closed links out of the tab
+// order, and the transition holds them visible until the group has finished closing.
+.sidebar-submenu {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  @include transition(
+    grid-template-rows $app-transition-base $app-transition-easing,
+    opacity $app-transition-base $app-transition-easing,
+    visibility $app-transition-base
+  );
+}
+
+.sidebar-submenu-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+// Reaches into the nav's padding, so the height animation doesn't clip the active item's shadow.
+.sidebar-submenu-clip {
+  overflow: hidden;
+  min-block-size: 0;
+  margin-inline: -$app-nav-link-padding-x;
+  padding-inline: $app-nav-link-padding-x;
+}
+
+.sidebar-submenu-list {
+  padding-block: $app-nav-link-gap;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: $app-nav-link-padding-x;
+  inline-size: 100%;
+  padding: $app-nav-link-padding-y $app-nav-link-padding-x;
+  border: 0;
+  border-radius: $border-radius;
+  background: none;
+  color: var(--bs-body-color);
+  text-align: start;
+  @include transition($nav-link-transition);
+
+  &:hover,
+  &.sidebar-link-parent-active {
+    background-color: var(--bs-secondary-bg-subtle);
+    color: var(--bs-secondary-text-emphasis);
+  }
+
+  &.sidebar-link-active {
+    background-color: var(--bs-primary);
+    box-shadow: $app-nav-active-shadow;
+    color: color-contrast($primary);
+  }
+
+  &:focus-visible {
+    outline: ($border-width * 2) solid currentcolor;
+    outline-offset: -($border-width * 2);
+  }
+}
+
+.sidebar-icon {
+  flex-shrink: 0;
+  font-size: $app-nav-icon-size;
+}
+
+.sidebar-bullet {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  inline-size: $app-nav-icon-size;
+
+  &::before {
+    content: '';
+    inline-size: $app-nav-bullet-size;
+    block-size: $app-nav-bullet-size;
+    border: $border-width solid currentcolor;
+    border-radius: $border-radius-pill;
+  }
+
+  .sidebar-link-active &::before {
+    background-color: currentcolor;
+  }
+}
+
+.sidebar-chevron {
+  margin-inline-start: auto;
+  @include transition(transform $app-transition-base $app-transition-easing);
+}
+
+.sidebar-chevron-open {
+  transform: rotate(90deg);
+}
+
+.sidebar-rail {
+  .sidebar-header {
+    justify-content: center;
+    block-size: calc(#{$app-icon-button-size} + #{$spacer * 2});
+  }
+
+  .sidebar-brand {
+    padding-inline-start: 0;
+  }
+
+  // Reached through the temporary expansion, which leaves the rail room for the logo.
+  .sidebar-toggle,
+  .sidebar-chevron,
+  .sidebar-submenu {
+    display: none;
+  }
+
+  .sidebar-nav {
+    scrollbar-width: none;
+  }
+
+  // Replaces the spacing the hidden section labels provide, so the icons stay evenly spaced.
+  .sidebar-section + .sidebar-list {
+    margin-block-start: $app-nav-link-gap;
+  }
+
+  // Kept for assistive technology, which still needs the names of icon-only links.
+  .sidebar-brand-name,
+  .sidebar-section,
+  .sidebar-label {
+    @include visually-hidden;
+  }
+}

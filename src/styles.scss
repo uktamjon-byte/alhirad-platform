@@ -1,1 +1,10 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'styles/vendor/bootstrap';
+@import 'styles/tokens/custom-properties';
+@import 'styles/vendor/fonts';
+@import 'styles/vendor/tabler-icons.generated';
+@import 'styles/base/surfaces';
+@import 'styles/components/soft';
+@import 'styles/components/avatar';
+@import 'styles/components/btn-icon';
+@import 'styles/components/dropdown';
+@import 'styles/components/offcanvas';

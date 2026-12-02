@@ -1,0 +1,4 @@
+// $enable-shadows stays off because it also adds inset shadows to buttons and inputs.
+.card {
+  box-shadow: var(--bs-box-shadow-sm);
+}

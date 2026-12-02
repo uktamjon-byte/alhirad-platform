@@ -1,0 +1,12 @@
+@import '../../../../styles/tokens/sass-context';
+
+:host {
+  display: block;
+  flex-shrink: 0;
+  inline-size: $app-logo-size;
+}
+
+svg {
+  display: block;
+  fill: var(--app-logo-color);
+}

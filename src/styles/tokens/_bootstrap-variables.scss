@@ -1,0 +1,193 @@
+// Sass overrides, loaded before Bootstrap. Values are defined in context/ui-context.md.
+
+// Brand and status colors
+$primary: #6e63e6;
+$secondary: #737682;
+$success: #28c76f;
+$info: #00bad1;
+$warning: #ff9f43;
+$danger: #d43f43;
+
+$color-contrast-dark: #2f2b3d;
+$color-contrast-light: #fff;
+$min-contrast-ratio: 4.5;
+
+// Surfaces
+$app-paper-bg: #fff;
+$app-paper-bg-dark: #2f3349;
+$app-soft-tint: 16%;
+
+$body-bg: #f2f3f7;
+$body-bg-dark: #25293c;
+
+// Text
+$body-color: #5d5b67;
+$body-color-dark: #acabc1;
+$body-secondary-color: #6d6b77;
+$body-secondary-color-dark: #9a9cae;
+$body-emphasis-color: #2f2b3d;
+$body-emphasis-color-dark: #fff;
+$headings-color: #444050;
+$headings-color-dark: #cfcde4;
+$link-color: #5a50c4;
+$link-color-dark: #a196f6;
+$link-decoration: none;
+
+// Borders
+$border-color: #cfd5e1;
+$border-color-dark: #44485e;
+
+// Soft colors
+$primary-bg-subtle: mix($primary, $app-paper-bg, $app-soft-tint);
+$secondary-bg-subtle: mix($secondary, $app-paper-bg, $app-soft-tint);
+$success-bg-subtle: mix($success, $app-paper-bg, $app-soft-tint);
+$info-bg-subtle: mix($info, $app-paper-bg, $app-soft-tint);
+$warning-bg-subtle: mix($warning, $app-paper-bg, $app-soft-tint);
+$danger-bg-subtle: mix($danger, $app-paper-bg, $app-soft-tint);
+
+$primary-bg-subtle-dark: mix($primary, $app-paper-bg-dark, $app-soft-tint);
+$secondary-bg-subtle-dark: mix($secondary, $app-paper-bg-dark, $app-soft-tint);
+$success-bg-subtle-dark: mix($success, $app-paper-bg-dark, $app-soft-tint);
+$info-bg-subtle-dark: mix($info, $app-paper-bg-dark, $app-soft-tint);
+$warning-bg-subtle-dark: mix($warning, $app-paper-bg-dark, $app-soft-tint);
+$danger-bg-subtle-dark: mix($danger, $app-paper-bg-dark, $app-soft-tint);
+
+$primary-text-emphasis: #5a50c4;
+$secondary-text-emphasis: #5f626d;
+$success-text-emphasis: #197d46;
+$info-text-emphasis: #007786;
+$warning-text-emphasis: #9c6129;
+$danger-text-emphasis: #b03337;
+
+$primary-text-emphasis-dark: #aaa3f2;
+$secondary-text-emphasis-dark: #b0b2bb;
+$success-text-emphasis-dark: #4fd08a;
+$info-text-emphasis-dark: #3dcbdc;
+$warning-text-emphasis-dark: #ffb06a;
+$danger-text-emphasis-dark: #f0a0a2;
+
+// Typography
+$font-family-sans-serif:
+  'Public Sans', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+  sans-serif;
+$font-size-base: 0.9375rem;
+$line-height-base: 1.375;
+
+$h1-font-size: 2.875rem;
+$h2-font-size: 2.375rem;
+$h3-font-size: 1.75rem;
+$h4-font-size: 1.5rem;
+$h5-font-size: 1.125rem;
+$h6-font-size: 0.9375rem;
+$headings-font-weight: 500;
+$headings-line-height: 1.37;
+
+// Radius
+$border-radius-sm: 0.25rem;
+$border-radius: 0.375rem;
+$border-radius-lg: 0.5rem;
+$border-radius-xl: 0.625rem;
+$badge-border-radius: $border-radius-sm;
+
+// Elevation
+$box-shadow-sm: 0 0.125rem 0.5rem 0 rgba($border-color-dark, 0.15);
+$box-shadow: 0 0.1875rem 0.75rem 0 rgba($border-color-dark, 0.17);
+$box-shadow-lg: 0 0.25rem 1.125rem 0 rgba($border-color-dark, 0.19);
+$app-box-shadow-sm-dark: 0 0.125rem 0.5rem 0 rgba(19, 17, 32, 0.18);
+$app-box-shadow-dark: 0 0.1875rem 0.75rem 0 rgba(19, 17, 32, 0.2);
+$app-box-shadow-lg-dark: 0 0.25rem 1.125rem 0 rgba(19, 17, 32, 0.22);
+
+// Layout
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1440px,
+);
+
+// Components
+$card-spacer-y: 1.5rem;
+$card-spacer-x: 1.5rem;
+$input-focus-border-color: $primary;
+$input-focus-box-shadow: 0 0.125rem 0.375rem 0 rgba($primary, 0.3);
+
+$app-avatar-size: 2.5rem;
+$app-avatar-size-sm: 2rem;
+
+// Shell
+$app-sidebar-width: 16.25rem;
+$app-sidebar-rail-width: 4.375rem;
+$app-nav-link-padding-y: 0.5rem;
+$app-nav-link-padding-x: 0.75rem;
+$app-nav-link-gap: 0.375rem;
+$app-nav-icon-size: 1.375rem;
+$app-nav-bullet-size: 0.375rem;
+$app-nav-active-shadow: $input-focus-box-shadow;
+$app-icon-button-size: 2.5rem;
+$app-logo-size: 1.75rem;
+$app-logo-color: #860308;
+$app-logo-color-dark: #f0656a;
+
+// Motion
+$app-transition-fast: 0.15s;
+$app-transition-base: 0.25s;
+$app-transition-slow: 0.6s;
+
+// Topbar greeting: one scene per time of day, the same in both color modes. The icon is
+// decorative, so colors are chosen to tell the scenes apart at a glance.
+$app-greeting-size: 2.75rem;
+$app-greeting-scenes: (
+  morning: (
+    background: linear-gradient(135deg, #ffd9a0, #ff9f6b),
+    color: #8a3b0a,
+    glow: rgba(255, 159, 107, 0.45),
+  ),
+  afternoon: (
+    background: linear-gradient(135deg, #ffe873, #ffb020),
+    color: #7a4b00,
+    glow: rgba(255, 176, 32, 0.45),
+  ),
+  evening: (
+    background: linear-gradient(135deg, #ff8f6b, #b15ee8),
+    color: #fff,
+    glow: rgba(177, 94, 232, 0.4),
+  ),
+  night: (
+    background: linear-gradient(135deg, #3d4596, #161a45),
+    color: #ffe28a,
+    glow: rgba(61, 69, 150, 0.5),
+  ),
+);
+$app-transition-easing: ease-in-out;
+
+// Dropdowns
+$app-dropdown-shift: 0.25rem;
+$dropdown-spacer: 0.375rem;
+$dropdown-padding-x: 0.5rem;
+$dropdown-item-padding-x: 0.5rem;
+$dropdown-item-padding-y: 0.375rem;
+$dropdown-link-hover-color: var(--bs-secondary-text-emphasis);
+$dropdown-link-hover-bg: var(--bs-secondary-bg-subtle);
+$dropdown-link-active-color: var(--bs-primary-text-emphasis);
+$dropdown-link-active-bg: var(--bs-primary-bg-subtle);
+
+// Paper surface borders, so every surface separates the same way
+$card-border-color: var(--bs-border-color);
+$dropdown-border-color: var(--bs-border-color);
+$modal-content-border-color: var(--bs-border-color);
+$modal-header-border-color: var(--bs-border-color);
+$offcanvas-border-color: var(--bs-border-color);
+$popover-border-color: var(--bs-border-color);
+$toast-border-color: var(--bs-border-color);
+
+// Paper surfaces, resolved at runtime so they follow the color mode
+$card-bg: var(--app-paper-bg);
+$dropdown-bg: var(--app-paper-bg);
+$modal-content-bg: var(--app-paper-bg);
+$offcanvas-bg-color: var(--app-paper-bg);
+$popover-bg: var(--app-paper-bg);
+$toast-background-color: var(--app-paper-bg);
+$toast-header-background-color: var(--app-paper-bg);
+$list-group-bg: var(--app-paper-bg);
+$accordion-bg: var(--app-paper-bg);

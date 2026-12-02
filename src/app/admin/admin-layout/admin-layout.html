@@ -1,0 +1,50 @@
+<a
+  class="shell-skip-link visually-hidden-focusable btn btn-primary"
+  href="#main-content"
+  (click)="skipToContent($event)"
+>
+  {{ 'shell.skipToContent' | transloco }}
+</a>
+
+<div class="shell" [class.shell-collapsed]="collapsed()">
+  @if (isDesktop()) {
+    <aside
+      #desktopSidebar
+      class="shell-sidebar"
+      [class.shell-sidebar-rail]="rail()"
+      (pointerenter)="onPointerEnter($event)"
+      (pointerleave)="onPointerLeave()"
+      (focusin)="onFocusIn($event)"
+      (focusout)="onFocusOut($event)"
+    >
+      <app-sidebar
+        [collapsed]="collapsed()"
+        [rail]="rail()"
+        (toggleCollapse)="toggleCollapse()"
+        (navigated)="onNavigated()"
+      />
+      @if (rail()) {
+        <button
+          type="button"
+          class="shell-tap-target"
+          tabindex="-1"
+          aria-hidden="true"
+          (click)="onTap()"
+        ></button>
+      }
+    </aside>
+  }
+
+  <div class="shell-page">
+    <app-topbar (menuClick)="openOffcanvas()" />
+    <main #main id="main-content" class="container-xxl px-3 px-sm-4 py-4" tabindex="-1">
+      <router-outlet />
+    </main>
+  </div>
+</div>
+
+<ng-template #offcanvasSidebar>
+  <aside class="h-100">
+    <app-sidebar [offcanvas]="true" (closeRequest)="closeOffcanvas()" (navigated)="onNavigated()" />
+  </aside>
+</ng-template>

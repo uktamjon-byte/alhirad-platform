@@ -1,0 +1,8 @@
+// Bootstrap's functions, variables, and mixins with our tokens applied. Emits no CSS, so lazy
+// component styles can import it for breakpoints and tokens.
+@import 'bootstrap/scss/functions';
+@import 'bootstrap-variables';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';

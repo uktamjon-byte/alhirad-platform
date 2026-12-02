@@ -1,0 +1,25 @@
+.btn-icon {
+  --bs-btn-padding-x: 0;
+  --bs-btn-padding-y: 0;
+  --bs-btn-font-size: #{$app-nav-icon-size};
+  --bs-btn-color: var(--bs-heading-color);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--bs-secondary-text-emphasis);
+  --bs-btn-hover-bg: var(--bs-secondary-bg-subtle);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--bs-secondary-text-emphasis);
+  --bs-btn-active-bg: var(--bs-secondary-bg-subtle);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-focus-shadow-rgb: var(--bs-secondary-rgb);
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: $app-icon-button-size;
+  block-size: $app-icon-button-size;
+
+  &.dropdown-toggle::after {
+    display: none;
+  }
+}

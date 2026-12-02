@@ -5,14 +5,17 @@ How Claude Code should scope, sequence, and verify work on this project.
 ## Spec-driven, incremental development
 
 - Before implementing any feature, read its spec in `context/features/`. If none exists yet, create one first (following [context/features/README.md](../context/features/README.md)'s structure) and get it right before writing code against it.
+- Keep specs concise. A spec is an implementation guide, not a technical report: permanent rules, decisions, and evidence go in the global context file that owns them, and the spec links to it. The format is in [context/features/README.md](../context/features/README.md).
 - Build incrementally: one feature (or one clearly-bounded slice of a feature) at a time, verified end-to-end, before moving to the next. Don't scaffold multiple unrelated features in parallel speculatively.
-- Prefer extending the current flat `src/app/` structure minimally until the proposed feature-folder convention in `code-standards.md` is actually needed and confirmed — don't restructure the whole app preemptively.
+- Introduce the folder convention in `code-standards.md` as each feature needs it — don't restructure the whole app preemptively.
 
 ## Feature-scoping rules
 
 - A feature spec should cover one cohesive, user-facing capability (e.g., "Authentication," "User Management"), not a whole functional area if that area has genuinely divergent flows per role (e.g., Users/Agents vs. Teachers vs. Students may warrant separate specs if their CRUD/permission rules diverge enough — decide this when writing the spec, not in the abstract).
 - A spec — and its implementation — should only cover functionality tagged **Confirmed** or **Partially defined** in `product-overview.md`. Anything tagged **TODO** within that feature gets implemented only for the unambiguous parts; the ambiguous part is called out, not guessed.
 - Functionality tagged **Future** in `product-overview.md`/`product-scope.md` is not implemented, even partially, without explicit new approval from the user — its existence in the product vision is not standing authorization to build it.
+
+- Navigation must not link to any Future or blocked area, even as a disabled or "coming soon" item.
 
 ## When to split tasks into smaller units
 
@@ -42,6 +45,11 @@ How Claude Code should scope, sequence, and verify work on this project.
 
 ## Verification requirements before completing a task
 
-- Run `ng build` (and `ng test` for anything with meaningful logic) before calling a task done. A clean build is a minimum bar, not proof the feature is correct — check it against its spec's user flows too.
+- **No automated tests.** As of 2026-11-06 this project has no spec files or test tooling: Karma, Jasmine, the `test` target, and `tsconfig.spec.json` are gone, and `angular.json` sets `skipTests` for `ng generate`. Don't write tests for new code.
+- Run `ng build` before calling a task done. A clean build is a minimum bar, not proof the feature is correct — check it against its spec's user flows too.
+- Run `npm run build` rather than `ng build`, or run `npm run icons:check` and `npm run i18n:check` yourself: `ng build` skips the `prebuild` hook, and an unlisted icon or a missing translation fails silently.
+- For new UI, follow the [localization rules](./code-standards.md#localization) and check it in all four languages.
+- A passing build doesn't prove the app runs. Dependency injection errors only appear at runtime, so load the app in a browser after changing providers or routes.
+- For UI work, check light and dark modes, and confirm the bundle stays within the budget in `architecture.md`.
 - Confirm no TODO/open question was silently closed without an explicit decision backing it.
 - Confirm the relevant context files (progress tracker, and any architecture/UI/feature spec affected) were updated in the same pass.

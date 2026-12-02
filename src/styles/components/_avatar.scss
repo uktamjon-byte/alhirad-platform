@@ -1,0 +1,23 @@
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  inline-size: $app-avatar-size;
+  block-size: $app-avatar-size;
+  border-radius: $border-radius-pill;
+  font-weight: $font-weight-medium;
+
+  img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
+
+.avatar-sm {
+  inline-size: $app-avatar-size-sm;
+  block-size: $app-avatar-size-sm;
+  font-size: $font-size-sm;
+}

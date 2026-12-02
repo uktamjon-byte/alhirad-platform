@@ -1,0 +1,58 @@
+{
+  "nav": {
+    "dashboard": "Лавҳаи идоракунӣ",
+    "management": "Идоракунӣ",
+    "users": "Корбарон",
+    "usersAgents": "Корбарон / Агентҳо",
+    "teachers": "Муаллимон",
+    "students": "Донишҷӯён",
+    "groups": "Гурӯҳҳо",
+    "attendance": "Ҳозиршавӣ",
+    "education": "Таълим",
+    "themes": "Мавзӯъҳо",
+    "levels": "Сатҳҳо",
+    "tasks": "Вазифаҳо",
+    "library": "Китобхона",
+    "insights": "Таҳлил",
+    "teacherRatings": "Рейтинги муаллимон",
+    "aiDashboard": "Лавҳаи зеҳни сунъӣ",
+    "profile": "Профили ман"
+  },
+  "actions": {
+    "addUser": "Илова кардани корбар",
+    "addTeacher": "Илова кардани муаллим",
+    "addStudent": "Илова кардани донишҷӯ",
+    "createGroup": "Эҷоди гурӯҳ",
+    "createTheme": "Эҷоди мавзӯъ",
+    "addLevel": "Илова кардани сатҳ",
+    "createTask": "Эҷоди вазифа",
+    "generateWithAi": "Тавлид бо зеҳни сунъӣ",
+    "uploadFile": "Боргузории файл"
+  },
+  "shell": {
+    "skipToContent": "Гузаштан ба мундариҷа",
+    "mainNavigation": "Паймоиши асосӣ",
+    "breadcrumb": "Масири паймоиш",
+    "openMenu": "Кушодани меню",
+    "closeMenu": "Пӯшидани меню",
+    "expandSidebar": "Васеъ кардани панели паҳлӯ",
+    "collapseSidebar": "Печондани панели паҳлӯ",
+    "language": "Забон",
+    "switchToLight": "Гузариш ба реҷаи равшан",
+    "switchToDark": "Гузариш ба реҷаи торик",
+    "greetingMorning": "Субҳ ба хайр, {{name}}",
+    "greetingAfternoon": "Рӯз ба хайр, {{name}}",
+    "greetingEvening": "Шом ба хайр, {{name}}",
+    "userMenu": "Менюи корбар",
+    "logOut": "Баромадан",
+    "placeholder": "Ин саҳифа муваққатист."
+  },
+  "status": {
+    "notFoundTitle": "Саҳифа ёфт нашуд",
+    "notFoundMessage": "Суроғае, ки шумо кушодед, ба ягон саҳифа мувофиқат намекунад.",
+    "goHome": "Ба саҳифаи асосӣ гузаштан"
+  },
+  "roles": {
+    "administrator": "Маъмур"
+  }
+}

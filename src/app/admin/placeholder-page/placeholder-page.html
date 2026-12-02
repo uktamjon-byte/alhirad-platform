@@ -1,0 +1,23 @@
+<app-page-header [title]="title | transloco">
+  @if (actions.length) {
+    <div class="d-flex flex-wrap align-items-start gap-2">
+      @for (action of actions; track action.label) {
+        <button
+          type="button"
+          class="btn"
+          [class.btn-primary]="action.kind === 'primary'"
+          [class.btn-label-secondary]="action.kind === 'secondary'"
+          (click)="runAction()"
+        >
+          <i [class]="'ti me-1 ' + action.icon" aria-hidden="true"></i>{{ action.label | transloco }}
+        </button>
+      }
+    </div>
+  }
+</app-page-header>
+
+<div class="card">
+  <div class="card-body">
+    <p class="text-body-secondary mb-0">{{ 'shell.placeholder' | transloco }}</p>
+  </div>
+</div>

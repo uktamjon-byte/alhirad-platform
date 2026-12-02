@@ -14,7 +14,7 @@ An Angular admin panel for a learning-center/education platform: staff (admins, 
 | [context/code-standards.md](context/code-standards.md) | How do we write Angular/TypeScript/SCSS here? |
 | [context/ai-workflow-rules.md](context/ai-workflow-rules.md) | How should Claude Code scope, sequence, and verify work? |
 | [context/progress-tracker.md](context/progress-tracker.md) | Where are we right now, and what's next? |
-| [context/features/](context/features/) | Numbered, per-feature specs (purpose, flows, UI behavior, business rules, open questions). See [context/features/README.md](context/features/README.md) for the convention. |
+| [context/features/](context/features/) | Numbered, concise per-feature specs (purpose, scope and requirements, technical constraints, out of scope, acceptance criteria, dependencies). See [context/features/README.md](context/features/README.md) for the convention. |
 
 Root-level [product-overview.md](product-overview.md) and [product-scope.md](product-scope.md) remain the detailed, feature-by-feature source documents (Confirmed / Partially defined / TODO / Future tags) that `context/project-overview.md` summarizes from.
 

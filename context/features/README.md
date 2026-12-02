@@ -1,14 +1,16 @@
 # Feature Specifications — Convention
 
-This folder holds one Markdown spec per application feature. **No numbered specs exist yet** — this file only establishes the convention and the rule for creating them. Do not pre-create specs for features that aren't about to be implemented.
+This folder holds one Markdown spec per application feature. This file establishes the convention and the rule for creating them. Do not pre-create specs for features that aren't about to be implemented.
+
+Current specs: [01-design-system.md](./01-design-system.md), [02-admin-dashboard-shell.md](./02-admin-dashboard-shell.md), [03-localization.md](./03-localization.md), [04-application-foundation.md](./04-application-foundation.md).
 
 ## Naming
 
-`NN-feature-name.md`, zero-padded two-digit prefix in rough build order, kebab-case name. Example future names (illustrative only — not yet created): `01-design-system.md`, `02-authentication.md`, `03-user-management.md`. Numbering reflects sequence, not priority weighting — it's fine to insert e.g. `03a-` if a feature needs to split later (see `ai-workflow-rules.md` → feature-scoping rules).
+`NN-feature-name.md`, zero-padded two-digit prefix in rough build order, kebab-case name. Example future names (illustrative only — not yet created): `04-authentication.md`, `05-user-management.md`. Numbering reflects sequence, not priority weighting — it's fine to insert e.g. `03a-` if a feature needs to split later (see `ai-workflow-rules.md` → feature-scoping rules).
 
 ## When to create one
 
-Before implementing any feature listed in `context/project-overview.md`'s feature-categories table — create its spec first, get it reviewed/confirmed if anything in it is uncertain, then implement against it. **Claude Code must consult the relevant feature spec before implementing that feature**, and must create one if it doesn't exist yet rather than implementing from memory of `product-overview.md` alone (the spec is where feature-level detail — exact flows, UI states, edge cases — belongs; `product-overview.md` stays at the product-requirements level).
+Before implementing any feature listed in `context/project-overview.md`'s feature-categories table — create its spec first, get it reviewed/confirmed if anything in it is uncertain, then implement against it. **Claude Code must consult the relevant feature spec before implementing that feature**, and must create one if it doesn't exist yet rather than implementing from memory of `product-overview.md` alone.
 
 ## Required structure for each spec
 
@@ -16,28 +18,40 @@ Before implementing any feature listed in `context/project-overview.md`'s featur
 # NN. <Feature Name>
 
 ## Purpose
-What this feature does and why, one or two sentences.
+What this feature does and why, in one or two sentences. Link the relevant product-overview.md section.
 
-## Status
-Confirmed / Partially defined / TODO / Future — per product-overview.md. Link back to the relevant section there.
+## Scope and requirements
+What gets built, as a short list. Include key user flows or screens only where the requirement isn't clear without them.
 
-## Requirements
-Bullet list, derived from product-overview.md plus any detail clarified while scoping this spec.
+## Technical constraints
+Only what's specific to building this feature. Link to global rules rather than restating them.
 
-## User flows
-Step-by-step, one per distinct flow (e.g., "create a group," "add a student to an existing group").
+## Out of scope
+What a reader might assume is included but isn't.
 
-## UI behavior
-Screens/states involved, referencing context/ui-context.md conventions (components, layout patterns) rather than redefining them here.
-
-## Business rules
-Validation, permission checks, edge cases specific to this feature.
+## Acceptance criteria
+Checkable statements that define done.
 
 ## Dependencies
-Other features, architectural decisions (context/architecture.md open questions), or backend contracts this feature needs before/while being built.
-
-## Open questions
-Anything unresolved — copy forward unresolved items from product-overview.md that apply to this feature, plus anything new discovered while writing the spec. Do not resolve these by guessing.
+Features, decisions, or backend contracts needed before or during this work, and what this feature unblocks.
 ```
 
-Keep specs practical and specific to this project — not a generic feature-template essay. Omit a section if it genuinely doesn't apply to that feature (e.g., a pure-UI feature may have no "Business rules").
+## Writing style
+
+A spec is a concise implementation guide, not a technical report. Aim for a page or two.
+
+**Each thing lives in one place.** A spec links to the file that owns a topic, and doesn't copy it:
+
+| Content | Where it belongs |
+|---|---|
+| Design tokens, UI conventions, icon rules | `ui-context.md` |
+| Stack, build configuration, architectural decisions and the evidence behind them | `architecture.md` |
+| Coding rules, folder structure | `code-standards.md` |
+| Workflow and verification rules | `ai-workflow-rules.md` |
+| Status, next steps, index of open questions | `progress-tracker.md` |
+
+**Keep out of specs:**
+
+- Evidence, measurements, and options considered. Keep evidence only where it preserves an important decision, and record it with that decision in the owning file.
+- Rules that apply beyond this feature. Move them to the owning file.
+- Open questions. Record them in the context file that owns the topic and index them in `progress-tracker.md`. If one blocks a feature, list it under Dependencies. Don't resolve them by guessing.

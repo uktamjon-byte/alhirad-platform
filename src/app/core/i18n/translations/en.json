@@ -1,0 +1,58 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "management": "Management",
+    "users": "Users",
+    "usersAgents": "Users / Agents",
+    "teachers": "Teachers",
+    "students": "Students",
+    "groups": "Groups",
+    "attendance": "Attendance",
+    "education": "Education",
+    "themes": "Themes",
+    "levels": "Levels",
+    "tasks": "Tasks",
+    "library": "Library",
+    "insights": "Insights",
+    "teacherRatings": "Teacher Ratings",
+    "aiDashboard": "AI Dashboard",
+    "profile": "My Profile"
+  },
+  "actions": {
+    "addUser": "Add user",
+    "addTeacher": "Add teacher",
+    "addStudent": "Add student",
+    "createGroup": "Create group",
+    "createTheme": "Create theme",
+    "addLevel": "Add level",
+    "createTask": "Create task",
+    "generateWithAi": "Generate with AI",
+    "uploadFile": "Upload file"
+  },
+  "shell": {
+    "skipToContent": "Skip to content",
+    "mainNavigation": "Main",
+    "breadcrumb": "Breadcrumb",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "expandSidebar": "Expand sidebar",
+    "collapseSidebar": "Collapse sidebar",
+    "language": "Language",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
+    "greetingMorning": "Good morning, {{name}}",
+    "greetingAfternoon": "Good afternoon, {{name}}",
+    "greetingEvening": "Good evening, {{name}}",
+    "userMenu": "User menu",
+    "logOut": "Log out",
+    "placeholder": "This page is a placeholder."
+  },
+  "status": {
+    "notFoundTitle": "Page not found",
+    "notFoundMessage": "The address you opened doesn’t match any page.",
+    "goHome": "Go to home page"
+  },
+  "roles": {
+    "administrator": "Administrator"
+  }
+}

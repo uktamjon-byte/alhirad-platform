@@ -20,6 +20,7 @@ This document draws the line between what is being built **right now** and what 
 - The complete student interface (profile, notifications, preferences, active lessons, library browsing, assigned tasks, progress/recommendations, student-side lessons).
 - Parent communication through a Telegram bot.
 - Accounting (also blocked on a missing source document — see §4).
+- Staff notifications, including any notification UI in the admin shell.
 - Progress tracking and teacher-performance functionality — not yet decided whether it ships at all; must not be treated as an MVP requirement.
 - Any functionality marked **TODO** or **Future** in product-overview.md that is not explicitly listed in §1 above — including: role/permission *editing* UI (add/update roles, add/update permissions, assign permissions to roles — only enforcement of the seeded defaults is current-phase), additional notification types beyond the single confirmed homework-assignment case, and anything dependent on the missing requirements PDF.
 
