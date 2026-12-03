@@ -56,6 +56,8 @@ function checkTemplate(path, source, errors) {
   const template = source
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/\{\{[\s\S]*?\}\}/g, '')
+    // @let declarations are code, not text.
+    .replace(/@let\s[^;]*;/g, '')
     // Control flow blocks and their closing braces aren't text.
     .replace(/@[a-z]+(\s+[a-z]+)?\s*(\([^{]*\))?\s*\{/g, '')
     .replace(/^\s*\}\s*$/gm, '');

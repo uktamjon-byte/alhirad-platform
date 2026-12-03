@@ -1,0 +1,62 @@
+<div class="modal-header">
+  <h2 class="modal-title h5" [id]="config.id + '-title'">
+    {{ config.title | transloco: config.params }}
+  </h2>
+  <button
+    type="button"
+    class="btn-close"
+    [attr.aria-label]="'common.close' | transloco"
+    [disabled]="busy()"
+    (click)="dismiss()"
+  ></button>
+</div>
+
+<div class="modal-body d-flex align-items-start gap-3">
+  @if (config.tone === 'danger') {
+    <span class="avatar bg-label-danger fs-4" aria-hidden="true">
+      <i class="ti ti-alert-triangle"></i>
+    </span>
+  }
+  <div class="flex-grow-1 align-self-center">
+    <p class="mb-0" [id]="config.id + '-message'">{{ config.message | transloco: config.params }}</p>
+    @if (failed()) {
+      <div class="alert alert-danger d-flex align-items-start gap-2 mt-3 mb-0" role="alert">
+        <i class="ti ti-alert-circle fs-5" aria-hidden="true"></i>
+        {{ 'common.errors.actionFailed' | transloco }}
+      </div>
+    }
+  </div>
+</div>
+
+<div class="modal-footer">
+  @if (config.kind === 'confirm') {
+    <!-- Focus starts on Cancel, so Enter never confirms by accident. -->
+    <button
+      type="button"
+      class="btn btn-label-secondary"
+      ngbAutofocus
+      [disabled]="busy()"
+      (click)="dismiss()"
+    >
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      type="button"
+      class="btn"
+      [class.btn-primary]="config.tone === 'primary'"
+      [class.btn-danger]="config.tone === 'danger'"
+      [disabled]="busy()"
+      [attr.aria-busy]="busy() || null"
+      (click)="confirm()"
+    >
+      @if (busy()) {
+        <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+      }
+      {{ config.confirmLabel | transloco }}
+    </button>
+  } @else {
+    <button type="button" class="btn btn-primary" ngbAutofocus (click)="confirm()">
+      {{ config.confirmLabel | transloco }}
+    </button>
+  }
+</div>

@@ -132,12 +132,12 @@ Light shadows use the slate `$border-color-dark` because the earlier `#2f2b3d` r
 |---|---|---|
 | Bootstrap 5 | Foundation: grid, utilities, forms, buttons, cards, plus our soft layer | Active, compiled from Sass source |
 | `@ng-bootstrap/ng-bootstrap` | Angular-native interactive primitives that reuse Bootstrap's CSS: modal, dropdown, offcanvas, tooltip/popover, accordion, nav/tabs, pagination, toast | Active in the lazy shell |
-| PrimeNG (community build, unstyled/passthrough) | **Narrow use only:** complex widgets Bootstrap has no equivalent for, primarily the data table (`p-table`) and advanced multi-select/autocomplete. Must be styled to match Bootstrap, never left on its own theme. | Community `20.4.0` installed, not configured |
+| PrimeNG (community build, styled through our preset) | **The list-page toolkit** (decided 2026-12-03): `p-table`, `p-paginator`, `p-select`, `pInputText` with `p-iconfield`, and `p-selectbutton`. Themed only through `shared/primeng/app-preset.ts`, which maps PrimeNG's tokens to our CSS variables. Never left on a stock theme. | Configured on the admin route |
 | `@angular/cdk` | Supporting primitives (overlay, a11y, layout) as needed by the above | Layout used by the lazy shell |
 
 **Rules:**
 
-- Do not reach for PrimeNG for anything Bootstrap or `ng-bootstrap` already covers (basic buttons, simple dropdowns, modals, tooltips, pagination, toasts).
+- Use PrimeNG for list pages: the table, paginator, filter and sort selects, search input, and view switch. Keep Bootstrap and `ng-bootstrap` for everything else: buttons, cards, form fields in dialogs, modals, dropdown menus, tooltips, and toasts.
 - Never install a `-lts` PrimeNG build without a paid licence key: it injects a scrolling "invalid license" banner into the page at runtime.
 - Keep `ng-bootstrap`, PrimeNG, and CDK out of the eagerly loaded root. See the budget rule in [architecture.md](./architecture.md).
 
@@ -146,36 +146,46 @@ Light shadows use the slate `$border-color-dark` because the earlier `#2f2b3d` r
 | Component | Convention |
 |---|---|
 | Primary action | `.btn-primary`, icon + text label. At most one per page or section |
-| Icon button | `.btn-icon`: a transparent square button for icon-only controls, with a soft secondary hover. Needs an `aria-label` |
+| Icon button | `.btn-icon` (`2.5rem`), or `.btn-icon.btn-icon-sm` (`2rem`) in table rows: a transparent square button for icon-only controls, with a soft secondary hover. Needs an `aria-label` and a matching tooltip |
 | Secondary action | `.btn-label-secondary` (soft button). On hover, the fill and text stay and an emphasis-colored border appears, because a stronger tint would fail AA |
 | Destructive action | `.btn-danger`, behind a confirmation |
 | Status badge | `.badge.bg-label-{color}` with a text label |
-| Avatar | Round, `2.5rem` (`.avatar`) or `2rem` (`.avatar-sm`). Image if one exists, otherwise soft initials |
+| Avatar | Round, `2.5rem` (`.avatar`), `2rem` (`.avatar-sm`), or `3.5rem` (`.avatar-lg`, for state icons). Image if one exists, otherwise soft initials or a soft icon |
 | Card | `.card` on paper, with a border and `$box-shadow-sm` |
-| Dropdown | `ngbDropdown` with `display="static"` and `.dropdown-menu-end` where needed, so the menu keeps its position while it fades out. Hover uses the soft secondary tint, the selected item the soft primary tint with `ti-check`. Opens and closes with a fade and a `0.25rem` shift over `$app-transition-fast` |
+| Dropdown | `ngbDropdown` with `display="static"` and `.dropdown-menu-end` where needed, so the menu keeps its position while it fades out. Hover uses the soft secondary tint, the selected item the soft primary tint with `ti-check`. Opens and closes with a fade and a `0.25rem` shift over `$app-transition-fast`. Closed menus stay laid out to fade, so `_dropdown.scss` forces them to `position: absolute`; ng-bootstrap's `container="body"` otherwise leaves an inline `position: static` that stretches the menu's container |
 | Form control | Bootstrap form markup; focus shows a primary border and soft primary shadow |
 | Active sidebar item | **Solid** primary with white text. Vuexy's gradient fades to 70% and loses AA contrast, so it is not used |
 
 Every data view defines loading, empty, and error states. Feature specs may add to these conventions but should not contradict them.
 
+### Application-wide UI standards
+
+Buttons, action loading, modals, toasts, forms, common states, tables, pagination, and the modal-versus-page choice for create and edit are defined in [01-design-system.md → Part B](./features/01-design-system.md#part-b--application-wide-ui-standards), decided 2026-12-02. The principles:
+
+- **PrimeNG widgets, feature-owned behavior.** List pages are built from PrimeNG (decided 2026-12-03). There is still no app-wide grid wrapper and no pagination service. Each feature owns its data, filters, sort, page, and fetching, uses `p-table` in lazy mode, and keeps its state in the URL through `shared/list/`.
+- **Extract only proven duplication.** A piece moves to `shared/ui/` when two or more features need the same presentation, and it carries no feature logic.
+- The coding rules behind this, including the `NgbModal` injector rule, are in [code-standards.md](./code-standards.md#angular-specific-development-conventions).
+
 ### Shared component inventory
 
-This is the full target; each item is built only when its first consumer arrives. Bootstrap and `ng-bootstrap` cover buttons, cards, dropdowns, tabs, pagination, and tooltips directly, so those need no wrapper.
+Bootstrap and `ng-bootstrap` cover buttons, cards, dropdowns, tabs, pagination, and tooltips directly, so those need no wrapper. A new item is built only when its first consumer arrives.
 
-| Item | Form | First consumer |
+| Item | Form | Status |
 |---|---|---|
 | Soft backgrounds, soft buttons | Global CSS | Built |
-| Avatar | Global CSS | Built |
-| Icon button | Global CSS | Built |
-| Empty state | Angular component | User Management, first list page |
-| Form field (label, help, error) | Angular component | User Management |
-| Confirm dialog | Service over `NgbModal` | User Management, first delete action |
-| Toast | Service over `NgbToast` | User Management, first save action |
-| Data table | Thin wrapper over `p-table` | User Management, first list page |
+| Avatar, including `.avatar-lg` | Global CSS | Built |
+| Icon button, including `.btn-icon-sm` | Global CSS | Built |
+| Table look on top of PrimeNG (uppercase header, card-edge padding, `.table-actions`, `.text-tabular`) | Global CSS, `_table.scss` | Built 2026-12-02, moved to `p-table` 2026-12-03 |
+| Confirm dialog | `ConfirmDialog` service over `NgbModal`, provided on the interface route | Built 2026-12-02 |
+| Toasts | `Toasts` service and `app-toast-host`, plain Bootstrap toast markup | Built 2026-12-02 |
+| Empty state | `app-empty-state`, `empty` and `error` variants | Built 2026-12-02 |
+| Form field (label, help, error) | `app-form-field` for Reactive Forms | Built 2026-12-02 |
+| PrimeNG setup and theme | `providePrimeNgSetup()` and `AppPreset` in `shared/primeng/` | Built 2026-12-03 |
+| List URL helpers | `shared/list/list-params.ts`: `readOption`, `readPage`, `readPageSize`, `unlessDefault` | Extracted from the Library 2026-12-02 |
 
 ## Layout patterns and reusable UI conventions
 
-The target shape is a fixed/collapsible left sidebar with a nested, icon-led navigation menu; a topbar with a greeting, language and theme controls, and a user menu; card-based content panels; and a consistent table pattern (avatar + name, soft status badges, action menu) for list pages. The shell is built in `src/app/admin/`; the table pattern is not built yet.
+The target shape is a fixed/collapsible left sidebar with a nested, icon-led navigation menu; a topbar with a greeting, language and theme controls, and a user menu; card-based content panels; and a consistent table pattern (avatar + name, soft status badges, action menu) for list pages. The shell is built in `src/app/admin/`. The table conventions are defined, and Library is the first feature table.
 
 **Status pages** (Not Found now; Access Denied later) sit outside every layout: a centered card on the page background with the logo, the status code in `.text-primary-emphasis`, an `h1` styled as `.h4`, a muted message, and one primary action. Access Denied will be its own page with its own text, sharing only this presentation.
 
@@ -214,7 +224,7 @@ Vuexy has no equivalent, so this is our own pattern. It's the first element in t
 
 ### Topbar greeting
 
-From `xl`, the left of the topbar greets the user (added 2026-11-17, in `admin/greeting/`):
+From `xl`, the left of the topbar greets the user (added 2026-11-17, in `admin/admin-greeting/`):
 
 - **Text:** a time-of-day greeting with the first name, such as "Good afternoon, Aziza", over the date in muted text. Morning is 05:00–11:59, afternoon 12:00–16:59, and evening from 17:00. Night (22:00–04:59) reuses the evening text, because "Good night" is a farewell in English. The greeting and date update each minute.
 - **Icon:** a `$app-greeting-size` circle with its own scene per time of day, from `$app-greeting-scenes`, the same in both color modes: morning is `ti-sunrise` on peach to orange, afternoon `ti-sun-high` on yellow to gold, evening `ti-sunset` in white on coral to violet, and night `ti-moon-stars` in pale gold on deep indigo. Each has a soft glow in its color. Not `ti-sun` or `ti-moon`, which are the theme toggle beside it.
@@ -255,7 +265,7 @@ Use logical properties (`margin-inline-start`, etc.) in custom SCSS, so RTL stay
 
 ### Initial allowlist
 
-This list is the source of truth for `src/styles/icons.txt`, which holds these 27 icons. Do not add icons nothing uses. The names were verified against the installed `@tabler/icons-webfont@3.50.0`.
+This list is the source of truth for `src/styles/icons.txt`, which holds these 45 icons. Do not add icons nothing uses. The names were verified against the installed `@tabler/icons-webfont@3.50.0`.
 
 ```text
 ti-books                          ti-layout-sidebar-left-expand     ti-sparkles
@@ -268,7 +278,16 @@ ti-layout-sidebar-left-collapse   ti-smart-home                     ti-users
 ti-users-group                    ti-x
 ti-moon-stars                     ti-sun-high                       ti-sunrise
 ti-sunset
+ti-alert-circle                   ti-alert-triangle                 ti-circle-check
+ti-inbox                          ti-info-circle
+ti-arrow-down                     ti-arrow-up                       ti-book
+ti-chevron-left                   ti-file-type-doc                  ti-file-type-pdf
+ti-file-type-ppt                  ti-file-type-xls                  ti-layout-grid
+ti-list                           ti-refresh                        ti-search
+ti-selector
 ```
+
+The shared UI components added `ti-alert-circle` through `ti-info-circle`, and Library slice 1 added the last thirteen (2026-12-02).
 - Write the full class name as a literal string, in templates and in TypeScript. Never build one (`'ti-' + name`): the checker can't see it.
 - Decorative icons get `aria-hidden="true"`. Icon-only controls need an `aria-label`.
 - Outline icons only. Filled icons are a separate Tabler stylesheet and are not part of the subset.
@@ -280,8 +299,9 @@ ti-sunset
 - Transitions respect `prefers-reduced-motion`.
 - Landmarks: `<aside>` holding `<nav aria-label="Main">`, `<header>` for the topbar, `<main>` for routed content.
 - A "Skip to content" link is the first focusable element.
-- The active link has `aria-current="page"`, and focus moves to the page's `h1` after route changes.
+- The active link has `aria-current="page"`, and focus moves to the page's `h1` when the path changes. A change to the query alone (a list's search, filters, sort, page, or view) keeps focus where it is, otherwise typing in a search box would lose focus after every debounce (fixed 2026-12-02).
 - Overlays trap focus and return it to their trigger on close.
+- When a focused control is removed or disabled (a footer that swaps buttons, a row that's removed), move focus to the next sensible control. Otherwise focus falls to `<body>`, and a modal no longer hears `Esc`.
 - In the collapsed rail, labels stay available to assistive technology.
 
 ## Open items
@@ -291,7 +311,7 @@ Each row gives the interim to use until it's decided. An interim isn't a decisio
 | Question | Why it matters | Interim |
 |---|---|---|
 | Should control borders meet WCAG 1.4.11 (3:1 non-text contrast)? | Measured against paper, the border token is 1.47:1 in light and 1.38:1 in dark. Passing needs a separate, darker control border, which changes the look. | Vuexy-style border |
-| Should form controls and tables sit on paper rather than the page color? | Bootstrap defaults both to `--bs-body-bg`, so inputs show as tinted wells inside cards, and tables would too. They aren't in the approved paper list. | Bootstrap default |
+| Should form controls sit on paper rather than the page color? | Bootstrap defaults them to `--bs-body-bg`, so inputs show as tinted wells inside cards. Tables were moved to paper with the table conventions on 2026-12-02. | Bootstrap default |
 | Is the product name "alhirad AI", "Alhirad", or "Alhirat"? | The app says "alhirad AI", the logo says "ALHIRAD EDUCATION", and the logo was introduced as "Alhirat". | "alhirad AI" |
 | Should `primary` change from purple to match the red logo? | The logo and the interface currently use different brand colors. Changing it means rechecking every contrast pair. | Purple `primary` |
 | Is a "System" theme wanted? | It affects how `data-bs-theme` gets set. | Light and dark only |

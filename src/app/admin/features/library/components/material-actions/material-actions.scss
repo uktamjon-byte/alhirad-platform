@@ -1,0 +1,7 @@
+// Closed menus are hidden outright. The global dropdown style keeps them laid out so they can fade,
+// but a closed menu here would stick out of its card or table: past the end edge it widens the
+// page, and below the last rows it gives the table its own scrollbar. This menu opens in the body
+// (container="body"), so it has no fade-out in place to lose.
+.material-menu:not(.show) {
+  display: none;
+}

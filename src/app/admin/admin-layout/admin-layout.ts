@@ -15,17 +15,18 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { NgbOffcanvas } from '@ng-bootstrap/ng-bootstrap';
-import { filter, map, skip } from 'rxjs';
+import { distinctUntilChanged, filter, map, skip } from 'rxjs';
 
-import { Sidebar } from '../sidebar/sidebar';
-import { Topbar } from '../topbar/topbar';
+import { ToastHost } from '../../shared/ui/toasts/toast-host';
+import { AdminSidebar } from '../admin-sidebar/admin-sidebar';
+import { AdminTopbar } from '../admin-topbar/admin-topbar';
 
 // Bootstrap's xl breakpoint.
 const desktopQuery = '(min-width: 1200px)';
 
 @Component({
   selector: 'app-admin-layout',
-  imports: [RouterOutlet, Sidebar, Topbar, TranslocoPipe],
+  imports: [RouterOutlet, AdminSidebar, ToastHost, AdminTopbar, TranslocoPipe],
   templateUrl: './admin-layout.html',
   styleUrl: './admin-layout.scss',
   host: { '(document:pointerdown)': 'onDocumentPointerDown($event)' }
@@ -60,10 +61,14 @@ export class AdminLayout {
       }
     });
 
-    // The first event is the initial page load, which must not move focus.
+    // Focus moves to the new page's title only when the page itself changes. A change to the query
+    // alone (a list's search, filters, sort, or page) keeps focus where the user is typing or
+    // clicking. The first event is the initial page load, which must not move focus.
     this.router.events
       .pipe(
         filter((event) => event instanceof NavigationEnd),
+        map((event) => event.urlAfterRedirects.split(/[?#]/)[0]),
+        distinctUntilChanged(),
         skip(1),
         takeUntilDestroyed()
       )
@@ -80,7 +85,7 @@ export class AdminLayout {
   protected openOffcanvas(): void {
     this.offcanvas.open(this.offcanvasSidebar(), {
       ariaLabelledBy: 'sidebar-brand',
-      panelClass: 'app-sidebar-offcanvas'
+      panelClass: 'app-admin-sidebar-offcanvas'
     });
   }
 

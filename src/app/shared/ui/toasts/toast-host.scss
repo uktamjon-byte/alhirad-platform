@@ -1,0 +1,19 @@
+@import '../../../../styles/tokens/sass-context';
+
+:host {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  z-index: $zindex-toast;
+  display: flex;
+  flex-direction: column;
+  gap: $spacer * 0.5;
+  max-inline-size: 100%;
+  padding: $app-toast-gutter;
+  // Only the toasts themselves take clicks, not the empty stack.
+  pointer-events: none;
+
+  @include media-breakpoint-down(sm) {
+    inset-inline-start: 0;
+  }
+}

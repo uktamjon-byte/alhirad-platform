@@ -1,0 +1,40 @@
+<ul class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4 g-3 list-unstyled mb-0">
+  @for (material of items(); track material.id) {
+    <li class="col">
+      <article class="h-100 d-flex flex-column gap-3 p-3 border rounded">
+        <div class="d-flex align-items-start justify-content-between gap-2">
+          <app-format-tile [family]="material.family" size="lg" />
+          <app-material-actions
+            [material]="material"
+            (action)="action.emit({ material, action: $event })"
+          />
+        </div>
+        <div class="flex-grow-1">
+          <h2 class="material-title h6 mb-1" [attr.title]="material.title">
+            @if (material.hasFile) {
+              <button
+                type="button"
+                class="btn btn-link p-0 fw-medium text-start text-decoration-none"
+                (click)="action.emit({ material, action: 'open' })"
+              >
+                {{ material.title }}
+              </button>
+            } @else {
+              {{ material.title }}
+            }
+          </h2>
+          <span class="badge bg-label-secondary">{{ categoryLabel(material.category) | transloco }}</span>
+        </div>
+        <p class="small text-body-secondary mb-0">
+          <span class="text-uppercase">{{ material.extension }}</span>
+          <span aria-hidden="true"> · </span>
+          <span class="text-tabular">{{ size(material) }}</span>
+          <span aria-hidden="true"> · </span>
+          <time [attr.datetime]="material.uploadedAt.toISOString()" [attr.title]="dateTime(material)">
+            {{ date(material) }}
+          </time>
+        </p>
+      </article>
+    </li>
+  }
+</ul>

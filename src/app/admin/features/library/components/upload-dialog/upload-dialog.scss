@@ -1,0 +1,31 @@
+@import '../../../../../../styles/tokens/sass-context';
+
+.upload-drop-zone {
+  display: block;
+  inline-size: 100%;
+  padding: ($spacer * 1.5) $spacer;
+  border: ($border-width * 2) dashed var(--bs-border-color);
+  border-radius: $border-radius-lg;
+  background: none;
+  color: inherit;
+  text-align: center;
+  @include transition(
+    border-color $app-transition-fast $app-transition-easing,
+    background-color $app-transition-fast $app-transition-easing
+  );
+
+  &:hover:not(:disabled),
+  &.is-dragging {
+    border-color: var(--bs-primary-text-emphasis);
+    background-color: var(--bs-primary-bg-subtle);
+  }
+
+  &:disabled {
+    opacity: $btn-disabled-opacity;
+  }
+}
+
+// Lets long file names wrap instead of widening the row.
+.upload-row-body {
+  min-inline-size: 0;
+}

@@ -1,0 +1,64 @@
+<p-table
+  [value]="rows()"
+  dataKey="id"
+  [rowTrackBy]="trackById"
+  [lazy]="true"
+  [lazyLoadOnInit]="false"
+  [rowHover]="true"
+  [sortField]="sortField()"
+  [sortOrder]="sortOrder()"
+  [scrollable]="true"
+  (onSort)="onSort($event)"
+>
+  <ng-template #header>
+    <tr>
+      <th pSortableColumn="title">
+        {{ 'library.columns.title' | transloco }} <p-sortIcon field="title" />
+      </th>
+      <th class="d-none d-md-table-cell">{{ 'library.columns.category' | transloco }}</th>
+      <th class="d-none d-md-table-cell">{{ 'library.columns.format' | transloco }}</th>
+      <th pSortableColumn="size" class="text-end">
+        {{ 'library.columns.size' | transloco }} <p-sortIcon field="size" />
+      </th>
+      <th pSortableColumn="uploadedAt">
+        {{ 'library.columns.uploaded' | transloco }} <p-sortIcon field="uploadedAt" />
+      </th>
+      <th class="table-actions">
+        <span class="visually-hidden">{{ 'library.actions.column' | transloco }}</span>
+      </th>
+    </tr>
+  </ng-template>
+
+  <ng-template #body let-material>
+    <tr>
+      <td>
+        <div class="material-name d-flex align-items-center gap-3">
+          <app-format-tile [family]="material.family" />
+          <div>
+            @if (material.hasFile) {
+              <button
+                type="button"
+                class="btn btn-link p-0 fw-medium text-start text-decoration-none"
+                (click)="action.emit({ material, action: 'open' })"
+              >
+                {{ material.title }}
+              </button>
+            } @else {
+              <div class="fw-medium text-body-emphasis">{{ material.title }}</div>
+            }
+            <div class="small text-body-secondary">{{ material.fileName }}</div>
+          </div>
+        </div>
+      </td>
+      <td class="d-none d-md-table-cell">
+        <span class="badge bg-label-secondary">{{ categoryLabel(material.category) | transloco }}</span>
+      </td>
+      <td class="d-none d-md-table-cell text-uppercase">{{ material.extension }}</td>
+      <td class="text-end text-nowrap text-tabular">{{ size(material) }}</td>
+      <td class="text-nowrap" [attr.title]="dateTime(material)">{{ date(material) }}</td>
+      <td class="table-actions">
+        <app-material-actions [material]="material" (action)="action.emit({ material, action: $event })" />
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

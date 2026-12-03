@@ -1,0 +1,14 @@
+<div class="toast-body d-flex align-items-start gap-2">
+  <span class="avatar avatar-sm fs-5" [class]="style().label" aria-hidden="true">
+    <i class="ti" [class]="style().icon"></i>
+  </span>
+  <p class="flex-grow-1 align-self-center mb-0">
+    {{ toast().message | transloco: toast().params }}
+  </p>
+  <button
+    type="button"
+    class="btn-close flex-shrink-0 align-self-center"
+    [attr.aria-label]="'common.close' | transloco"
+    (click)="dismissed.emit()"
+  ></button>
+</div>

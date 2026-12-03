@@ -1,0 +1,21 @@
+@import '../../../../../../styles/tokens/sass-context';
+
+// The search box takes the free space and wraps onto its own row on narrow screens.
+.library-search {
+  flex: 1 1 100%;
+
+  @include media-breakpoint-up(md) {
+    flex-basis: 0;
+    min-inline-size: 12rem;
+  }
+}
+
+// The selects wrap below md, so let them share the row evenly.
+p-select {
+  flex: 1 1 auto;
+  min-inline-size: 10rem;
+
+  @include media-breakpoint-up(md) {
+    flex-grow: 0;
+  }
+}

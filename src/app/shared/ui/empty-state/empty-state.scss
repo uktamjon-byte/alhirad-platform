@@ -1,0 +1,8 @@
+// Not the d-flex utility: its !important would beat :empty.
+.empty-state-actions {
+  display: flex;
+
+  &:empty {
+    display: none;
+  }
+}

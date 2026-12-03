@@ -1,51 +1,53 @@
 {
-  "nav": {
-    "dashboard": "Dashboard",
-    "management": "Management",
-    "users": "Users",
-    "usersAgents": "Users / Agents",
-    "teachers": "Teachers",
-    "students": "Students",
-    "groups": "Groups",
-    "attendance": "Attendance",
-    "education": "Education",
-    "themes": "Themes",
-    "levels": "Levels",
-    "tasks": "Tasks",
-    "library": "Library",
-    "insights": "Insights",
-    "teacherRatings": "Teacher Ratings",
-    "aiDashboard": "AI Dashboard",
-    "profile": "My Profile"
-  },
-  "actions": {
-    "addUser": "Add user",
-    "addTeacher": "Add teacher",
-    "addStudent": "Add student",
-    "createGroup": "Create group",
-    "createTheme": "Create theme",
-    "addLevel": "Add level",
-    "createTask": "Create task",
-    "generateWithAi": "Generate with AI",
-    "uploadFile": "Upload file"
-  },
-  "shell": {
-    "skipToContent": "Skip to content",
-    "mainNavigation": "Main",
-    "breadcrumb": "Breadcrumb",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
-    "expandSidebar": "Expand sidebar",
-    "collapseSidebar": "Collapse sidebar",
-    "language": "Language",
-    "switchToLight": "Switch to light mode",
-    "switchToDark": "Switch to dark mode",
-    "greetingMorning": "Good morning, {{name}}",
-    "greetingAfternoon": "Good afternoon, {{name}}",
-    "greetingEvening": "Good evening, {{name}}",
-    "userMenu": "User menu",
-    "logOut": "Log out",
-    "placeholder": "This page is a placeholder."
+  "admin": {
+    "nav": {
+      "dashboard": "Dashboard",
+      "management": "Management",
+      "users": "Users",
+      "usersAgents": "Users / Agents",
+      "teachers": "Teachers",
+      "students": "Students",
+      "groups": "Groups",
+      "attendance": "Attendance",
+      "education": "Education",
+      "themes": "Themes",
+      "levels": "Levels",
+      "tasks": "Tasks",
+      "library": "Library",
+      "insights": "Insights",
+      "teacherRatings": "Teacher Ratings",
+      "aiDashboard": "AI Dashboard",
+      "profile": "My Profile"
+    },
+    "shell": {
+      "skipToContent": "Skip to content",
+      "mainNavigation": "Main",
+      "breadcrumb": "Breadcrumb",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "expandSidebar": "Expand sidebar",
+      "collapseSidebar": "Collapse sidebar",
+      "language": "Language",
+      "switchToLight": "Switch to light mode",
+      "switchToDark": "Switch to dark mode",
+      "greetingMorning": "Good morning, {{name}}",
+      "greetingAfternoon": "Good afternoon, {{name}}",
+      "greetingEvening": "Good evening, {{name}}",
+      "userMenu": "User menu",
+      "logOut": "Log out",
+      "placeholder": "This page is a placeholder."
+    },
+    "actions": {
+      "addUser": "Add user",
+      "addTeacher": "Add teacher",
+      "addStudent": "Add student",
+      "createGroup": "Create group",
+      "createTheme": "Create theme",
+      "addLevel": "Add level",
+      "createTask": "Create task",
+      "generateWithAi": "Generate with AI",
+      "uploadFile": "Upload file"
+    }
   },
   "status": {
     "notFoundTitle": "Page not found",
@@ -54,5 +56,157 @@
   },
   "roles": {
     "administrator": "Administrator"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "ok": "OK",
+    "discardChanges": {
+      "title": "Discard changes?",
+      "message": "Your changes haven't been saved. If you leave now, they'll be lost.",
+      "confirm": "Discard"
+    },
+    "errors": {
+      "actionFailed": "Something went wrong. Please try again.",
+      "saveFailed": "Couldn’t save the changes. Please try again."
+    },
+    "loading": "Loading…",
+    "tryAgain": "Try again",
+    "clearFilters": "Clear filters",
+    "pagination": {
+      "range": "Showing {{from}}–{{to}} of {{total}}",
+      "perPage": "Per page",
+      "previous": "Previous page",
+      "next": "Next page",
+      "first": "First page",
+      "last": "Last page",
+      "page": "Page {{page}}",
+      "jumpToPage": "Choose a page"
+    },
+    "save": "Save",
+    "select": {
+      "empty": "No options",
+      "noMatches": "No matches"
+    },
+    "clear": "Clear"
+  },
+  "forms": {
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "minLength": "Minimum length: {{min}} characters.",
+      "maxLength": "Maximum length: {{max}} characters.",
+      "min": "Enter a value of {{min}} or more.",
+      "max": "Enter a value of {{max}} or less.",
+      "invalid": "Check this value."
+    }
+  },
+  "library": {
+    "formats": {
+      "pdf": "PDF",
+      "document": "Documents",
+      "presentation": "Presentations",
+      "spreadsheet": "Spreadsheets",
+      "ebook": "E-books"
+    },
+    "categories": {
+      "textbooks": "Textbooks",
+      "workbooks": "Workbooks",
+      "readers": "Readers",
+      "presentations": "Presentations",
+      "reference": "Reference",
+      "other": "Other"
+    },
+    "sort": {
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "titleAsc": "Title A–Z",
+      "titleDesc": "Title Z–A",
+      "largest": "Largest first",
+      "smallest": "Smallest first"
+    },
+    "toolbar": {
+      "search": "Search",
+      "searchPlaceholder": "Search by title or file name",
+      "category": "Category",
+      "allCategories": "All categories",
+      "format": "Format",
+      "allFormats": "All formats",
+      "sort": "Sort by",
+      "view": "View",
+      "grid": "Grid view",
+      "list": "List view"
+    },
+    "columns": {
+      "title": "Title",
+      "category": "Category",
+      "format": "Format",
+      "size": "Size",
+      "uploaded": "Uploaded"
+    },
+    "states": {
+      "emptyTitle": "No materials yet",
+      "emptyMessage": "Upload books and other materials to start building the library.",
+      "noResultsTitle": "No materials found",
+      "noResultsMessage": "Try a different search or clear the filters.",
+      "errorTitle": "Couldn’t load the library",
+      "errorMessage": "Check your connection and try again."
+    },
+    "resultCountOne": "{{count}} material",
+    "resultCountFew": "{{count}} materials",
+    "resultCountMany": "{{count}} materials",
+    "resultCountOther": "{{count}} materials",
+    "upload": {
+      "title": "Upload materials",
+      "dropHint": "Drag files here, or click to choose them",
+      "limits": "Accepted formats: {{formats}}. Maximum file size: {{size}}. Files per upload: up to {{count}}.",
+      "dropOverlay": "Drop files to upload",
+      "queueTitle": "Files",
+      "categoryForAll": "Category for all",
+      "chooseCategory": "Choose…",
+      "titleFor": "Title for {{name}}",
+      "categoryFor": "Category for {{name}}",
+      "remove": "Remove {{name}}",
+      "statusUploading": "Uploading… {{percent}}",
+      "statusDone": "Uploaded",
+      "statusFailed": "Upload failed",
+      "progressFor": "Upload progress for {{name}}",
+      "progressSummary": "Uploaded: {{done}} of {{total}}",
+      "startOne": "Upload {{count}} file",
+      "startFew": "Upload {{count}} files",
+      "startMany": "Upload {{count}} files",
+      "startOther": "Upload {{count}} files",
+      "retryFailed": "Retry failed",
+      "stop": "Stop",
+      "uploading": "Uploading…",
+      "successOne": "{{count}} file uploaded",
+      "successFew": "{{count}} files uploaded",
+      "successMany": "{{count}} files uploaded",
+      "successOther": "{{count}} files uploaded",
+      "errors": {
+        "unsupported": "This format isn’t supported.",
+        "empty": "The file is empty.",
+        "tooLarge": "The file is larger than {{size}}.",
+        "tooMany": "Too many files: up to {{count}} per upload."
+      }
+    },
+    "actions": {
+      "column": "Actions",
+      "label": "Actions for “{{title}}”",
+      "open": "Open",
+      "download": "Download",
+      "downloadFor": "Download “{{title}}”",
+      "edit": "Edit details",
+      "delete": "Delete",
+      "noFile": "Sample item, no file attached"
+    },
+    "edit": {
+      "success": "Changes saved"
+    },
+    "delete": {
+      "title": "Delete “{{title}}”?",
+      "message": "The material and its file will be removed from the library. This can’t be undone.",
+      "success": "“{{title}}” deleted"
+    }
   }
 }

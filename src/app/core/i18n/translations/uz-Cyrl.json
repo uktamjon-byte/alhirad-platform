@@ -1,51 +1,53 @@
 {
-  "nav": {
-    "dashboard": "Бошқарув панели",
-    "management": "Бошқарув",
-    "users": "Фойдаланувчилар",
-    "usersAgents": "Фойдаланувчилар / Агентлар",
-    "teachers": "Ўқитувчилар",
-    "students": "Ўқувчилар",
-    "groups": "Гуруҳлар",
-    "attendance": "Давомат",
-    "education": "Таълим",
-    "themes": "Мавзулар",
-    "levels": "Даражалар",
-    "tasks": "Топшириқлар",
-    "library": "Кутубхона",
-    "insights": "Таҳлил",
-    "teacherRatings": "Ўқитувчилар рейтинги",
-    "aiDashboard": "Сунъий интеллект панели",
-    "profile": "Профилим"
-  },
-  "actions": {
-    "addUser": "Фойдаланувчи қўшиш",
-    "addTeacher": "Ўқитувчи қўшиш",
-    "addStudent": "Ўқувчи қўшиш",
-    "createGroup": "Гуруҳ яратиш",
-    "createTheme": "Мавзу яратиш",
-    "addLevel": "Даража қўшиш",
-    "createTask": "Топшириқ яратиш",
-    "generateWithAi": "Сунъий интеллект билан яратиш",
-    "uploadFile": "Файл юклаш"
-  },
-  "shell": {
-    "skipToContent": "Асосий мазмунга ўтиш",
-    "mainNavigation": "Асосий навигация",
-    "breadcrumb": "Навигация йўли",
-    "openMenu": "Менюни очиш",
-    "closeMenu": "Менюни ёпиш",
-    "expandSidebar": "Ён панелни кенгайтириш",
-    "collapseSidebar": "Ён панелни йиғиш",
-    "language": "Тил",
-    "switchToLight": "Ёруғ режимга ўтиш",
-    "switchToDark": "Қоронғи режимга ўтиш",
-    "greetingMorning": "Хайрли тонг, {{name}}",
-    "greetingAfternoon": "Хайрли кун, {{name}}",
-    "greetingEvening": "Хайрли кеч, {{name}}",
-    "userMenu": "Фойдаланувчи менюси",
-    "logOut": "Чиқиш",
-    "placeholder": "Бу саҳифа вақтинчалик."
+  "admin": {
+    "nav": {
+      "dashboard": "Бошқарув панели",
+      "management": "Бошқарув",
+      "users": "Фойдаланувчилар",
+      "usersAgents": "Фойдаланувчилар / Агентлар",
+      "teachers": "Ўқитувчилар",
+      "students": "Ўқувчилар",
+      "groups": "Гуруҳлар",
+      "attendance": "Давомат",
+      "education": "Таълим",
+      "themes": "Мавзулар",
+      "levels": "Даражалар",
+      "tasks": "Топшириқлар",
+      "library": "Кутубхона",
+      "insights": "Таҳлил",
+      "teacherRatings": "Ўқитувчилар рейтинги",
+      "aiDashboard": "Сунъий интеллект панели",
+      "profile": "Профилим"
+    },
+    "shell": {
+      "skipToContent": "Асосий мазмунга ўтиш",
+      "mainNavigation": "Асосий навигация",
+      "breadcrumb": "Навигация йўли",
+      "openMenu": "Менюни очиш",
+      "closeMenu": "Менюни ёпиш",
+      "expandSidebar": "Ён панелни кенгайтириш",
+      "collapseSidebar": "Ён панелни йиғиш",
+      "language": "Тил",
+      "switchToLight": "Ёруғ режимга ўтиш",
+      "switchToDark": "Қоронғи режимга ўтиш",
+      "greetingMorning": "Хайрли тонг, {{name}}",
+      "greetingAfternoon": "Хайрли кун, {{name}}",
+      "greetingEvening": "Хайрли кеч, {{name}}",
+      "userMenu": "Фойдаланувчи менюси",
+      "logOut": "Чиқиш",
+      "placeholder": "Бу саҳифа вақтинчалик."
+    },
+    "actions": {
+      "addUser": "Фойдаланувчи қўшиш",
+      "addTeacher": "Ўқитувчи қўшиш",
+      "addStudent": "Ўқувчи қўшиш",
+      "createGroup": "Гуруҳ яратиш",
+      "createTheme": "Мавзу яратиш",
+      "addLevel": "Даража қўшиш",
+      "createTask": "Топшириқ яратиш",
+      "generateWithAi": "Сунъий интеллект билан яратиш",
+      "uploadFile": "Файл юклаш"
+    }
   },
   "status": {
     "notFoundTitle": "Саҳифа топилмади",
@@ -54,5 +56,157 @@
   },
   "roles": {
     "administrator": "Администратор"
+  },
+  "common": {
+    "cancel": "Бекор қилиш",
+    "close": "Ёпиш",
+    "ok": "ОК",
+    "discardChanges": {
+      "title": "Ўзгаришлар бекор қилинсинми?",
+      "message": "Ўзгаришлар сақланмаган. Ҳозир чиқиб кетсангиз, улар йўқолади.",
+      "confirm": "Сақламаслик"
+    },
+    "errors": {
+      "actionFailed": "Хатолик юз берди. Илтимос, қайта уриниб кўринг.",
+      "saveFailed": "Ўзгаришларни сақлаб бўлмади. Илтимос, қайта уриниб кўринг."
+    },
+    "loading": "Юкланмоқда…",
+    "tryAgain": "Қайта уриниш",
+    "clearFilters": "Филтрларни тозалаш",
+    "pagination": {
+      "range": "{{from}}–{{to}}, жами {{total}}",
+      "perPage": "Саҳифада",
+      "previous": "Олдинги саҳифа",
+      "next": "Кейинги саҳифа",
+      "first": "Биринчи саҳифа",
+      "last": "Охирги саҳифа",
+      "page": "{{page}}-саҳифа",
+      "jumpToPage": "Саҳифани танланг"
+    },
+    "save": "Сақлаш",
+    "select": {
+      "empty": "Вариантлар йўқ",
+      "noMatches": "Мос келадиган топилмади"
+    },
+    "clear": "Тозалаш"
+  },
+  "forms": {
+    "errors": {
+      "required": "Бу майдонни тўлдириш шарт.",
+      "email": "Тўғри электрон почта манзилини киритинг.",
+      "minLength": "Белгилар сони камида {{min}} та бўлиши керак.",
+      "maxLength": "Белгилар сони кўпи билан {{max}} та бўлиши керак.",
+      "min": "Қиймат камида {{min}} бўлиши керак.",
+      "max": "Қиймат кўпи билан {{max}} бўлиши керак.",
+      "invalid": "Бу қийматни текширинг."
+    }
+  },
+  "library": {
+    "formats": {
+      "pdf": "PDF",
+      "document": "Ҳужжатлар",
+      "presentation": "Тақдимотлар",
+      "spreadsheet": "Жадваллар",
+      "ebook": "Электрон китоблар"
+    },
+    "categories": {
+      "textbooks": "Дарсликлар",
+      "workbooks": "Иш дафтарлари",
+      "readers": "Ўқиш учун китоблар",
+      "presentations": "Тақдимотлар",
+      "reference": "Маълумотномалар",
+      "other": "Бошқа"
+    },
+    "sort": {
+      "newest": "Аввал янгилари",
+      "oldest": "Аввал эскилари",
+      "titleAsc": "Номи А–Я",
+      "titleDesc": "Номи Я–А",
+      "largest": "Аввал каттаси",
+      "smallest": "Аввал кичиги"
+    },
+    "toolbar": {
+      "search": "Қидириш",
+      "searchPlaceholder": "Ном ёки файл номи бўйича қидириш",
+      "category": "Тоифа",
+      "allCategories": "Барча тоифалар",
+      "format": "Формат",
+      "allFormats": "Барча форматлар",
+      "sort": "Саралаш",
+      "view": "Кўриниш",
+      "grid": "Плитка кўриниши",
+      "list": "Рўйхат кўриниши"
+    },
+    "columns": {
+      "title": "Номи",
+      "category": "Тоифа",
+      "format": "Формат",
+      "size": "Ҳажми",
+      "uploaded": "Юкланган сана"
+    },
+    "states": {
+      "emptyTitle": "Ҳозирча материаллар йўқ",
+      "emptyMessage": "Кутубхонани тўлдириш учун китоблар ва бошқа материалларни юкланг.",
+      "noResultsTitle": "Ҳеч нарса топилмади",
+      "noResultsMessage": "Бошқа сўров киритинг ёки филтрларни тозаланг.",
+      "errorTitle": "Кутубхонани юклаб бўлмади",
+      "errorMessage": "Уланишни текширинг ва қайта уриниб кўринг."
+    },
+    "resultCountOne": "{{count}} та материал",
+    "resultCountFew": "{{count}} та материал",
+    "resultCountMany": "{{count}} та материал",
+    "resultCountOther": "{{count}} та материал",
+    "upload": {
+      "title": "Материалларни юклаш",
+      "dropHint": "Файлларни шу ерга судраб келинг ёки танлаш учун босинг",
+      "limits": "Қабул қилинадиган форматлар: {{formats}}. Файлнинг энг катта ҳажми: {{size}}. Бир юклашда файллар сони: {{count}} тагача.",
+      "dropOverlay": "Юклаш учун файлларни қўйиб юборинг",
+      "queueTitle": "Файллар",
+      "categoryForAll": "Ҳаммаси учун тоифа",
+      "chooseCategory": "Танланг…",
+      "titleFor": "{{name}} учун ном",
+      "categoryFor": "{{name}} учун тоифа",
+      "remove": "{{name}} ни олиб ташлаш",
+      "statusUploading": "Юкланмоқда… {{percent}}",
+      "statusDone": "Юкланди",
+      "statusFailed": "Юклаб бўлмади",
+      "progressFor": "{{name}} юкланиш жараёни",
+      "progressSummary": "Юкланди: {{done}} / {{total}}",
+      "startOne": "{{count}} та файлни юклаш",
+      "startFew": "{{count}} та файлни юклаш",
+      "startMany": "{{count}} та файлни юклаш",
+      "startOther": "{{count}} та файлни юклаш",
+      "retryFailed": "Муваффақиятсизларини қайта юклаш",
+      "stop": "Тўхтатиш",
+      "uploading": "Юкланмоқда…",
+      "successOne": "{{count}} та файл юкланди",
+      "successFew": "{{count}} та файл юкланди",
+      "successMany": "{{count}} та файл юкланди",
+      "successOther": "{{count}} та файл юкланди",
+      "errors": {
+        "unsupported": "Бу формат қўллаб-қувватланмайди.",
+        "empty": "Файл бўш.",
+        "tooLarge": "Файл {{size}} дан катта.",
+        "tooMany": "Файллар жуда кўп: бир юклашда {{count}} тагача."
+      }
+    },
+    "actions": {
+      "column": "Амаллар",
+      "label": "«{{title}}» учун амаллар",
+      "open": "Очиш",
+      "download": "Юклаб олиш",
+      "downloadFor": "«{{title}}» ни юклаб олиш",
+      "edit": "Маълумотларни таҳрирлаш",
+      "delete": "Ўчириш",
+      "noFile": "Намуна, файл бириктирилмаган"
+    },
+    "edit": {
+      "success": "Ўзгаришлар сақланди"
+    },
+    "delete": {
+      "title": "«{{title}}» ўчирилсинми?",
+      "message": "Материал ва унинг файли кутубхонадан ўчирилади. Бу амални бекор қилиб бўлмайди.",
+      "success": "«{{title}}» ўчирилди"
+    }
   }
 }

@@ -13,11 +13,13 @@ This file documents only what is actually decided or present in the repository t
 | `@ng-bootstrap/ng-bootstrap` | `19.0.1` | Angular-native interactive primitives that reuse the Bootstrap CSS already loaded (modal, dropdown, offcanvas, tooltip/popover, accordion, nav/tabs, pagination, toast). The lazy shell uses dropdown and offcanvas, which work under zoneless change detection. |
 | `@popperjs/core` | `2.11.8` | Peer dependency of `ng-bootstrap` (positioning engine). Not directly used by app code. |
 | `@angular/cdk` | `20.2.14` | Peer dependency of PrimeNG. The lazy shell uses `BreakpointObserver`. |
-| `primeng` | `20.4.0` | **Installed, not yet configured.** Community build; never use `-lts` builds without a paid licence. No `providePrimeNG(...)` call exists, no theme/passthrough CSS is loaded, and `@angular/animations`/`provideAnimations()` is not wired into `app.config.ts` yet. Intended role (decided in design discussion, not yet implemented): used narrowly for the handful of complex widgets Bootstrap has no equivalent for — primarily the data table (`p-table`) and advanced selects — in **unstyled/passthrough mode**, styled to match Bootstrap rather than PrimeNG's own theme. It is explicitly **not** meant to become a second, parallel design system. |
+| `primeng` | `20.4.0` | **The standard for list pages** (decided 2026-12-03, superseding the Bootstrap `.table` decision of 2026-12-02): `p-table` in lazy mode, `p-paginator`, `p-select`, `pInputText` in `p-iconfield`, and `p-selectbutton`. Styled through one preset mapped to our tokens (`shared/primeng/app-preset.ts`), so it doesn't become a second design system. Community build; never use `-lts` builds without a paid licence. Setup is under [PrimeNG](#styling-and-build-decisions) below. |
+| `@primeuix/themes` | `1.2.5` (exact) | PrimeNG's theme tokens. Only Aura's base and the components the app renders are imported. Added 2026-12-03. |
 | `@fontsource/public-sans` | `5.3.0` | Self-hosted Public Sans, matching the Vuexy reference typography. Imported in `src/styles/vendor/_fonts.scss`. |
 | `@fontsource/noto-sans` | `5.3.0` | Self-hosted Cyrillic letters for Russian, Tajik, and Uzbek, which Public Sans lacks. Declared in `src/styles/vendor/_fonts.scss`. |
 | `@jsverse/transloco` | `8.4.0` | Runtime translation. See [Localization](#localization). |
 | `@tabler/icons-webfont` | `3.50.0` | Primary icon system (`ti ti-*` classes), matching the Vuexy reference. Ships as a generated subset from an allowlist, never the full 240.5 kB stylesheet. |
+| `@angular/forms` | `20.3.x` | Forms. **Typed Reactive Forms** (`FormGroup<…>`, `nonNullable`), decided 2026-12-02. `shared/ui/form-field/` renders labels, help, and validation messages. |
 | RxJS | `~7.8.0` | Angular's reactive primitives (HttpClient, Router events, etc.). No app-level RxJS usage yet. |
 
 No state-management library (NgRx, Akita, etc.) is installed. No `HttpClient` provider is configured (`provideHttpClient` is not called in `app.config.ts`). No `environments/` folder exists. **State management and API-integration approach are open questions**, not decisions — see below.
@@ -45,8 +47,12 @@ src/
       not-found/      — the shared Not Found page
     shared/
       ui/logo/        — the logo mark, used by admin and Not Found
-    admin/            — the admin interface: admin.routes.ts, layout, sidebar, topbar, page header,
-                        placeholder page, navigation, mock data
+      ui/confirm-dialog/, ui/toasts/, ui/empty-state/, ui/form-field/
+                      — application-wide UI pieces, presentation only (01-design-system.md, Part B)
+    admin/            — the admin interface: admin.routes.ts and the admin-* shell (layout,
+                        sidebar, topbar, page header, greeting, placeholder page, navigation,
+                        mock data)
+      features/       — admin business features, such as library/
   main.ts
   styles.scss         — global style entry point
   styles/             — tokens, vendor, base, components; see code-standards.md
@@ -55,7 +61,7 @@ public/
   favicon.svg
 ```
 
-The folder convention is in [code-standards.md](./code-standards.md#project-file-and-folder-organization): `core/` for the shared foundation, one top-level folder per interface (`admin/` now), `shared/ui/` for reusable UI, and `features/` for business features. Routing is described in [Routing and interfaces](#routing-and-interfaces).
+The folder convention is in [code-standards.md](./code-standards.md#project-file-and-folder-organization): `core/` for the shared foundation, one top-level folder per interface (`admin/` now), each holding its own `features/`, and `shared/` for reusable UI and helpers. Routing is described in [Routing and interfaces](#routing-and-interfaces).
 
 There is no backend in this repository. The admin panel is a pure Angular SPA; API integration, auth token storage/refresh, and any backend contract are all undecided (see Open architectural questions).
 
@@ -72,8 +78,8 @@ There is no backend in this repository. The admin panel is a pure Angular SPA; A
 - **Standalone components only** — no `NgModule` should be introduced.
 - **Strict TypeScript and strict Angular template type-checking are on** (see `tsconfig.json`: `strict`, `strictTemplates`, `strictInjectionParameters`, `strictInputAccessModifiers`, `noImplicitOverride`, `noPropertyAccessFromIndexSignature`). Code must satisfy these, not relax them.
 - **Component style budget:** `anyComponentStyle` is capped at 4 kB warning / 8 kB error per `angular.json`. Keep component SCSS lean; shared/common styles belong in global stylesheets, not duplicated per component.
-- **Initial bundle budget:** 500 kB warning / 1 MB error. Factor this in before adding further dependencies or large assets. The budget holds only if `ng-bootstrap`, PrimeNG, `@angular/cdk`, and Transloco stay out of the eager root, and the shared foundation route and every interface are lazy-loaded. See [Styling and build decisions](#styling-and-build-decisions).
-- **PrimeNG is scoped to complex widgets only**, run unstyled/passthrough — it must not become a second design system alongside Bootstrap.
+- **Initial bundle budget:** 525 kB warning / 1 MB error (raised from 500 kB on 2026-12-03, by user decision, when PrimeNG arrived). Factor this in before adding further dependencies or large assets. The budget holds only if `ng-bootstrap`, PrimeNG, `@angular/cdk`, and Transloco stay out of the eager root, and the shared foundation route and every interface are lazy-loaded. See [Styling and build decisions](#styling-and-build-decisions).
+- **PrimeNG is the list-page toolkit** (table, paginator, select, text input, select button), styled only through the shared preset. Bootstrap and `ng-bootstrap` still cover layout, buttons, cards, forms in dialogs, modals, dropdown menus, tooltips, and toasts.
 
 ## Styling and build decisions
 
@@ -102,9 +108,13 @@ Decided 2026-11-04 and implemented 2026-11-05, except PrimeNG configuration. Tri
 | Refined shell build (2026-11-06, search deleted) | 469.93 kB | 92.44 kB | Pass; `admin-layout` chunk 69.00 kB |
 | Localization, Transloco in the root | 493.00 kB | 99.11 kB | Rejected: only 7 kB of headroom |
 | Localization, Transloco on the lazy route (2026-11-06) | 475.44 kB | 94.31 kB | Pass; `shell-routes` chunk 89.78 kB |
-| **Application foundation** (2026-11-12) | 474.09 kB | 93.04 kB | Pass; `admin-routes` 71.94 kB, Transloco 16.52 kB, `foundation-routes` 2.43 kB |
+| Application foundation (2026-11-12) | 474.09 kB | 93.04 kB | Pass; `admin-routes` 71.94 kB, Transloco 16.52 kB, `foundation-routes` 2.43 kB |
+| Shared UI standards (2026-12-02) | 476.05 kB | 93.19 kB | Pass; table CSS is initial. `admin-routes` 95.32 kB, mostly `NgbModal` for `ConfirmDialog` |
+| Library on PrimeNG, full Aura preset | 505.29 kB | 101.47 kB | Over 500 kB; `admin-routes` 144.24 kB (Aura tokens for ~90 components), `library-routes` 586.10 kB |
+| Animations provider on the admin route | 502.08 kB | 100.75 kB | Rejected: sorting and paging stopped updating the page (zoneless) |
+| **PrimeNG standard** (2026-12-03) | 505.29 kB | 101.48 kB | Pass with the 525 kB budget; `admin-routes` 58.18 kB (12.7 kB transfer), `library-routes` 586.16 kB (103.9 kB transfer) |
 
-The actual build leaves about 25 kB of initial headroom, so watch the number whenever something is added to the root. That is less than the trial's 56 kB because real shell code still grows the initial bundle indirectly: only 0.5 kB of the initial JavaScript is app code, and the increase is Angular framework code that lazy components use and that would otherwise be tree-shaken, placed in chunks the root imports. `ng-bootstrap`, Popper, and CDK remain in the lazy chunk.
+With PrimeNG the initial bundle grew by 26 kB with no PrimeNG code in it: about 3 kB is the root animation renderer, and the rest is Angular framework code that PrimeNG uses, placed in chunks the root imports. The build leaves about 20 kB of headroom under the 525 kB budget. Earlier, the build left about 25 kB of initial headroom, so watch the number whenever something is added to the root. That is less than the trial's 56 kB because real shell code still grows the initial bundle indirectly: only 0.5 kB of the initial JavaScript is app code, and the increase is Angular framework code that lazy components use and that would otherwise be tree-shaken, placed in chunks the root imports. `ng-bootstrap`, Popper, and CDK remain in the lazy chunk.
 
 **Icon subset**
 
@@ -114,8 +124,12 @@ A trial with 22 icons produced about 1.6 kB of source and needed 2 of Tabler's f
 
 - Why not `-lts`: `20.5.1-lts` calls `LicenseManager.check()` from its base component and adds a `<marquee>` banner to `<body>` when the key is invalid, and its licence requires payment. No key exists in this repo.
 - Why `20.4.0`: it has no `LicenseManager`, peers on Angular `^20.0.4`, and has the same number of `ptm`/`pBind` hooks in table, multiselect, and autocomplete. As a community build, it won't receive LTS fixes.
-- Configure with the first data table, not before: `providePrimeNG({ unstyled: true, pt: ... })`, with `pt` mapped onto Bootstrap classes such as `.table`, and `styles/vendor/_primeng.scss` only for what classes can't cover. Confirm then whether `provideAnimationsAsync()` is needed.
-- Start that work with a small spike: the hooks are confirmed in the `20.4.0` source, but `p-table` hasn't been rendered unstyled yet.
+- **Setup** (2026-12-03): `providePrimeNgSetup()` in `shared/primeng/primeng-setup.ts`, provided on each interface's route (`admin.routes.ts` now). It applies the theme and keeps PrimeNG's own text (paginator and select labels) in the interface language through `PrimeNG.setTranslation()`.
+- **Not `providePrimeNG()`:** it applies its config inside `provideAppInitializer`, and app initializers don't run for lazy route providers, so the config would be silently ignored. The setup calls `PrimeNG.setConfig()` from `provideEnvironmentInitializer` instead.
+- **`provideAnimationsAsync()` is in `app.config.ts`** and must stay there. PrimeNG animates through `@angular/animations`. Provided on the admin route instead, the animation renderer stopped the page updating after a sort or page change under zoneless change detection (tried 2026-12-03). The async variant still loads the animation engine itself lazily.
+- **Styled, not unstyled:** a preset (`shared/primeng/app-preset.ts`) built on Aura, with every color pointing at our Bootstrap and `--app-*` CSS variables, so PrimeNG follows `data-bs-theme` with no extra CSS. The dark scheme gets its own surface scale, because Aura reads that scale in the opposite direction in dark mode.
+- **Only the components we render:** the preset imports Aura's `base` and one token module per component. Aura's full preset put about 86 kB more into every admin page. **A PrimeNG component whose tokens aren't listed renders unstyled**, so add its module (`@primeuix/themes/aura/<name>`) when a page first uses it.
+- **Cost per list page:** `p-table` imports its column-filter widgets (date picker, select, checkbox, button) whether or not they're used. The Library's lazy chunk went from 63 kB (15.8 kB transfer) to 586 kB (103.9 kB transfer), and later list pages share most of that code.
 
 ## Localization
 
@@ -139,18 +153,18 @@ Decided and implemented 2026-11-12, through [04-application-foundation.md](./fea
 ├─ ''                     lazy admin/admin.routes.ts → AdminLayout
 │  ├─ '' → dashboard
 │  ├─ feature routes      listed first, each claiming its path and everything under it
-│  ├─ placeholders        generated from navigation.ts for unclaimed pages, plus profile
+│  ├─ placeholders        generated from admin-navigation.ts for unclaimed pages, plus profile
 │  └─ (no '**')
 └─ '**'                   NotFoundPage, outside every layout
 ```
 
 - **Each interface is its own lazy chunk** under the shared route, so the login page won't download admin code, and the admin chunk carries `ng-bootstrap` and CDK.
-- **Setup never runs in guards.** Preferences restore in the app initializer and the language in a resolver, which runs only after every guard passes. Guards decide access only.
+- **Setup never runs in guards.** Preferences restore in the app initializer and the language in a resolver, which runs only after every guard passes. Guards decide access only, with one exception: a feature's `canDeactivate` may ask "Discard changes?" before leaving a dirty form (decided 2026-12-02).
 - **Not Found** catches what no interface matched. Its link goes to `/`, where the app decides each user's landing page, so it needs no knowledge of roles. An interface that wants Not Found inside its own layout can add its own `'**'` child reusing `NotFoundPage`, once its guard exists.
 - **Not Found and Access Denied stay separate.** A missing route is Not Found. A permission guard must redirect to an explicit Access Denied state, never fall through to `'**'`, which would report a forbidden page as missing.
 - **Page titles:** routes set a translation key in Angular's `title`. `PageTitleStrategy` (root) records the key, and `provideTranslatedTitle()` (shared route) sets `<Page> · alhirad AI`, again on language change. Pages without a title show `alhirad AI`.
-- **Placeholders to features:** add a feature to `featureRoutes` in `admin.routes.ts`, and no placeholder is generated for its pages. When none remain, delete `placeholderRoute`, `PlaceholderPage`, and `shell.mock.ts`, and `navigation.ts` describes only the menu.
-- **Breadcrumbs** come from the page's own route `data.breadcrumb`, read by `PageHeader` through `ActivatedRoute`. Angular doesn't pass `data` down to children with a non-empty path, so nested feature routes set it on each leaf. Detail pages such as a student's name will need a resolved last crumb, built with the first detail page.
+- **Placeholders to features:** add a feature to `featureRoutes` in `admin.routes.ts`, and no placeholder is generated for its pages. When none remain, delete `placeholderRoute`, `AdminPlaceholderPage`, and `admin-shell.mock.ts`, and `admin-navigation.ts` describes only the menu.
+- **Breadcrumbs** come from the page's own route `data.breadcrumb`, read by `AdminPageHeader` through `ActivatedRoute`. Angular doesn't pass `data` down to children with a non-empty path, so nested feature routes set it on each leaf. Detail pages such as a student's name will need a resolved last crumb, built with the first detail page.
 - **Theme flash:** the initializer applies the saved theme before any lazy chunk loads (measured at 42 ms), but after the first paint (32 ms), so a dark-mode reload can show the light background for a frame. Only an inline script in `index.html` removes that. It's deferred: it duplicates the storage key outside `Preferences`, needs a hash or nonce under a Content-Security-Policy (the builder's experimental `security.autoCsp` can hash it), and can only ever read the device's value, not an account's.
 
 **Future authentication and authorization** (architecture only; nothing is implemented):

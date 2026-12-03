@@ -1,0 +1,15 @@
+<label class="form-label" [for]="controlId()">
+  {{ label() | transloco }}
+  @if (required()) {
+    <span class="text-danger-emphasis" aria-hidden="true">*</span>
+  }
+</label>
+<ng-content />
+@if (error(); as error) {
+  <div class="invalid-feedback d-block" [id]="errorId">
+    {{ error.key | transloco: error.params }}
+  </div>
+}
+@if (help(); as help) {
+  <div class="form-text" [id]="helpId">{{ help | transloco }}</div>
+}

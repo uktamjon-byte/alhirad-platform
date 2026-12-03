@@ -3,7 +3,7 @@
   href="#main-content"
   (click)="skipToContent($event)"
 >
-  {{ 'shell.skipToContent' | transloco }}
+  {{ 'admin.shell.skipToContent' | transloco }}
 </a>
 
 <div class="shell" [class.shell-collapsed]="collapsed()">
@@ -17,7 +17,7 @@
       (focusin)="onFocusIn($event)"
       (focusout)="onFocusOut($event)"
     >
-      <app-sidebar
+      <app-admin-sidebar
         [collapsed]="collapsed()"
         [rail]="rail()"
         (toggleCollapse)="toggleCollapse()"
@@ -36,15 +36,17 @@
   }
 
   <div class="shell-page">
-    <app-topbar (menuClick)="openOffcanvas()" />
+    <app-admin-topbar (menuClick)="openOffcanvas()" />
     <main #main id="main-content" class="container-xxl px-3 px-sm-4 py-4" tabindex="-1">
       <router-outlet />
     </main>
   </div>
 </div>
 
+<app-toast-host />
+
 <ng-template #offcanvasSidebar>
   <aside class="h-100">
-    <app-sidebar [offcanvas]="true" (closeRequest)="closeOffcanvas()" (navigated)="onNavigated()" />
+    <app-admin-sidebar [offcanvas]="true" (closeRequest)="closeOffcanvas()" (navigated)="onNavigated()" />
   </aside>
 </ng-template>

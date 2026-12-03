@@ -1,0 +1,50 @@
+@let item = material();
+<button
+  type="button"
+  class="btn btn-icon btn-icon-sm"
+  [class.opacity-50]="!item.hasFile"
+  [attr.aria-disabled]="item.hasFile ? null : 'true'"
+  [attr.aria-label]="'library.actions.downloadFor' | transloco: { title: item.title }"
+  [ngbTooltip]="(item.hasFile ? 'library.actions.download' : 'library.actions.noFile') | transloco"
+  container="body"
+  (click)="download()"
+>
+  <i class="ti ti-download" aria-hidden="true"></i>
+</button>
+
+<div ngbDropdown #menu="ngbDropdown" container="body" placement="bottom-end">
+  <button
+    type="button"
+    class="btn btn-icon btn-icon-sm"
+    #toggle
+    ngbDropdownToggle
+    [attr.aria-label]="'library.actions.label' | transloco: { title: item.title }"
+  >
+    <i class="ti ti-dots-vertical" aria-hidden="true"></i>
+  </button>
+  <div ngbDropdownMenu class="material-menu">
+    <button type="button" ngbDropdownItem [disabled]="!item.hasFile" (click)="run(menu, toggle, 'open')">
+      <i class="ti ti-external-link me-2" aria-hidden="true"></i>{{ 'library.actions.open' | transloco }}
+    </button>
+    <button type="button" ngbDropdownItem (click)="run(menu, toggle, 'edit')">
+      <i class="ti ti-pencil me-2" aria-hidden="true"></i>{{ 'library.actions.edit' | transloco }}
+    </button>
+    <button type="button" ngbDropdownItem [disabled]="!item.hasFile" (click)="run(menu, toggle, 'download')">
+      <i class="ti ti-download me-2" aria-hidden="true"></i>{{ 'library.actions.download' | transloco }}
+    </button>
+    @if (!item.hasFile) {
+      <p class="dropdown-item-text small text-body-secondary mb-0">
+        {{ 'library.actions.noFile' | transloco }}
+      </p>
+    }
+    <div class="dropdown-divider"></div>
+    <button
+      type="button"
+      ngbDropdownItem
+      class="text-danger-emphasis"
+      (click)="run(menu, toggle, 'delete')"
+    >
+      <i class="ti ti-trash me-2" aria-hidden="true"></i>{{ 'library.actions.delete' | transloco }}
+    </button>
+  </div>
+</div>

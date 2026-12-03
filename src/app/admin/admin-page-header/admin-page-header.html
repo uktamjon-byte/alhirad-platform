@@ -1,0 +1,23 @@
+<div class="page-header-heading">
+  <h1 class="h4 mb-0" tabindex="-1">{{ title() }}</h1>
+  @if (breadcrumb.length) {
+    <nav class="mt-1" [attr.aria-label]="'admin.shell.breadcrumb' | transloco">
+      <ol class="breadcrumb flex-nowrap mb-0">
+        @for (crumb of breadcrumb; track crumb.label; let last = $last) {
+          @if (last) {
+            <li class="breadcrumb-item text-truncate active" aria-current="page">
+              {{ crumb.label | transloco }}
+            </li>
+          } @else if (crumb.route) {
+            <li class="breadcrumb-item text-truncate">
+              <a [routerLink]="crumb.route">{{ crumb.label | transloco }}</a>
+            </li>
+          } @else {
+            <li class="breadcrumb-item text-truncate">{{ crumb.label | transloco }}</li>
+          }
+        }
+      </ol>
+    </nav>
+  }
+</div>
+<ng-content />

@@ -1,0 +1,210 @@
+<div class="modal-header">
+  <h2 class="modal-title h5" id="upload-dialog-title">{{ 'library.upload.title' | transloco }}</h2>
+  <button
+    type="button"
+    class="btn-close"
+    [attr.aria-label]="'common.close' | transloco"
+    [disabled]="running()"
+    (click)="close()"
+  ></button>
+</div>
+
+<div class="modal-body">
+  <button
+    type="button"
+    class="upload-drop-zone"
+    data-focus="choose"
+    [class.is-dragging]="dragging()"
+    [disabled]="running()"
+    (click)="fileInput.click()"
+  >
+    <span class="avatar avatar-lg bg-label-primary mb-2" aria-hidden="true">
+      <i class="ti ti-cloud-upload"></i>
+    </span>
+    <span class="d-block fw-medium text-body-emphasis">{{ 'library.upload.dropHint' | transloco }}</span>
+    <span class="d-block small text-body-secondary mt-1">
+      {{ 'library.upload.limits' | transloco: limits() }}
+    </span>
+  </button>
+  <input
+    #fileInput
+    type="file"
+    class="d-none"
+    multiple
+    tabindex="-1"
+    aria-hidden="true"
+    [accept]="accept"
+    (change)="onPicked(fileInput)"
+  />
+
+  @if (items().length) {
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-4 mb-2">
+      <h3 class="h6 mb-0">{{ 'library.upload.queueTitle' | transloco }}</h3>
+      @if (pending().length > 1) {
+        <div class="d-flex align-items-center gap-2">
+          <label for="upload-category-all" class="small text-body-secondary">
+            {{ 'library.upload.categoryForAll' | transloco }}
+          </label>
+          <select
+            id="upload-category-all"
+            class="form-select form-select-sm w-auto"
+            [disabled]="running()"
+            (change)="setCategoryForAll($any($event.target).value)"
+          >
+            <option value="" selected disabled>{{ 'library.upload.chooseCategory' | transloco }}</option>
+            @for (category of categories; track category.id) {
+              <option [value]="category.id">{{ category.label | transloco }}</option>
+            }
+          </select>
+        </div>
+      }
+    </div>
+
+    <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+      @for (item of items(); track item.id) {
+        <li class="border rounded p-3">
+          <div class="d-flex align-items-start gap-3">
+            @if (item.status === 'rejected' || !item.family) {
+              <span class="avatar rounded bg-label-danger fs-4" aria-hidden="true">
+                <i class="ti ti-file-x"></i>
+              </span>
+            } @else {
+              <app-format-tile [family]="item.family" />
+            }
+
+            <div class="upload-row-body flex-grow-1">
+              @if (item.status === 'rejected') {
+                <div class="fw-medium text-body-emphasis text-break">{{ item.file.name }}</div>
+                <div class="small text-danger-emphasis">
+                  {{ item.rejection?.key ?? '' | transloco: item.rejection?.params }}
+                </div>
+              } @else {
+                @let error = titleError(item);
+                <div class="row g-2" [formGroup]="item.form">
+                  <div class="col-md-7">
+                    <label class="visually-hidden" [for]="'upload-title-' + item.id">
+                      {{ 'library.upload.titleFor' | transloco: { name: item.file.name } }}
+                    </label>
+                    <input
+                      class="form-control form-control-sm"
+                      formControlName="title"
+                      required
+                      [id]="'upload-title-' + item.id"
+                      [class.is-invalid]="error"
+                      [attr.aria-invalid]="error ? 'true' : null"
+                      [attr.aria-describedby]="error ? 'upload-title-error-' + item.id : null"
+                    />
+                    @if (error) {
+                      <div class="invalid-feedback d-block" [id]="'upload-title-error-' + item.id">
+                        {{ error.key | transloco: error.params }}
+                      </div>
+                    }
+                  </div>
+                  <div class="col-md-5">
+                    <label class="visually-hidden" [for]="'upload-category-' + item.id">
+                      {{ 'library.upload.categoryFor' | transloco: { name: item.file.name } }}
+                    </label>
+                    <select
+                      class="form-select form-select-sm"
+                      formControlName="category"
+                      [id]="'upload-category-' + item.id"
+                    >
+                      @for (category of categories; track category.id) {
+                        <option [value]="category.id">{{ category.label | transloco }}</option>
+                      }
+                    </select>
+                  </div>
+                </div>
+                <div class="small text-body-secondary text-break mt-1">
+                  {{ item.file.name }}<span aria-hidden="true"> · </span>{{ size(item) }}
+                </div>
+
+                @if (item.status !== 'queued') {
+                  <div
+                    class="progress mt-2"
+                    role="progressbar"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    [attr.aria-valuenow]="progressValue(item)"
+                    [attr.aria-label]="'library.upload.progressFor' | transloco: { name: item.file.name }"
+                  >
+                    <div
+                      class="progress-bar"
+                      [class.bg-success]="item.status === 'done'"
+                      [class.bg-danger]="item.status === 'failed'"
+                      [style.width.%]="item.progress * 100"
+                    ></div>
+                  </div>
+                  <div class="small mt-1">
+                    @switch (item.status) {
+                      @case ('uploading') {
+                        <span class="text-body-secondary">
+                          {{ 'library.upload.statusUploading' | transloco: { percent: percent(item) } }}
+                        </span>
+                      }
+                      @case ('done') {
+                        <span class="text-success-emphasis">
+                          <i class="ti ti-check me-1" aria-hidden="true"></i>{{ 'library.upload.statusDone' | transloco }}
+                        </span>
+                      }
+                      @case ('failed') {
+                        <span class="text-danger-emphasis">
+                          <i class="ti ti-alert-circle me-1" aria-hidden="true"></i>{{ 'library.upload.statusFailed' | transloco }}
+                        </span>
+                      }
+                    }
+                  </div>
+                }
+              }
+            </div>
+
+            @if (item.status !== 'done' && item.status !== 'uploading') {
+              <button
+                type="button"
+                class="btn btn-icon btn-icon-sm"
+                [attr.aria-label]="'library.upload.remove' | transloco: { name: item.file.name }"
+                [attr.title]="'library.upload.remove' | transloco: { name: item.file.name }"
+                [disabled]="running()"
+                (click)="remove(item.id)"
+              >
+                <i class="ti ti-x" aria-hidden="true"></i>
+              </button>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</div>
+
+<div class="modal-footer">
+  <p class="visually-hidden" aria-live="polite">
+    @if (running() || doneCount() > 0) {
+      {{ 'library.upload.progressSummary' | transloco: summary() }}
+    }
+  </p>
+  @if (running()) {
+    <button
+      type="button"
+      class="btn btn-label-secondary"
+      data-focus="stop"
+      [disabled]="stopping()"
+      (click)="stop()"
+    >
+      {{ 'library.upload.stop' | transloco }}
+    </button>
+    <button type="button" class="btn btn-primary" disabled aria-busy="true">
+      <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+      {{ 'library.upload.uploading' | transloco }}
+    </button>
+  } @else {
+    <button type="button" class="btn btn-label-secondary" data-focus="close" (click)="close()">
+      {{ (doneCount() > 0 ? 'common.close' : 'common.cancel') | transloco }}
+    </button>
+    @if (pending().length > 0) {
+      <button type="button" class="btn btn-primary" data-focus="start" (click)="start()">
+        <i class="ti ti-upload me-1" aria-hidden="true"></i>{{ startLabel().key | transloco: startLabel().params }}
+      </button>
+    }
+  }
+</div>

@@ -1,0 +1,64 @@
+<p-iconfield class="library-search">
+  <p-inputicon class="ti ti-search" />
+  <input
+    pInputText
+    id="library-search"
+    type="search"
+    class="w-100"
+    autocomplete="off"
+    [attr.aria-label]="'library.toolbar.search' | transloco"
+    [placeholder]="'library.toolbar.searchPlaceholder' | transloco"
+    [value]="searchText()"
+    (input)="onSearchInput($any($event.target).value)"
+  />
+</p-iconfield>
+
+<p-select
+  inputId="library-category"
+  [options]="categoryOptions()"
+  optionLabel="label"
+  optionValue="value"
+  [ngModel]="state().category"
+  [showClear]="true"
+  [placeholder]="'library.toolbar.allCategories' | transloco"
+  [ariaLabel]="'library.toolbar.category' | transloco"
+  (onChange)="categoryChange.emit($event.value ?? null)"
+/>
+
+<p-select
+  inputId="library-format"
+  [options]="formatOptions()"
+  optionLabel="label"
+  optionValue="value"
+  [ngModel]="state().family"
+  [showClear]="true"
+  [placeholder]="'library.toolbar.allFormats' | transloco"
+  [ariaLabel]="'library.toolbar.format' | transloco"
+  (onChange)="familyChange.emit($event.value ?? null)"
+/>
+
+<p-select
+  inputId="library-sort"
+  [options]="sortChoices()"
+  optionLabel="label"
+  optionValue="value"
+  [ngModel]="state().sort"
+  [ariaLabel]="'library.toolbar.sort' | transloco"
+  (onChange)="sortChange.emit($event.value)"
+/>
+
+<p-selectbutton
+  class="ms-sm-auto"
+  [options]="viewOptions()"
+  optionLabel="label"
+  optionValue="value"
+  [allowEmpty]="false"
+  [ngModel]="state().view"
+  [attr.aria-label]="'library.toolbar.view' | transloco"
+  (onChange)="onView($event.value)"
+>
+  <ng-template #item let-option>
+    <i [class]="option.icon" aria-hidden="true"></i>
+    <span class="visually-hidden">{{ option.label }}</span>
+  </ng-template>
+</p-selectbutton>

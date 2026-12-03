@@ -23,3 +23,11 @@
     display: none;
   }
 }
+
+// For table rows and dense toolbars.
+.btn-icon-sm {
+  --bs-btn-font-size: #{$font-size-lg};
+
+  inline-size: $app-icon-button-size-sm;
+  block-size: $app-icon-button-size-sm;
+}

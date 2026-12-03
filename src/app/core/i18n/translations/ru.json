@@ -1,51 +1,53 @@
 {
-  "nav": {
-    "dashboard": "Панель управления",
-    "management": "Управление",
-    "users": "Пользователи",
-    "usersAgents": "Пользователи / Агенты",
-    "teachers": "Преподаватели",
-    "students": "Студенты",
-    "groups": "Группы",
-    "attendance": "Посещаемость",
-    "education": "Обучение",
-    "themes": "Темы",
-    "levels": "Уровни",
-    "tasks": "Задания",
-    "library": "Библиотека",
-    "insights": "Аналитика",
-    "teacherRatings": "Рейтинг преподавателей",
-    "aiDashboard": "Панель ИИ",
-    "profile": "Мой профиль"
-  },
-  "actions": {
-    "addUser": "Добавить пользователя",
-    "addTeacher": "Добавить преподавателя",
-    "addStudent": "Добавить студента",
-    "createGroup": "Создать группу",
-    "createTheme": "Создать тему",
-    "addLevel": "Добавить уровень",
-    "createTask": "Создать задание",
-    "generateWithAi": "Сгенерировать с помощью ИИ",
-    "uploadFile": "Загрузить файл"
-  },
-  "shell": {
-    "skipToContent": "Перейти к содержимому",
-    "mainNavigation": "Основная навигация",
-    "breadcrumb": "Навигационная цепочка",
-    "openMenu": "Открыть меню",
-    "closeMenu": "Закрыть меню",
-    "expandSidebar": "Развернуть боковую панель",
-    "collapseSidebar": "Свернуть боковую панель",
-    "language": "Язык",
-    "switchToLight": "Включить светлую тему",
-    "switchToDark": "Включить тёмную тему",
-    "greetingMorning": "Доброе утро, {{name}}",
-    "greetingAfternoon": "Добрый день, {{name}}",
-    "greetingEvening": "Добрый вечер, {{name}}",
-    "userMenu": "Меню пользователя",
-    "logOut": "Выйти",
-    "placeholder": "Эта страница пока является заглушкой."
+  "admin": {
+    "nav": {
+      "dashboard": "Панель управления",
+      "management": "Управление",
+      "users": "Пользователи",
+      "usersAgents": "Пользователи / Агенты",
+      "teachers": "Преподаватели",
+      "students": "Студенты",
+      "groups": "Группы",
+      "attendance": "Посещаемость",
+      "education": "Обучение",
+      "themes": "Темы",
+      "levels": "Уровни",
+      "tasks": "Задания",
+      "library": "Библиотека",
+      "insights": "Аналитика",
+      "teacherRatings": "Рейтинг преподавателей",
+      "aiDashboard": "Панель ИИ",
+      "profile": "Мой профиль"
+    },
+    "shell": {
+      "skipToContent": "Перейти к содержимому",
+      "mainNavigation": "Основная навигация",
+      "breadcrumb": "Навигационная цепочка",
+      "openMenu": "Открыть меню",
+      "closeMenu": "Закрыть меню",
+      "expandSidebar": "Развернуть боковую панель",
+      "collapseSidebar": "Свернуть боковую панель",
+      "language": "Язык",
+      "switchToLight": "Включить светлую тему",
+      "switchToDark": "Включить тёмную тему",
+      "greetingMorning": "Доброе утро, {{name}}",
+      "greetingAfternoon": "Добрый день, {{name}}",
+      "greetingEvening": "Добрый вечер, {{name}}",
+      "userMenu": "Меню пользователя",
+      "logOut": "Выйти",
+      "placeholder": "Эта страница пока является заглушкой."
+    },
+    "actions": {
+      "addUser": "Добавить пользователя",
+      "addTeacher": "Добавить преподавателя",
+      "addStudent": "Добавить студента",
+      "createGroup": "Создать группу",
+      "createTheme": "Создать тему",
+      "addLevel": "Добавить уровень",
+      "createTask": "Создать задание",
+      "generateWithAi": "Сгенерировать с помощью ИИ",
+      "uploadFile": "Загрузить файл"
+    }
   },
   "status": {
     "notFoundTitle": "Страница не найдена",
@@ -54,5 +56,157 @@
   },
   "roles": {
     "administrator": "Администратор"
+  },
+  "common": {
+    "cancel": "Отмена",
+    "close": "Закрыть",
+    "ok": "ОК",
+    "discardChanges": {
+      "title": "Отменить изменения?",
+      "message": "Изменения не сохранены. Если вы уйдёте сейчас, они будут потеряны.",
+      "confirm": "Не сохранять"
+    },
+    "errors": {
+      "actionFailed": "Что-то пошло не так. Попробуйте ещё раз.",
+      "saveFailed": "Не удалось сохранить изменения. Попробуйте ещё раз."
+    },
+    "loading": "Загрузка…",
+    "tryAgain": "Повторить",
+    "clearFilters": "Сбросить фильтры",
+    "pagination": {
+      "range": "Показано {{from}}–{{to}} из {{total}}",
+      "perPage": "На странице",
+      "previous": "Предыдущая страница",
+      "next": "Следующая страница",
+      "first": "Первая страница",
+      "last": "Последняя страница",
+      "page": "Страница {{page}}",
+      "jumpToPage": "Выберите страницу"
+    },
+    "save": "Сохранить",
+    "select": {
+      "empty": "Нет вариантов",
+      "noMatches": "Ничего не найдено"
+    },
+    "clear": "Очистить"
+  },
+  "forms": {
+    "errors": {
+      "required": "Это поле обязательно.",
+      "email": "Введите корректный адрес электронной почты.",
+      "minLength": "Минимальное количество символов: {{min}}.",
+      "maxLength": "Максимальное количество символов: {{max}}.",
+      "min": "Значение должно быть не меньше {{min}}.",
+      "max": "Значение должно быть не больше {{max}}.",
+      "invalid": "Проверьте это значение."
+    }
+  },
+  "library": {
+    "formats": {
+      "pdf": "PDF",
+      "document": "Документы",
+      "presentation": "Презентации",
+      "spreadsheet": "Таблицы",
+      "ebook": "Электронные книги"
+    },
+    "categories": {
+      "textbooks": "Учебники",
+      "workbooks": "Рабочие тетради",
+      "readers": "Книги для чтения",
+      "presentations": "Презентации",
+      "reference": "Справочники",
+      "other": "Другое"
+    },
+    "sort": {
+      "newest": "Сначала новые",
+      "oldest": "Сначала старые",
+      "titleAsc": "Название А–Я",
+      "titleDesc": "Название Я–А",
+      "largest": "Сначала большие",
+      "smallest": "Сначала маленькие"
+    },
+    "toolbar": {
+      "search": "Поиск",
+      "searchPlaceholder": "Поиск по названию или имени файла",
+      "category": "Категория",
+      "allCategories": "Все категории",
+      "format": "Формат",
+      "allFormats": "Все форматы",
+      "sort": "Сортировка",
+      "view": "Вид",
+      "grid": "Плитка",
+      "list": "Список"
+    },
+    "columns": {
+      "title": "Название",
+      "category": "Категория",
+      "format": "Формат",
+      "size": "Размер",
+      "uploaded": "Загружено"
+    },
+    "states": {
+      "emptyTitle": "Материалов пока нет",
+      "emptyMessage": "Загрузите книги и другие материалы, чтобы наполнить библиотеку.",
+      "noResultsTitle": "Ничего не найдено",
+      "noResultsMessage": "Измените запрос или сбросьте фильтры.",
+      "errorTitle": "Не удалось загрузить библиотеку",
+      "errorMessage": "Проверьте подключение и попробуйте ещё раз."
+    },
+    "resultCountOne": "{{count}} материал",
+    "resultCountFew": "{{count}} материала",
+    "resultCountMany": "{{count}} материалов",
+    "resultCountOther": "{{count}} материала",
+    "upload": {
+      "title": "Загрузка материалов",
+      "dropHint": "Перетащите файлы сюда или нажмите, чтобы выбрать их",
+      "limits": "Допустимые форматы: {{formats}}. Максимальный размер файла: {{size}}. Файлов за одну загрузку: до {{count}}.",
+      "dropOverlay": "Отпустите файлы для загрузки",
+      "queueTitle": "Файлы",
+      "categoryForAll": "Категория для всех",
+      "chooseCategory": "Выберите…",
+      "titleFor": "Название для {{name}}",
+      "categoryFor": "Категория для {{name}}",
+      "remove": "Убрать {{name}}",
+      "statusUploading": "Загрузка… {{percent}}",
+      "statusDone": "Загружено",
+      "statusFailed": "Не удалось загрузить",
+      "progressFor": "Ход загрузки {{name}}",
+      "progressSummary": "Загружено: {{done}} из {{total}}",
+      "startOne": "Загрузить {{count}} файл",
+      "startFew": "Загрузить {{count}} файла",
+      "startMany": "Загрузить {{count}} файлов",
+      "startOther": "Загрузить {{count}} файла",
+      "retryFailed": "Повторить неудачные",
+      "stop": "Остановить",
+      "uploading": "Загрузка…",
+      "successOne": "Загружен {{count}} файл",
+      "successFew": "Загружено {{count}} файла",
+      "successMany": "Загружено {{count}} файлов",
+      "successOther": "Загружено {{count}} файла",
+      "errors": {
+        "unsupported": "Этот формат не поддерживается.",
+        "empty": "Файл пустой.",
+        "tooLarge": "Файл больше {{size}}.",
+        "tooMany": "Слишком много файлов: не больше {{count}} за раз."
+      }
+    },
+    "actions": {
+      "column": "Действия",
+      "label": "Действия для «{{title}}»",
+      "open": "Открыть",
+      "download": "Скачать",
+      "downloadFor": "Скачать «{{title}}»",
+      "edit": "Изменить сведения",
+      "delete": "Удалить",
+      "noFile": "Пример без файла"
+    },
+    "edit": {
+      "success": "Изменения сохранены"
+    },
+    "delete": {
+      "title": "Удалить «{{title}}»?",
+      "message": "Материал и его файл будут удалены из библиотеки. Это действие нельзя отменить.",
+      "success": "Удалено: «{{title}}»"
+    }
   }
 }

@@ -1,0 +1,14 @@
+<span
+  class="avatar avatar-lg mb-3"
+  [class.bg-label-secondary]="variant() === 'empty'"
+  [class.bg-label-danger]="variant() === 'error'"
+  aria-hidden="true"
+>
+  <i class="ti" [class]="iconClass()"></i>
+</span>
+<h2 class="h6 mb-1">{{ title() | transloco: params() }}</h2>
+@if (message(); as message) {
+  <p class="text-body-secondary mb-0">{{ message | transloco: params() }}</p>
+}
+<!-- On one line: whitespace around ng-content would defeat :empty. -->
+<div class="empty-state-actions flex-wrap justify-content-center gap-2 mt-3"><ng-content /></div>

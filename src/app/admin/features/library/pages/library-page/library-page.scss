@@ -1,0 +1,26 @@
+@import '../../../../../../styles/tokens/sass-context';
+
+// Shown over the results card while files are dragged over the page.
+.library-drop-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  // Near the top, so the message stays in view over a long list.
+  justify-content: flex-start;
+  padding-block-start: $spacer * 6;
+  gap: $spacer * 0.5;
+  border: ($border-width * 2) dashed var(--bs-primary-text-emphasis);
+  border-radius: inherit;
+  background-color: var(--bs-primary-bg-subtle);
+  color: var(--bs-primary-text-emphasis);
+  font-size: $h5-font-size;
+  // Keeps dragleave from firing as the pointer crosses it.
+  pointer-events: none;
+
+  .ti {
+    font-size: $h2-font-size;
+  }
+}

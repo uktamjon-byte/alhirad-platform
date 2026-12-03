@@ -23,17 +23,72 @@
 - Removed the temporary design reference page at `/design-system` (2026-11-09), by user decision: the platform needs no reference page or route for it. `/design-system` now redirects to the dashboard like any unknown URL, and design is reviewed in the shell and feature pages. The `i18n.mjs` exclusion for it was removed too.
 - Reviewed the routing, initialization, and i18n architecture (2026-11-12, findings W1–W9), and implemented [04-application-foundation.md](./features/04-application-foundation.md): a lazy shared route above every interface for i18n, language loading, and titles; `Preferences` in the root, restored by an app initializer instead of a `canActivate` guard; translated tab titles; a shared Not Found page replacing the unknown-URL redirect; the admin interface moved from `core/layout/` to `admin/` as its own lazy chunk; and a feature-first, placeholder-second route pattern. Initial bundle: 474.09 kB (+1.73 kB). `npm run build` passes, and 17 of 18 checks pass in headless Chrome against the production build. The one failure is a known limit: the theme applies before any lazy chunk, but about 10 ms after the first paint. See [architecture.md → Routing and interfaces](./architecture.md#routing-and-interfaces).
 - Reworked the topbar (2026-11-17): the breadcrumb moved back below the page title, the topbar logo was removed below `xl`, and a time-of-day greeting with the date fills the topbar from `xl`, with a one-time entrance animation. The new Russian, Tajik, and Uzbek greetings need a native speaker's check. Restyled the greeting icon the same day as one colored scene per time of day, and fixed its animation, which had never run: Angular scoped the keyframe names but not references inside `@media` (see `code-standards.md`). Removed a stray duplicate of `admin/navigation.ts` from `core/layout/`.
+- Revised and implemented [01-design-system.md → Part B](./features/01-design-system.md#part-b--application-wide-ui-standards) (2026-12-02): application-wide standards for buttons, action loading, modals, toasts, forms, common states, tables, pagination, and create/edit flows.
+  - Built in `shared/ui/`: `ConfirmDialog` (provided on the admin route), `Toasts` with `app-toast-host` in `AdminLayout`, `app-empty-state`, and `app-form-field`. Also `_table.scss`, `.btn-icon-sm`, `.avatar-lg`, five icons, and the `common` and `forms.errors` keys in all four languages.
+  - Decided by the user: there is no global data grid, pagination component, or pagination service, because features own their tables. Feature tables use Bootstrap `.table` instead of `p-table`. Forms are typed Reactive Forms. `canDeactivate` is allowed for unsaved changes.
+  - Initial bundle: 476.05 kB (+1.96 kB). `npm run build` passes. The pieces were checked in headless Chrome against the production build through a temporary page, since deleted: light and dark, 320 and 1280px, Russian at 320px, and no console errors.
+  - The new Tajik and Uzbek text needs a native speaker's check.
+  - Then the user approved the implementation, and decided that numbers and plurals use `Intl` only, with no Transloco plugins. The rules are in [code-standards.md → Localization](./code-standards.md#localization). The work is still uncommitted, at the user's request.
 - Adopted a concise feature-spec format (2026-11-05): six sections, with permanent rules and evidence kept in the global context files. See [features/README.md](./features/README.md). Both current specs follow it.
 
 ## In progress
 
-Nothing in progress. The design system and the admin shell (`/dashboard`) are ready for review, and their changes are uncommitted.
+[05-library.md](./features/05-library.md), approved 2026-12-02, built in three slices.
+
+- **Slice 1 is done** (2026-12-02): `/library` with grid and list views, the toolbar, sortable headers, pagination, URL state, every load, empty, and error state, 40 mock items, and the shared `Intl` helper in `core/i18n/intl-format.ts`.
+- **Bundle:** initial 478.07 kB (+2.02 kB), with `library-routes` a lazy 31.36 kB.
+- **Checked** in headless Chrome against the production build: URL state with reload, Back, deep links, and an out-of-range page; sorting in step between headers and select; search, filters, and Clear filters; the error state; Russian plurals for 0, 1, 2, and 40; Tajik fallbacks; light and dark; 320, 768, and 1280px with no overflow; and no console errors.
+- **Not yet checked:** the empty-library state, because the mock always has 40 items. It becomes reachable once delete exists in slice 3.
+- **Corrected B9:** `ngb-pagination`'s labels are compiled English, so features write Bootstrap pagination markup.
+- **Mock quirk:** "Title A–Z" sorts with the browser's locale.
+- **Slice 2 is done** (2026-12-02): the upload modal, opened by Upload, the empty state, or a drop anywhere on the page.
+  - It covers drag-and-drop and the picker, the client checks (format, empty, 100 MB, 20 per batch), a title and category per file plus "Category for all", progress two at a time, Stop, partial failure with Retry, "Discard changes?" on every close path, and a plural toast.
+  - The list reloads behind the modal through `LibraryService.version`.
+  - Checked in headless Chrome with real `File` and `DragEvent` objects. The check found two bugs, both fixed: focus fell to `<body>` when the footer buttons swapped, which broke `Esc`, and disabled done rows showed a false length error.
+  - `library-routes` is now 49.23 kB, mostly `@angular/forms`. The initial bundle is 478.62 kB.
+  - `scripts/i18n.mjs` now skips `@let` declarations.
+- **Slice 3 is done** (2026-12-02): row and card actions.
+  - **Per item:** a download button and an overflow menu with Open, Edit details, Download, and Delete. Sample items have no file, so Open and Download are disabled, with a tooltip and a note in the menu.
+  - **Edit** is a modal, and Delete uses `ConfirmDialog`.
+  - **Selection and bulk actions were built, then removed** at review (2026-12-02): the user judged them overengineered. Every action now works on one item from its own menu. `CategoryDialog`, the toolbar's selection mode, `.table-select`, the `library.selection` and bulk delete keys, `common.apply`, and `ti-tag` are gone.
+  - **Card height bug, fixed** (found at review): after a card's menu was opened and closed, every card in the row grew by the menu's height. ng-bootstrap's `container="body"` leaves an inline `position: static` on the closed menu, and the global dropdown style keeps closed menus laid out so they can fade. `_dropdown.scss` now forces closed menus to `position: absolute`, which fixes it for every feature.
+  - **Checked** in headless Chrome against the production build. Open and Download were checked by intercepting `window.open` and the download link. Also checked: the empty-library state, reached by deleting all 40 items; Russian plurals; light and dark; 320 to 1280px; and no console errors.
+  - **Bugs the check found, all fixed:**
+    - A modal opened from the open dropdown lost `Esc` to the dropdown.
+    - Closed menus, and the visually hidden "Actions" header label, widened the page at 320 and 768px.
+    - Focus fell to `<body>` after a delete.
+  - **Changes to shared code:** `ConfirmDialog.confirm()` now resolves after the modal has fully closed, and `.table-responsive` is a positioning context.
+  - **Bundle:** `library-routes` is now 62.24 kB (15.6 kB compressed) after the removal. The initial bundle is 479.09 kB.
+- **Shared list pieces extracted** (2026-12-02, user decision, after reviewing PrimeNG's table against the hand-written code):
+  - `shared/ui/pagination/` (`app-pagination`, formerly `library-footer`), `shared/ui/sort-header/` (`th[appSortHeader]`, the sort cycle moved out of `library-table`), and `shared/list/list-params.ts` (the URL helpers `library-url.ts` now uses).
+  - Library behavior is unchanged: the three check scripts give the same results as before. The `library-routes` chunk is 63.00 kB.
+  - Future list pages reuse these pieces (`code-standards.md`).
+- **Interface naming** (2026-12-03, user decision), ahead of the student interface:
+  - The admin shell carries the `admin-` prefix: `admin-sidebar`, `admin-topbar`, `admin-page-header`, `admin-greeting`, `admin-placeholder-page`, `admin-navigation.ts`, and `admin-shell.mock.ts`, with classes such as `AdminSidebar` and selectors such as `app-admin-sidebar`. The off-canvas class is now `app-admin-sidebar-offcanvas`.
+  - `features/` moved to `admin/features/`.
+  - The `nav`, `shell`, and `actions` translation groups moved under `admin` in all four languages.
+  - The shell files were moved with `git mv`, so their history follows them; the renames are staged.
+  - Build and bundle are unchanged (initial 479.27 kB). The shell check and all four Library and focus checks give the same results as before.
+- **PrimeNG as the list-page standard** (2026-12-03, user decision): the Library was rebuilt as the reference page.
+  - **Setup:** `@primeuix/themes@1.2.5`, and `shared/primeng/` holding `providePrimeNgSetup()` (on the admin route) and `AppPreset` (Aura base plus seven component token modules, mapped to our CSS variables). `provideAnimationsAsync()` is in the root.
+  - **Library:** the list view is `p-table` (lazy, sorted by `pSortableColumn`, rows tracked by id), paging is `p-paginator` with our range text, and the toolbar uses `p-iconfield` + `pInputText`, `p-select`, and `p-selectbutton`. `app-pagination` and `th[appSortHeader]` were deleted.
+  - **Bundle:** initial 505.29 kB, with the budget raised to 525 kB by user decision. `admin-routes` 58.18 kB, `library-routes` 586.16 kB (103.9 kB transfer, up from 15.8 kB).
+  - **Found and fixed during checks:**
+    - The animations provider on the admin route stopped sorting and paging from updating the page, so it went back to the root.
+    - Dark-mode select button was white, because Aura's surface scale runs the other way in dark mode.
+    - A stray table scrollbar from closed action menus, which are now hidden outright.
+    - Focus was lost after an edit, because `p-table` rebuilt the edited row; rows are now tracked by id.
+  - **Checked** in headless Chrome against the production build with real clicks: every sort by mouse and keyboard, `aria-sort`, paging, rows per page, Back, deep links, filters with clear, search, no results, the error state, translated PrimeNG labels and option lists in all four languages, light and dark, 320 and 768px with no overflow, the upload, actions, focus, and shell checks, and no console errors.
+- **Next:** review the Library as a whole, then commit. The open questions in [05-library.md](./features/05-library.md#dependencies) still have interim answers.
+
+The design-system Part B changes are approved. Everything is uncommitted.
 
 ## Next steps
 
-1. Review the shell and confirm the assumptions listed below.
-2. Have native speakers review `tg.json` and `uz-Cyrl.json`.
-3. Configure PrimeNG when the first data table needs it (the shell doesn't), per [architecture.md](./architecture.md#styling-and-build-decisions).
+1. Write `05-library.md`, the first consumer of the Part B standards, and build it, including the shared `Intl` number and plural helper.
+3. Review the shell and confirm the assumptions listed below.
+4. Have native speakers review `tg.json` and `uz-Cyrl.json`.
+5. Build every new list page on PrimeNG, following the Library and [code-standards.md](./code-standards.md#angular-specific-development-conventions).
 
 ## Open questions
 
@@ -66,9 +121,17 @@ New, from the admin dashboard shell. An interim keeps the build moving and isn't
 | Should Roles & Permissions have a read-only page this phase? | Only enforcement is current-phase. | No menu item |
 | Do we want a footer, and what goes in it? | Vuexy's holds only vendor links; ours has no defined content. | No footer |
 | What are "top management" in the role model, and how do Admin, Main admin, and Administrator differ? | §A, §B.3, and §B.12 use the term, but the §B.2 role list doesn't. Role labels and menu filtering depend on it. | Mock role "Administrator" |
-| How should dates and numbers be formatted per language? | Nothing shows them yet. Transloco has a locale plugin, or `Intl` can be used directly. | Decide with the first feature that needs it |
-| How should plurals work? | Russian has several plural forms, and Transloco needs a plugin for them. | Decide with the first text that needs it |
 | Should sidebar collapse persist across reloads? | It isn't listed under Preferences. Vuexy saves it to `localStorage`, on desktop only. | Not persisted |
+
+New, from the Library spec ([05-library.md → Dependencies](./features/05-library.md#dependencies)):
+
+| Question | Why it matters | Interim |
+|---|---|---|
+| What are the Library categories, who manages them, and do they relate to levels, themes, or subjects? | Filters, upload, and editing all depend on them. | Fixed mock list of six |
+| Which file formats and sizes are accepted? | Upload validation and the format filter. | PDF, document, presentation, spreadsheet, and EPUB families; 100 MB per file; 20 per batch |
+| Who may upload, edit, and delete materials? | Action visibility, and the future permission keys. | Mock user sees every action |
+| Are duplicate files allowed? | Upload validation. | Allowed |
+| What is the Library backend contract (storage, IDs, upload protocol, file URLs, server-side query)? | `LibraryService` is the single integration point. | In-memory mock shaped like a paged API |
 
 Shell assumptions to confirm:
 - Sidebar sections, order, labels, and route paths are as in the shell spec.
@@ -85,11 +148,12 @@ New, from the design system work:
 
 - Zoneless change detection (`provideZonelessChangeDetection()`) — stays on; no Zone.js-dependent patterns.
 - Standalone components + new control-flow syntax only.
-- PrimeNG is scoped narrowly to complex widgets (data table, advanced selects), run unstyled — not a parallel design system to Bootstrap.
+- PrimeNG is the list-page standard (2026-12-03): `p-table`, `p-paginator`, `p-select`, the search input, and the select button, styled only through the shared preset mapped to our tokens. Bootstrap and `ng-bootstrap` cover everything else.
+- No global data grid, pagination component, or pagination service: each feature owns its table, data, and list behavior, and `shared/ui/` holds presentation only. Forms are typed Reactive Forms. See [01-design-system.md → Part B](./features/01-design-system.md#part-b--application-wide-ui-standards).
 - `@ng-bootstrap/ng-bootstrap` covers ordinary interactive primitives (modals, dropdowns, tooltips, etc.) instead of PrimeNG, to avoid double-theming cost.
 - Bootstrap is compiled from Sass source, with tokens as Sass variables.
-- The 500 kB initial budget stays, which requires an icon subset and a lazy-loaded shell.
-- Folders: `core/` for the shared foundation, one folder per interface (`admin/` now), `shared/ui/` for reusable UI, `features/` for business features. See [code-standards.md](./code-standards.md#project-file-and-folder-organization).
+- The initial budget is 525 kB (raised from 500 kB on 2026-12-03 for PrimeNG). It still requires an icon subset and a lazy-loaded shell.
+- Folders: `core/` for the shared foundation, one folder per interface (`admin/` now) holding its `admin-*` shell and its own `features/`, and `shared/` for reusable UI and helpers. See [code-standards.md](./code-standards.md#project-file-and-folder-organization).
 - Every interface sits under one lazy shared route that owns i18n, language loading, and titles. Guards decide access only; Not Found and Access Denied are separate pages. See [architecture.md](./architecture.md#routing-and-interfaces).
 - The product name is "alhirad AI" for now, with the logo mark in the sidebar. See [ui-context.md → Branding](./ui-context.md#branding).
 - Staff notifications are out of scope for the MVP shell.
@@ -97,4 +161,4 @@ New, from the design system work:
 
 ## Session notes to resume work
 
-The design system and admin shell are in place. Every admin route renders `admin/placeholder-page/` until its feature replaces it, through `featureRoutes` in `admin/admin.routes.ts`. Before writing any UI code, re-check this file plus `architecture.md` and `ui-context.md` for whether the open questions above have since been answered. No spec exists yet for the next feature.
+The design system and admin shell are in place. Every admin route renders `admin/admin-placeholder-page/` until its feature replaces it, through `featureRoutes` in `admin/admin.routes.ts`. Before writing any UI code, re-check this file plus `architecture.md` and `ui-context.md` for whether the open questions above have since been answered. No spec exists yet for the next feature.

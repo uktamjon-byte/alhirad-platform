@@ -30,3 +30,11 @@
     outline-offset: -($border-width * 2);
   }
 }
+
+// With container="body", ng-bootstrap sets an inline `position: static` on the menu while it's open
+// and leaves it there after moving the menu back on close. Closed menus stay laid out here (so they
+// can fade), so a left-over `static` would put an invisible menu into the page flow and stretch
+// its container. Only !important beats the inline style.
+.dropdown-menu:not(.show) {
+  position: absolute !important;
+}

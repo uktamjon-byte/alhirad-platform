@@ -1,0 +1,45 @@
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <div class="modal-header">
+    <h2 class="modal-title h5" id="edit-material-title-heading">
+      {{ 'library.actions.edit' | transloco }}
+    </h2>
+    <button
+      type="button"
+      class="btn-close"
+      [attr.aria-label]="'common.close' | transloco"
+      [disabled]="saving()"
+      (click)="cancel()"
+    ></button>
+  </div>
+
+  <div class="modal-body">
+    @if (failed()) {
+      <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
+        <i class="ti ti-alert-circle fs-5" aria-hidden="true"></i>
+        {{ 'common.errors.saveFailed' | transloco }}
+      </div>
+    }
+    <app-form-field [label]="'library.columns.title'">
+      <input id="edit-material-title" class="form-control" formControlName="title" required />
+    </app-form-field>
+    <app-form-field [label]="'library.columns.category'">
+      <select class="form-select" formControlName="category">
+        @for (category of categories; track category.id) {
+          <option [value]="category.id">{{ category.label | transloco }}</option>
+        }
+      </select>
+    </app-form-field>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-label-secondary" [disabled]="saving()" (click)="cancel()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button type="submit" class="btn btn-primary" [disabled]="saving()" [attr.aria-busy]="saving() || null">
+      @if (saving()) {
+        <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+      }
+      {{ 'common.save' | transloco }}
+    </button>
+  </div>
+</form>

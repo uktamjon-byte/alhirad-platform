@@ -1,0 +1,36 @@
+// The shared look of list tables, which are PrimeNG p-table (decided 2026-12-03). Colors, borders,
+// cell padding, and hover come from the PrimeNG preset in src/app/shared/primeng/app-preset.ts;
+// this adds only what tokens can't express. See context/ui-context.md → Tables.
+.p-datatable {
+  .p-datatable-thead > tr > th {
+    font-size: $app-table-th-font-size;
+    font-weight: $font-weight-medium;
+    letter-spacing: $app-table-th-letter-spacing;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--bs-heading-color);
+  }
+
+  // The first and last cells line up with the card's own padding.
+  .p-datatable-thead > tr > th:first-child,
+  .p-datatable-tbody > tr > td:first-child {
+    padding-inline-start: $app-table-edge-padding;
+  }
+
+  .p-datatable-thead > tr > th:last-child,
+  .p-datatable-tbody > tr > td:last-child {
+    padding-inline-end: $app-table-edge-padding;
+  }
+}
+
+// Row actions: as narrow as their buttons, at the end of the row.
+.table-actions {
+  inline-size: 1%;
+  text-align: end;
+  white-space: nowrap;
+}
+
+// Numbers and sizes line up digit by digit.
+.text-tabular {
+  font-variant-numeric: tabular-nums;
+}

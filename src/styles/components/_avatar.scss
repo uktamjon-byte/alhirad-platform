@@ -21,3 +21,10 @@
   block-size: $app-avatar-size-sm;
   font-size: $font-size-sm;
 }
+
+// Icon circles in empty and error states.
+.avatar-lg {
+  inline-size: $app-avatar-size-lg;
+  block-size: $app-avatar-size-lg;
+  font-size: $h4-font-size;
+}
