@@ -146,7 +146,7 @@ Light shadows use the slate `$border-color-dark` because the earlier `#2f2b3d` r
 | Component | Convention |
 |---|---|
 | Primary action | `.btn-primary`, icon + text label. At most one per page or section |
-| Icon button | `.btn-icon` (`2.5rem`), or `.btn-icon.btn-icon-sm` (`2rem`) in table rows: a transparent square button for icon-only controls, with a soft secondary hover. Needs an `aria-label` and a matching tooltip |
+| Icon button | `.btn-icon` (`2.5rem`), or `.btn-icon.btn-icon-sm` (`2rem`) in table rows: a transparent square button for icon-only controls, with a soft secondary hover. Needs an `aria-label` and a matching tooltip. The glyph is shifted down by `$app-icon-optical-offset` (0.08em), because Tabler's font metrics place icons about 2px above centre (fixed 2026-12-04) |
 | Secondary action | `.btn-label-secondary` (soft button). On hover, the fill and text stay and an emphasis-colored border appears, because a stronger tint would fail AA |
 | Destructive action | `.btn-danger`, behind a confirmation |
 | Status badge | `.badge.bg-label-{color}` with a text label |
