@@ -1,0 +1,77 @@
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <div class="modal-header">
+    <h2 class="modal-title h5" id="level-dialog-title">
+      {{ (editing() ? 'levels.dialog.editTitle' : 'admin.actions.addLevel') | transloco }}
+    </h2>
+    <button
+      type="button"
+      class="btn-close"
+      [attr.aria-label]="'common.close' | transloco"
+      [disabled]="saving()"
+      (click)="cancel()"
+    ></button>
+  </div>
+
+  <div class="modal-body">
+    @if (failed()) {
+      <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
+        <i class="ti ti-alert-circle fs-5" aria-hidden="true"></i>
+        {{ 'common.errors.saveFailed' | transloco }}
+      </div>
+    }
+    <div class="row g-3">
+      <div class="col-md-6">
+        <app-form-field
+          [label]="'levels.fields.code'"
+          [help]="'levels.help.code'"
+          [errors]="{ codeTaken: 'levels.errors.codeTaken' }"
+        >
+          <input
+            [id]="ids.code"
+            class="form-control"
+            formControlName="code"
+            autocomplete="off"
+            required
+          />
+        </app-form-field>
+      </div>
+      <div class="col-md-6">
+        <app-form-field
+          [label]="'levels.fields.order'"
+          [help]="'levels.help.order'"
+          [errors]="{ pattern: 'levels.errors.wholeNumber' }"
+        >
+          <input
+            [id]="ids.order"
+            type="number"
+            class="form-control"
+            formControlName="order"
+            inputmode="numeric"
+            required
+            [min]="limits.orderMin"
+            [max]="limits.orderMax"
+            step="1"
+          />
+        </app-form-field>
+      </div>
+    </div>
+    <app-form-field [label]="'levels.fields.name'">
+      <input [id]="ids.name" class="form-control" formControlName="name" autocomplete="off" required />
+    </app-form-field>
+    <app-form-field [label]="'levels.fields.description'">
+      <textarea [id]="ids.description" class="form-control" formControlName="description" rows="3"></textarea>
+    </app-form-field>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-label-secondary" [disabled]="saving()" (click)="cancel()">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button type="submit" class="btn btn-primary" [disabled]="saving()" [attr.aria-busy]="saving() || null">
+      @if (saving()) {
+        <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+      }
+      {{ (editing() ? 'common.save' : 'levels.dialog.create') | transloco }}
+    </button>
+  </div>
+</form>

@@ -30,7 +30,6 @@ export const mockPageActions: Readonly<Record<string, readonly PageAction[]>> = 
   'users/students': [{ label: 'admin.actions.addStudent', icon: 'ti-plus', kind: 'primary' }],
   groups: [{ label: 'admin.actions.createGroup', icon: 'ti-plus', kind: 'primary' }],
   themes: [{ label: 'admin.actions.createTheme', icon: 'ti-plus', kind: 'primary' }],
-  levels: [{ label: 'admin.actions.addLevel', icon: 'ti-plus', kind: 'primary' }],
   tasks: [
     { label: 'admin.actions.generateWithAi', icon: 'ti-sparkles', kind: 'secondary' },
     { label: 'admin.actions.createTask', icon: 'ti-plus', kind: 'primary' }

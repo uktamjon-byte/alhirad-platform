@@ -1,0 +1,93 @@
+<app-admin-page-header [title]="'admin.nav.levels' | transloco">
+  <div class="d-flex flex-wrap align-items-start gap-2">
+    <button type="button" class="btn btn-primary" (click)="openDialog()">
+      <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.addLevel' | transloco }}
+    </button>
+  </div>
+</app-admin-page-header>
+
+<section #results class="card" tabindex="-1" [attr.aria-label]="'admin.nav.levels' | transloco">
+  <app-levels-toolbar
+    class="card-body"
+    [search]="state().search"
+    (searchChange)="update({ search: $event, page: 1 })"
+  />
+
+  <p class="visually-hidden" aria-live="polite">
+    @if (result() && !loading() && !failed()) {
+      {{ resultCount().key | transloco: { count: resultCount().count } }}
+    }
+  </p>
+
+  @if (failed()) {
+    <app-empty-state
+      class="border-top"
+      variant="error"
+      [title]="'levels.states.errorTitle'"
+      [message]="'levels.states.errorMessage'"
+    >
+      <button type="button" class="btn btn-label-secondary" [disabled]="loading()" (click)="retry()">
+        @if (loading()) {
+          <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+        } @else {
+          <i class="ti ti-refresh me-1" aria-hidden="true"></i>
+        }
+        {{ 'common.tryAgain' | transloco }}
+      </button>
+    </app-empty-state>
+  } @else if (result(); as page) {
+    @if (page.total === 0) {
+      @if (searching()) {
+        <app-empty-state
+          class="border-top"
+          icon="ti-search"
+          [title]="'levels.states.noResultsTitle'"
+          [message]="'levels.states.noResultsMessage'"
+        >
+          <button type="button" class="btn btn-link" (click)="clearSearch()">
+            {{ 'levels.clearSearch' | transloco }}
+          </button>
+        </app-empty-state>
+      } @else {
+        <app-empty-state
+          class="border-top"
+          icon="ti-stairs-up"
+          [title]="'levels.states.emptyTitle'"
+          [message]="'levels.states.emptyMessage'"
+        >
+          <button type="button" class="btn btn-primary" (click)="openDialog()">
+            <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.addLevel' | transloco }}
+          </button>
+        </app-empty-state>
+      }
+    } @else {
+      <div [class.opacity-50]="loading()" [attr.aria-busy]="loading()">
+        <app-levels-table
+          [items]="page.items"
+          [sort]="state().sort"
+          (sortChange)="update({ sort: $event, page: 1 })"
+          (action)="onAction($event)"
+        />
+      </div>
+      <p-paginator
+        [first]="(state().page - 1) * state().pageSize"
+        [rows]="state().pageSize"
+        [totalRecords]="page.total"
+        [rowsPerPageOptions]="pageSizes"
+        [templateLeft]="rangeText"
+        (onPageChange)="onPageChange($event)"
+      />
+      <ng-template #rangeText>
+        <span class="text-body-secondary text-tabular">
+          {{ 'common.pagination.range' | transloco: range() }}
+        </span>
+      </ng-template>
+    }
+  } @else {
+    <div class="d-flex justify-content-center border-top py-5" aria-busy="true">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+      </div>
+    </div>
+  }
+</section>

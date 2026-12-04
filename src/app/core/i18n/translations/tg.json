@@ -208,5 +208,64 @@
       "message": "Мавод ва файли он аз китобхона нест карда мешаванд. Ин амалро бекор кардан мумкин нест.",
       "success": "«{{title}}» нест карда шуд"
     }
+  },
+  "levels": {
+    "columns": {
+      "level": "Сатҳ",
+      "updated": "Тағйир дода шуд",
+      "actions": "Амалҳо"
+    },
+    "fields": {
+      "code": "Рамз",
+      "name": "Ном",
+      "description": "Тавсиф",
+      "order": "Тартиб"
+    },
+    "help": {
+      "code": "Нишони кӯтоҳ, масалан A1.",
+      "order": "Ҷойи сатҳ дар пайдарпайӣ, аз 1."
+    },
+    "toolbar": {
+      "search": "Ҷустуҷӯи сатҳҳо",
+      "searchPlaceholder": "Ҷустуҷӯ аз рӯи рамз ё ном"
+    },
+    "actions": {
+      "edit": "Таҳрир",
+      "editFor": "Таҳрири {{name}}",
+      "delete": "Нест кардан",
+      "deleteFor": "Нест кардани {{name}}"
+    },
+    "dialog": {
+      "editTitle": "Таҳрири сатҳ",
+      "create": "Эҷод кардан"
+    },
+    "errors": {
+      "codeTaken": "Сатҳ бо ин рамз аллакай вуҷуд дорад.",
+      "wholeNumber": "Адади бутун ворид кунед."
+    },
+    "create": {
+      "success": "Сатҳи «{{name}}» эҷод шуд"
+    },
+    "edit": {
+      "success": "Сатҳи «{{name}}» нигоҳ дошта шуд"
+    },
+    "delete": {
+      "title": "«{{name}}» нест карда шавад?",
+      "message": "Ин сатҳ пурра нест карда мешавад.",
+      "success": "Сатҳи «{{name}}» нест карда шуд"
+    },
+    "states": {
+      "emptyTitle": "Ҳоло сатҳҳо нестанд",
+      "emptyMessage": "Барои ба тартиб даровардани курсҳо сатҳи аввалро илова кунед.",
+      "noResultsTitle": "Сатҳе ба ҷустуҷӯи шумо мувофиқ нест",
+      "noResultsMessage": "Рамз ё номи дигарро санҷед.",
+      "errorTitle": "Сатҳҳо бор карда нашуданд",
+      "errorMessage": "Пайвастро санҷед ва дубора кӯшиш кунед."
+    },
+    "clearSearch": "Тоза кардани ҷустуҷӯ",
+    "resultCountOne": "{{count}} сатҳ",
+    "resultCountFew": "{{count}} сатҳ",
+    "resultCountMany": "{{count}} сатҳ",
+    "resultCountOther": "{{count}} сатҳ"
   }
 }

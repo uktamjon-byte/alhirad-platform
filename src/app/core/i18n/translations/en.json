@@ -208,5 +208,64 @@
       "message": "The material and its file will be removed from the library. This can’t be undone.",
       "success": "“{{title}}” deleted"
     }
+  },
+  "levels": {
+    "columns": {
+      "level": "Level",
+      "updated": "Updated",
+      "actions": "Actions"
+    },
+    "fields": {
+      "code": "Code",
+      "name": "Name",
+      "description": "Description",
+      "order": "Order"
+    },
+    "help": {
+      "code": "A short label, such as A1.",
+      "order": "The level’s place in the progression, from 1."
+    },
+    "toolbar": {
+      "search": "Search levels",
+      "searchPlaceholder": "Search by code or name"
+    },
+    "actions": {
+      "edit": "Edit",
+      "editFor": "Edit {{name}}",
+      "delete": "Delete",
+      "deleteFor": "Delete {{name}}"
+    },
+    "dialog": {
+      "editTitle": "Edit level",
+      "create": "Create"
+    },
+    "errors": {
+      "codeTaken": "A level with this code already exists.",
+      "wholeNumber": "Enter a whole number."
+    },
+    "create": {
+      "success": "Level “{{name}}” created"
+    },
+    "edit": {
+      "success": "Level “{{name}}” saved"
+    },
+    "delete": {
+      "title": "Delete “{{name}}”?",
+      "message": "This level will be removed permanently.",
+      "success": "Level “{{name}}” deleted"
+    },
+    "states": {
+      "emptyTitle": "No levels yet",
+      "emptyMessage": "Add the first level to start organizing your courses.",
+      "noResultsTitle": "No levels match your search",
+      "noResultsMessage": "Try a different code or name.",
+      "errorTitle": "Couldn’t load levels",
+      "errorMessage": "Check your connection and try again."
+    },
+    "clearSearch": "Clear search",
+    "resultCountOne": "{{count}} level",
+    "resultCountFew": "{{count}} levels",
+    "resultCountMany": "{{count}} levels",
+    "resultCountOther": "{{count}} levels"
   }
 }

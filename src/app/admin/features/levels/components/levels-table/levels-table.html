@@ -1,0 +1,50 @@
+<p-table
+  [value]="rows()"
+  dataKey="id"
+  [rowTrackBy]="trackById"
+  [lazy]="true"
+  [lazyLoadOnInit]="false"
+  [rowHover]="true"
+  [sortField]="sortField()"
+  [sortOrder]="sortOrder()"
+  [scrollable]="true"
+  (onSort)="onSort($event)"
+>
+  <ng-template #header>
+    <tr>
+      <th pSortableColumn="order" class="text-end">
+        {{ 'levels.fields.order' | transloco }} <p-sortIcon field="order" />
+      </th>
+      <th pSortableColumn="name">
+        {{ 'levels.columns.level' | transloco }} <p-sortIcon field="name" />
+      </th>
+      <th pSortableColumn="updatedAt" class="d-none d-md-table-cell">
+        {{ 'levels.columns.updated' | transloco }} <p-sortIcon field="updatedAt" />
+      </th>
+      <th class="table-actions">
+        <span class="visually-hidden">{{ 'levels.columns.actions' | transloco }}</span>
+      </th>
+    </tr>
+  </ng-template>
+
+  <ng-template #body let-level>
+    <tr>
+      <td class="text-end text-tabular">{{ order(level) }}</td>
+      <td>
+        <div class="level-name">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-label-primary">{{ level.code }}</span>
+            <span class="fw-medium text-body-emphasis">{{ level.name }}</span>
+          </div>
+          @if (level.description) {
+            <div class="small text-body-secondary mt-1">{{ level.description }}</div>
+          }
+        </div>
+      </td>
+      <td class="d-none d-md-table-cell text-nowrap" [attr.title]="dateTime(level)">{{ date(level) }}</td>
+      <td class="table-actions">
+        <app-level-actions [level]="level" (action)="action.emit({ level, action: $event })" />
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

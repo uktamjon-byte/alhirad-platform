@@ -35,7 +35,7 @@ Implement the global design foundation defined in [ui-context.md](../ui-context.
 |---|---|---|
 | Primary | `.btn-primary` | The single main action of a page, modal, or form |
 | Secondary | `.btn-label-secondary` | Cancel, Back, and secondary actions |
-| Destructive | `.btn-danger` | Only inside a confirmation that asks for a destructive action. In rows and menus, Delete is a `.text-danger-emphasis` menu item |
+| Destructive | `.btn-danger` | Only inside a confirmation that asks for a destructive action. In menus, Delete is a `.text-danger-emphasis` menu item. As a row icon button it is `.btn-icon-danger` (B8) |
 | Tertiary | `.btn-link` | Low-emphasis inline actions, such as "Clear filters" |
 | Icon only | `.btn-icon` (2.5rem), `.btn-icon.btn-icon-sm` (2rem, new) | Toolbars and table rows. Needs an `aria-label` and a tooltip with the same text |
 
@@ -157,7 +157,8 @@ Every data view defines all of these. Status is never shown by color alone.
 **Row actions:**
 
 - At most two common actions show as `.btn-icon.btn-icon-sm`, each with a tooltip. Everything else goes in an overflow `ngbDropdown`: the trigger is `ti-dots-vertical` with an `aria-label` that names the row ("Actions for *Name*"), and the menu uses `container="body"` so the table's scroll can't clip it.
-- Delete is the last menu item, after a divider, in `.text-danger-emphasis`, and always goes through `ConfirmDialog`.
+- **Only Edit and Delete:** show both as icon buttons (`ti-pencil`, then `ti-trash` with `.btn-icon-danger`), with no overflow menu and no action repeated in a menu. Decided 2026-12-04 by the user on the Levels table: a row with two actions has room for both.
+- Delete is the last menu item, after a divider, in `.text-danger-emphasis`. As an icon button it comes last and is `.btn-icon-danger`. Either way it always goes through `ConfirmDialog`.
 
 **Selection (only when a feature's spec asks for bulk actions; the Library decided against it on 2026-12-02 as overengineered):** a first checkbox column. The header checkbox selects the current page and can show a mixed state. The toolbar then swaps its filters for "*N* selected" and the bulk actions.
 

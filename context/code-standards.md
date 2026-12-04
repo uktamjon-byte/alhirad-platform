@@ -141,7 +141,7 @@ src/
     components/
       _soft.scss                       bg-label-*, btn-label-*
       _avatar.scss                     .avatar and sizes
-      _btn-icon.scss                   .btn-icon
+      _btn-icon.scss                   .btn-icon, .btn-icon-sm, .btn-icon-danger
       _dropdown.scss                   dropdown shadow, focus state, and animation
       _offcanvas.scss                  sidebar width for the off-canvas panel
       _table.scss                      table look on top of p-table: uppercase header, edge padding, actions column

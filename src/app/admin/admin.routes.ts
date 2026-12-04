@@ -16,6 +16,12 @@ const featureRoutes: Routes = [
     data: { breadcrumb: breadcrumbFor('admin.nav.library') },
     loadChildren: () =>
       import('./features/library/library.routes').then((m) => m.libraryRoutes)
+  },
+  {
+    path: 'levels',
+    title: 'admin.nav.levels',
+    data: { breadcrumb: breadcrumbFor('admin.nav.levels') },
+    loadChildren: () => import('./features/levels/levels.routes').then((m) => m.levelsRoutes)
   }
 ];
 

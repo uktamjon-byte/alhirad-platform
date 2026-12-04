@@ -1,0 +1,21 @@
+@let label = levelLabel(level());
+<button
+  type="button"
+  class="btn btn-icon btn-icon-sm"
+  [attr.aria-label]="'levels.actions.editFor' | transloco: { name: label }"
+  [ngbTooltip]="'levels.actions.edit' | transloco"
+  container="body"
+  (click)="action.emit('edit')"
+>
+  <i class="ti ti-pencil" aria-hidden="true"></i>
+</button>
+<button
+  type="button"
+  class="btn btn-icon btn-icon-sm btn-icon-danger"
+  [attr.aria-label]="'levels.actions.deleteFor' | transloco: { name: label }"
+  [ngbTooltip]="'levels.actions.delete' | transloco"
+  container="body"
+  (click)="action.emit('delete')"
+>
+  <i class="ti ti-trash" aria-hidden="true"></i>
+</button>

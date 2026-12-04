@@ -31,6 +31,17 @@
   }
 }
 
+// A destructive icon button, such as Delete in a table row. Red like a Delete menu item, with a
+// soft red hover, and always paired with a confirmation.
+.btn-icon-danger {
+  --bs-btn-color: var(--bs-danger-text-emphasis);
+  --bs-btn-hover-color: var(--bs-danger-text-emphasis);
+  --bs-btn-hover-bg: var(--bs-danger-bg-subtle);
+  --bs-btn-active-color: var(--bs-danger-text-emphasis);
+  --bs-btn-active-bg: var(--bs-danger-bg-subtle);
+  --bs-btn-focus-shadow-rgb: var(--bs-danger-rgb);
+}
+
 // For table rows and dense toolbars.
 .btn-icon-sm {
   --bs-btn-font-size: #{$font-size-lg};

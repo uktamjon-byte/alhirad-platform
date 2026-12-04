@@ -79,7 +79,13 @@
     - A stray table scrollbar from closed action menus, which are now hidden outright.
     - Focus was lost after an edit, because `p-table` rebuilt the edited row; rows are now tracked by id.
   - **Checked** in headless Chrome against the production build with real clicks: every sort by mouse and keyboard, `aria-sort`, paging, rows per page, Back, deep links, filters with clear, search, no results, the error state, translated PrimeNG labels and option lists in all four languages, light and dark, 320 and 768px with no overflow, the upload, actions, focus, and shell checks, and no console errors.
-- **Next:** review the Library as a whole, then commit. The open questions in [05-library.md](./features/05-library.md#dependencies) still have interim answers.
+- **Levels** (2026-12-04): wrote and implemented [06-levels.md](./features/06-levels.md) on branch `admin-language-levels`, the second PrimeNG list page, mirroring the Library.
+  - `/levels` has search, sortable Order, Level, and Updated columns, a paginator (10/25/50), URL state, and every B7 state. One modal handles Add level and Edit, with a duplicate-code error on the field. Delete goes through `ConfirmDialog`. `LevelsService` is an in-memory mock seeded with six CEFR-shaped levels.
+  - **Bundle:** initial 505.35 kB (+0.06 kB). `levels-routes` is a lazy 21.58 kB, because it shares the PrimeNG table chunk with the Library. No new dependencies or icons.
+  - **Checked** in headless Chrome against the production build: sorting by mouse and keyboard with `aria-sort`, sort surviving a reload, search with the live count, no results, the error state, create with required and duplicate-code errors and the busy state, edit, "Discard changes?" on `Esc`, focus returning to the trigger, delete with focus on the card, paging with Back, stepping back from an emptied page, an out-of-range page, page size, and the empty state. Also all four languages, light and dark, and 320, 768, and 1280px with no overflow, plus the Russian dialog at 320px. No console errors.
+  - The new Tajik and Uzbek text needs a native speaker's check.
+  - **Review changes** (2026-12-04, user decisions): rows show Edit and Delete as two icon buttons with no overflow menu, now the B8 rule for any row with only those two actions. The new global `.btn-icon-danger` styles the Delete button. Level names are never translated; descriptions will be, by a method still to decide.
+- **Next:** review the Library and Levels, confirm the Levels data model, then commit. The open questions in [05-library.md](./features/05-library.md#dependencies) still have interim answers.
 
 The design-system Part B changes are approved. Everything is uncommitted.
 
@@ -132,6 +138,16 @@ New, from the Library spec ([05-library.md → Dependencies](./features/05-libra
 | Who may upload, edit, and delete materials? | Action visibility, and the future permission keys. | Mock user sees every action |
 | Are duplicate files allowed? | Upload validation. | Allowed |
 | What is the Library backend contract (storage, IDs, upload protocol, file URLs, server-side query)? | `LibraryService` is the single integration point. | In-memory mock shaped like a paged API |
+
+New, from the Levels spec ([06-levels.md → Dependencies](./features/06-levels.md#dependencies)):
+
+| Question | Why it matters | Interim |
+|---|---|---|
+| What fields does a level have? Not decided yet (user, 2026-12-04). | The form, table, and validation depend on it. | Code (unique), name, description, order |
+| What are the initial seeded levels, and are they CEFR? | §B.7 seeds them at deployment. | Six CEFR-shaped mock levels |
+| How do levels relate to themes, tasks, lessons, and groups? Deleting a level in use needs its own logic, which the backend hasn't decided yet (user, 2026-12-04). | Delete behavior and future level pickers. | Delete always succeeds |
+| Who may create, edit, and delete levels? Not decided yet (user, 2026-12-04). | Action visibility and permission keys. | The mock user sees every action |
+| How are level descriptions translated? Decided 2026-12-04: names are never translated and descriptions are. Open: entered by staff or AI, which languages are required, and the fallback. | The data model and the form. | One description, shown as entered |
 
 Shell assumptions to confirm:
 - Sidebar sections, order, labels, and route paths are as in the shell spec.
