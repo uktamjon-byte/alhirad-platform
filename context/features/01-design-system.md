@@ -194,7 +194,7 @@ The deciding feature records its choice in its spec. Delete never gets its own p
 - Header: `app-page-header`, titled "Create *thing*" or "Edit *thing*". The breadcrumb is Dashboard › *Feature* (linked) › Create or Edit. A resolved entity name as the last crumb waits for data-driven breadcrumbs ([architecture.md](../architecture.md#routing-and-interfaces)). The page header has no actions on form pages.
 - Body: one card per section (`h2.h5` card title), in a centered column (`col-xl-8`). A single-section form is one card.
 - Actions: after the last card, aligned to the end: Cancel (`btn-label-secondary`, back to the list) and the primary action (Create or Save), with the busy state from B3.
-- Unsaved changes: leaving a dirty form asks "Discard changes?" through a feature-level `canDeactivate` that calls `ConfirmDialog.confirmDiscard()`. Approved 2026-12-02 as the one exception to "guards decide access only". It gets built with the first full-page form.
+- Unsaved changes: leaving a dirty form asks "Discard changes?" through a feature-level `canDeactivate` that calls `ConfirmDialog.confirmDiscard()`. Approved 2026-12-02 as the one exception to "guards decide access only". Built with Themes (2026-12-05): the form page implements `canLeave()`, and `unsavedChangesGuard` in `admin/features/themes/guards/` calls it. Move it to `shared/` once a second feature needs it (B1).
 - After saving: navigate to the list (or the detail page, once one exists) and show a success toast.
 - Edit loading and errors: B7 inside the page body, with the header still shown.
 

@@ -83,9 +83,20 @@ See [product-scope.md](./product-scope.md) for the current-phase vs. future-phas
 - Review and approve/reject AI-generated content.
 - Teachers can review themes.
 - Approved themes become available for use in lessons.
+- Decided 2026-12-04 (user):
+  - Every theme has a required title.
+  - Themes don't belong to a level. They are independent and can be attached to students of any level.
+  - Teachers create themes. Manually written themes need approval too.
+  - A rejected theme has the status Rejected and can't be attached to a student.
+  - Deleting a theme requires a specific staff permission.
+  - To start, staff write the AI generation prompt in English.
 
 **TODO**
-- Exact approval workflow and which roles are responsible for approval.
+- Theme categories. *Interim (user, 2026-12-04, not final):* two categories. **Topic** covers areas of life, such as cooking, exercise, or festivals. **Grammar** covers English grammar points, such as the present simple or past simple.
+- Which roles approve, the full set of statuses, and what happens when an approved or rejected theme is edited.
+- The difference between a theme's description and its explanation.
+- The AI generation inputs (title, level, description, prompt). Not decided yet.
+- The permission keys for creating, reviewing, and deleting themes.
 
 ### 6. Groups
 **Confirmed**
@@ -100,7 +111,7 @@ See [product-scope.md](./product-scope.md) for the current-phase vs. future-phas
 - Initial levels may be introduced through deployment seeds.
 
 **TODO**
-- The exact initial levels and their relationship with themes, tasks, and lessons.
+- The exact initial levels and their relationship with tasks and lessons. Themes don't belong to a level (decided 2026-12-04, see §5). Anything further is to be decided with the backend.
 
 ### 8. Notifications
 **Confirmed (initial use case)**

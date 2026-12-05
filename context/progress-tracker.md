@@ -85,6 +85,31 @@
   - **Checked** in headless Chrome against the production build: sorting by mouse and keyboard with `aria-sort`, sort surviving a reload, search with the live count, no results, the error state, create with required and duplicate-code errors and the busy state, edit, "Discard changes?" on `Esc`, focus returning to the trigger, delete with focus on the card, paging with Back, stepping back from an emptied page, an out-of-range page, page size, and the empty state. Also all four languages, light and dark, and 320, 768, and 1280px with no overflow, plus the Russian dialog at 320px. No console errors.
   - The new Tajik and Uzbek text needs a native speaker's check.
   - **Review changes** (2026-12-04, user decisions): rows show Edit and Delete as two icon buttons with no overflow menu, now the B8 rule for any row with only those two actions. The new global `.btn-icon-danger` styles the Delete button. Level names are never translated; descriptions will be, by a method still to decide.
+- **Themes** (2026-12-04): wrote [07-themes.md](./features/07-themes.md) on branch `admin-theme`.
+  - **User decisions,** recorded in `product-overview.md` §5:
+    - A title is required, and themes have no level.
+    - Every theme needs approval, and Rejected themes can't be attached to students.
+    - Delete needs a permission, and the AI prompt is in English.
+    - Create and edit are full pages. The user accepted the remaining defaults, including the view page.
+    - Categories are Topic and Grammar, as an interim (2026-12-04), not final.
+  - **Slice 1 is done** (2026-12-05):
+    - `/themes` lists themes with search, category and status filters, sortable Theme and Updated columns, a paginator, and URL state.
+    - `themes/new` and `themes/:id/edit` are full-page forms.
+    - `themes/:id` is a read-only view page. Delete works from the row and from the view page.
+    - New and edited themes are Pending review (the edit rule is interim).
+    - This builds B10's `canDeactivate`, as `unsavedChangesGuard` in the feature's `guards/`.
+    - `ThemesService` is an in-memory mock with 21 sample themes.
+  - **Bundle:** initial 505.69 kB (+0.34 kB). `themes-routes` is a lazy 35.03 kB. No new dependencies or icons.
+  - **Checked** in headless Chrome against the production build, 136 checks:
+    - Sorting by mouse and keyboard with `aria-sort`, both filters from the URL and by click, a filter surviving a reload, no results, the error state, paging with Back, and an out-of-range page.
+    - Create with required errors, focus on the first invalid field, the busy state, and the toast. The new theme is Pending review.
+    - "Discard changes?" on Cancel and on browser Back, and a clean form leaving without asking.
+    - Editing an approved theme, with its review note, sending it back to Pending review.
+    - The rejected note, delete from the view page and from a row (focus on the card), not-found for view and edit, and the empty state after deleting all 21.
+    - All four languages, light and dark, and 320, 768, and 1280px on the list, form, and view pages, with no overflow and no raw keys. No console errors.
+  - **Check-harness failures, not app bugs:** "Clear filters" was checked inside the mock's delay and passes when retried. The breadcrumbs were confirmed separately.
+  - The new Russian, Tajik, and Uzbek text needs a native speaker's check.
+  - **Next:** slice 2, mock AI generation. Remaining open questions are in [its Dependencies](./features/07-themes.md#dependencies).
 - **Next:** review the Library and Levels, confirm the Levels data model, then commit. The open questions in [05-library.md](./features/05-library.md#dependencies) still have interim answers.
 
 The design-system Part B changes are approved. Everything is uncommitted.

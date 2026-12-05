@@ -267,5 +267,93 @@
     "resultCountFew": "{{count}} уровня",
     "resultCountMany": "{{count}} уровней",
     "resultCountOther": "{{count}} уровня"
+  },
+  "themes": {
+    "columns": {
+      "theme": "Тема",
+      "category": "Категория",
+      "status": "Статус",
+      "updated": "Изменена",
+      "actions": "Действия"
+    },
+    "fields": {
+      "title": "Название",
+      "category": "Категория",
+      "description": "Описание",
+      "explanation": "Пояснение",
+      "status": "Статус"
+    },
+    "help": {
+      "category": "Тематика — сфера жизни, например кулинария. Грамматика — правило английской грамматики, например Present Simple."
+    },
+    "status": {
+      "pending": "На проверке",
+      "approved": "Одобрена",
+      "rejected": "Отклонена"
+    },
+    "category": {
+      "topic": "Тематика",
+      "grammar": "Грамматика"
+    },
+    "toolbar": {
+      "search": "Поиск тем",
+      "searchPlaceholder": "Поиск по названию",
+      "category": "Категория",
+      "allCategories": "Все категории",
+      "status": "Статус",
+      "allStatuses": "Все статусы"
+    },
+    "actions": {
+      "edit": "Изменить",
+      "editFor": "Изменить {{name}}",
+      "delete": "Удалить",
+      "deleteFor": "Удалить {{name}}"
+    },
+    "crumbs": {
+      "create": "Создание",
+      "edit": "Изменение",
+      "theme": "Тема"
+    },
+    "form": {
+      "editTitle": "Изменение темы",
+      "details": "Основное",
+      "content": "Содержание",
+      "chooseCategory": "Выберите категорию",
+      "create": "Создать",
+      "characterCount": "{{count}} / {{max}}",
+      "backToReview": "После сохранения изменений тема снова отправится на проверку."
+    },
+    "view": {
+      "updated": "Изменена {{date}}",
+      "rejectedNote": "Отклонённые темы нельзя назначать студентам.",
+      "noExplanation": "Пояснения пока нет."
+    },
+    "create": {
+      "success": "Тема «{{name}}» создана"
+    },
+    "edit": {
+      "success": "Тема «{{name}}» сохранена"
+    },
+    "delete": {
+      "title": "Удалить «{{name}}»?",
+      "message": "Тема будет удалена безвозвратно.",
+      "success": "Тема «{{name}}» удалена"
+    },
+    "states": {
+      "emptyTitle": "Тем пока нет",
+      "emptyMessage": "Создайте первую тему. Перед использованием её проверят.",
+      "noResultsTitle": "Нет тем по вашим фильтрам",
+      "noResultsMessage": "Попробуйте другое название, категорию или статус.",
+      "errorTitle": "Не удалось загрузить темы",
+      "errorMessage": "Проверьте подключение и попробуйте снова.",
+      "loadErrorTitle": "Не удалось загрузить тему",
+      "notFoundTitle": "Тема не найдена",
+      "notFoundMessage": "Возможно, она удалена или ссылка неверна."
+    },
+    "backToList": "К списку тем",
+    "resultCountOne": "{{count}} тема",
+    "resultCountFew": "{{count}} темы",
+    "resultCountMany": "{{count}} тем",
+    "resultCountOther": "{{count}} темы"
   }
 }

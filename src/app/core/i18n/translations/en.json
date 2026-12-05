@@ -267,5 +267,93 @@
     "resultCountFew": "{{count}} levels",
     "resultCountMany": "{{count}} levels",
     "resultCountOther": "{{count}} levels"
+  },
+  "themes": {
+    "columns": {
+      "theme": "Theme",
+      "category": "Category",
+      "status": "Status",
+      "updated": "Updated",
+      "actions": "Actions"
+    },
+    "fields": {
+      "title": "Title",
+      "category": "Category",
+      "description": "Description",
+      "explanation": "Explanation",
+      "status": "Status"
+    },
+    "help": {
+      "category": "A topic is an area of life, such as cooking. Grammar is an English grammar point, such as the present simple."
+    },
+    "status": {
+      "pending": "Pending review",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "category": {
+      "topic": "Topic",
+      "grammar": "Grammar"
+    },
+    "toolbar": {
+      "search": "Search themes",
+      "searchPlaceholder": "Search by title",
+      "category": "Category",
+      "allCategories": "All categories",
+      "status": "Status",
+      "allStatuses": "All statuses"
+    },
+    "actions": {
+      "edit": "Edit",
+      "editFor": "Edit {{name}}",
+      "delete": "Delete",
+      "deleteFor": "Delete {{name}}"
+    },
+    "crumbs": {
+      "create": "Create",
+      "edit": "Edit",
+      "theme": "Theme"
+    },
+    "form": {
+      "editTitle": "Edit theme",
+      "details": "Details",
+      "content": "Content",
+      "chooseCategory": "Choose a category",
+      "create": "Create",
+      "characterCount": "{{count}} / {{max}}",
+      "backToReview": "Saving your changes sends this theme back for review."
+    },
+    "view": {
+      "updated": "Updated {{date}}",
+      "rejectedNote": "Rejected themes can’t be attached to students.",
+      "noExplanation": "No explanation yet."
+    },
+    "create": {
+      "success": "Theme “{{name}}” created"
+    },
+    "edit": {
+      "success": "Theme “{{name}}” saved"
+    },
+    "delete": {
+      "title": "Delete “{{name}}”?",
+      "message": "This theme will be removed permanently.",
+      "success": "Theme “{{name}}” deleted"
+    },
+    "states": {
+      "emptyTitle": "No themes yet",
+      "emptyMessage": "Create the first theme. It will be reviewed before it can be used.",
+      "noResultsTitle": "No themes match your filters",
+      "noResultsMessage": "Try a different title, category, or status.",
+      "errorTitle": "Couldn’t load themes",
+      "errorMessage": "Check your connection and try again.",
+      "loadErrorTitle": "Couldn’t load the theme",
+      "notFoundTitle": "Theme not found",
+      "notFoundMessage": "It may have been deleted, or the link may be wrong."
+    },
+    "backToList": "Back to themes",
+    "resultCountOne": "{{count}} theme",
+    "resultCountFew": "{{count}} themes",
+    "resultCountMany": "{{count}} themes",
+    "resultCountOther": "{{count}} themes"
   }
 }

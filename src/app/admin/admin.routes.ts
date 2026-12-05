@@ -22,6 +22,12 @@ const featureRoutes: Routes = [
     title: 'admin.nav.levels',
     data: { breadcrumb: breadcrumbFor('admin.nav.levels') },
     loadChildren: () => import('./features/levels/levels.routes').then((m) => m.levelsRoutes)
+  },
+  {
+    path: 'themes',
+    title: 'admin.nav.themes',
+    data: { breadcrumb: breadcrumbFor('admin.nav.themes') },
+    loadChildren: () => import('./features/themes/themes.routes').then((m) => m.themesRoutes)
   }
 ];
 

@@ -267,5 +267,93 @@
     "resultCountFew": "{{count}} сатҳ",
     "resultCountMany": "{{count}} сатҳ",
     "resultCountOther": "{{count}} сатҳ"
+  },
+  "themes": {
+    "columns": {
+      "theme": "Мавзӯъ",
+      "category": "Категория",
+      "status": "Ҳолат",
+      "updated": "Тағйир дода шуд",
+      "actions": "Амалҳо"
+    },
+    "fields": {
+      "title": "Ном",
+      "category": "Категория",
+      "description": "Тавсиф",
+      "explanation": "Шарҳ",
+      "status": "Ҳолат"
+    },
+    "help": {
+      "category": "Мавзӯи ҳаётӣ соҳаи зиндагӣ аст, масалан пухтупаз. Грамматика қоидаи грамматикаи англисӣ аст, масалан Present Simple."
+    },
+    "status": {
+      "pending": "Дар баррасӣ",
+      "approved": "Тасдиқшуда",
+      "rejected": "Радшуда"
+    },
+    "category": {
+      "topic": "Мавзӯи ҳаётӣ",
+      "grammar": "Грамматика"
+    },
+    "toolbar": {
+      "search": "Ҷустуҷӯи мавзӯъҳо",
+      "searchPlaceholder": "Ҷустуҷӯ аз рӯи ном",
+      "category": "Категория",
+      "allCategories": "Ҳамаи категорияҳо",
+      "status": "Ҳолат",
+      "allStatuses": "Ҳамаи ҳолатҳо"
+    },
+    "actions": {
+      "edit": "Таҳрир",
+      "editFor": "Таҳрири {{name}}",
+      "delete": "Нест кардан",
+      "deleteFor": "Нест кардани {{name}}"
+    },
+    "crumbs": {
+      "create": "Эҷод",
+      "edit": "Таҳрир",
+      "theme": "Мавзӯъ"
+    },
+    "form": {
+      "editTitle": "Таҳрири мавзӯъ",
+      "details": "Маълумоти асосӣ",
+      "content": "Мундариҷа",
+      "chooseCategory": "Категорияро интихоб кунед",
+      "create": "Эҷод кардан",
+      "characterCount": "{{count}} / {{max}}",
+      "backToReview": "Пас аз нигоҳ доштани тағйирот мавзӯъ боз ба баррасӣ фиристода мешавад."
+    },
+    "view": {
+      "updated": "Тағйир дода шуд: {{date}}",
+      "rejectedNote": "Мавзӯъҳои радшударо ба донишҷӯён таъин кардан мумкин нест.",
+      "noExplanation": "Ҳоло шарҳ нест."
+    },
+    "create": {
+      "success": "Мавзӯи «{{name}}» эҷод шуд"
+    },
+    "edit": {
+      "success": "Мавзӯи «{{name}}» нигоҳ дошта шуд"
+    },
+    "delete": {
+      "title": "«{{name}}» нест карда шавад?",
+      "message": "Ин мавзӯъ пурра нест карда мешавад.",
+      "success": "Мавзӯи «{{name}}» нест карда шуд"
+    },
+    "states": {
+      "emptyTitle": "Ҳоло мавзӯъҳо нестанд",
+      "emptyMessage": "Мавзӯи аввалро эҷод кунед. Пеш аз истифода он баррасӣ мешавад.",
+      "noResultsTitle": "Мавзӯе ба филтрҳои шумо мувофиқ нест",
+      "noResultsMessage": "Ном, категория ё ҳолати дигарро санҷед.",
+      "errorTitle": "Мавзӯъҳо бор карда нашуданд",
+      "errorMessage": "Пайвастро санҷед ва дубора кӯшиш кунед.",
+      "loadErrorTitle": "Мавзӯъ бор карда нашуд",
+      "notFoundTitle": "Мавзӯъ ёфт нашуд",
+      "notFoundMessage": "Шояд он нест карда шудааст ё пайванд нодуруст аст."
+    },
+    "backToList": "Ба рӯйхати мавзӯъҳо",
+    "resultCountOne": "{{count}} мавзӯъ",
+    "resultCountFew": "{{count}} мавзӯъ",
+    "resultCountMany": "{{count}} мавзӯъ",
+    "resultCountOther": "{{count}} мавзӯъ"
   }
 }

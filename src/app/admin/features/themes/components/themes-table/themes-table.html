@@ -1,0 +1,45 @@
+<p-table
+  [value]="rows()"
+  dataKey="id"
+  [rowTrackBy]="trackById"
+  [lazy]="true"
+  [lazyLoadOnInit]="false"
+  [rowHover]="true"
+  [sortField]="sortField()"
+  [sortOrder]="sortOrder()"
+  [scrollable]="true"
+  (onSort)="onSort($event)"
+>
+  <ng-template #header>
+    <tr>
+      <th pSortableColumn="title">
+        {{ 'themes.columns.theme' | transloco }} <p-sortIcon field="title" />
+      </th>
+      <th>{{ 'themes.columns.category' | transloco }}</th>
+      <th>{{ 'themes.columns.status' | transloco }}</th>
+      <th pSortableColumn="updatedAt" class="d-none d-md-table-cell">
+        {{ 'themes.columns.updated' | transloco }} <p-sortIcon field="updatedAt" />
+      </th>
+      <th class="table-actions">
+        <span class="visually-hidden">{{ 'themes.columns.actions' | transloco }}</span>
+      </th>
+    </tr>
+  </ng-template>
+
+  <ng-template #body let-theme>
+    <tr>
+      <td>
+        <div class="theme-title">
+          <a class="fw-medium text-body-emphasis" [routerLink]="['/themes', theme.id]">{{ theme.title }}</a>
+          <div class="theme-description small text-body-secondary mt-1">{{ theme.description }}</div>
+        </div>
+      </td>
+      <td class="text-nowrap">{{ categoryLabel(theme) | transloco }}</td>
+      <td class="text-nowrap"><app-theme-status-badge [status]="theme.status" /></td>
+      <td class="d-none d-md-table-cell text-nowrap" [attr.title]="dateTime(theme)">{{ date(theme) }}</td>
+      <td class="table-actions">
+        <app-theme-actions [theme]="theme" (delete)="delete.emit(theme)" />
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

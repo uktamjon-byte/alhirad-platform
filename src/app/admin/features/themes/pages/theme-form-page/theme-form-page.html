@@ -1,0 +1,142 @@
+<app-admin-page-header
+  [title]="(editing ? 'themes.form.editTitle' : 'admin.actions.createTheme') | transloco"
+/>
+
+<div class="row justify-content-center">
+  <div class="col-xl-8">
+    @switch (loadState()) {
+      @case ('loading') {
+        <div class="card">
+          <div class="d-flex justify-content-center py-5" aria-busy="true">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+            </div>
+          </div>
+        </div>
+      }
+      @case ('notFound') {
+        <app-empty-state
+          class="card"
+          icon="ti-category"
+          [title]="'themes.states.notFoundTitle'"
+          [message]="'themes.states.notFoundMessage'"
+        >
+          <a class="btn btn-label-secondary" routerLink="/themes">{{ 'themes.backToList' | transloco }}</a>
+        </app-empty-state>
+      }
+      @case ('failed') {
+        <app-empty-state
+          class="card"
+          variant="error"
+          [title]="'themes.states.loadErrorTitle'"
+          [message]="'themes.states.errorMessage'"
+        >
+          <button type="button" class="btn btn-label-secondary" (click)="load()">
+            <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ 'common.tryAgain' | transloco }}
+          </button>
+        </app-empty-state>
+      }
+      @default {
+        <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+          @if (failed()) {
+            <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
+              <i class="ti ti-alert-circle fs-5" aria-hidden="true"></i>
+              {{ 'common.errors.saveFailed' | transloco }}
+            </div>
+          }
+
+          <section class="card mb-4" aria-labelledby="theme-details-title">
+            <div class="card-body">
+              <h2 class="h5 card-title mb-4" id="theme-details-title">
+                {{ 'themes.form.details' | transloco }}
+              </h2>
+              @if (theme(); as current) {
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                  <span class="text-body-secondary">{{ 'themes.fields.status' | transloco }}</span>
+                  <app-theme-status-badge [status]="current.status" />
+                </div>
+                @if (current.status !== 'pending') {
+                  <div class="alert alert-info d-flex align-items-start gap-2" role="note">
+                    <i class="ti ti-info-circle fs-5" aria-hidden="true"></i>
+                    {{ 'themes.form.backToReview' | transloco }}
+                  </div>
+                }
+              }
+              <app-form-field [label]="'themes.fields.title'">
+                <input
+                  [id]="ids.title"
+                  class="form-control"
+                  formControlName="title"
+                  autocomplete="off"
+                  required
+                />
+              </app-form-field>
+              <app-form-field [label]="'themes.fields.category'" [help]="'themes.help.category'">
+                <select [id]="ids.category" class="form-select" formControlName="category" required>
+                  <option value="" disabled>{{ 'themes.form.chooseCategory' | transloco }}</option>
+                  @for (category of categories; track category) {
+                    <option [value]="category">{{ categoryLabels[category] | transloco }}</option>
+                  }
+                </select>
+              </app-form-field>
+            </div>
+          </section>
+
+          <section class="card mb-4" aria-labelledby="theme-content-title">
+            <div class="card-body">
+              <h2 class="h5 card-title mb-4" id="theme-content-title">
+                {{ 'themes.form.content' | transloco }}
+              </h2>
+              <app-form-field [label]="'themes.fields.description'">
+                <textarea
+                  [id]="ids.description"
+                  class="form-control"
+                  formControlName="description"
+                  rows="5"
+                  required
+                ></textarea>
+                <div class="form-text text-end text-tabular">
+                  {{ 'themes.form.characterCount' | transloco: descriptionCount() }}
+                </div>
+              </app-form-field>
+              <app-form-field [label]="'themes.fields.explanation'">
+                <textarea
+                  [id]="ids.explanation"
+                  class="form-control"
+                  formControlName="explanation"
+                  rows="12"
+                ></textarea>
+                <div class="form-text text-end text-tabular">
+                  {{ 'themes.form.characterCount' | transloco: explanationCount() }}
+                </div>
+              </app-form-field>
+            </div>
+          </section>
+
+          <div class="d-flex flex-wrap justify-content-end gap-2">
+            <a
+              class="btn btn-label-secondary"
+              [routerLink]="backLink"
+              [class.disabled]="saving()"
+              [attr.aria-disabled]="saving() || null"
+              [attr.tabindex]="saving() ? -1 : null"
+            >
+              {{ 'common.cancel' | transloco }}
+            </a>
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="saving()"
+              [attr.aria-busy]="saving() || null"
+            >
+              @if (saving()) {
+                <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+              }
+              {{ (editing ? 'common.save' : 'themes.form.create') | transloco }}
+            </button>
+          </div>
+        </form>
+      }
+    }
+  </div>
+</div>

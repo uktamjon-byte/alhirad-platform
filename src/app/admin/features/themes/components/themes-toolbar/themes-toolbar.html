@@ -1,0 +1,38 @@
+<p-iconfield class="themes-search">
+  <p-inputicon class="ti ti-search" />
+  <input
+    pInputText
+    id="themes-search"
+    type="search"
+    class="w-100"
+    autocomplete="off"
+    [attr.aria-label]="'themes.toolbar.search' | transloco"
+    [placeholder]="'themes.toolbar.searchPlaceholder' | transloco"
+    [value]="searchText()"
+    (input)="onSearchInput($any($event.target).value)"
+  />
+</p-iconfield>
+
+<p-select
+  inputId="themes-category"
+  [options]="categoryOptions()"
+  optionLabel="label"
+  optionValue="value"
+  [ngModel]="category()"
+  [showClear]="true"
+  [placeholder]="'themes.toolbar.allCategories' | transloco"
+  [ariaLabel]="'themes.toolbar.category' | transloco"
+  (onChange)="categoryChange.emit($event.value ?? null)"
+/>
+
+<p-select
+  inputId="themes-status"
+  [options]="statusOptions()"
+  optionLabel="label"
+  optionValue="value"
+  [ngModel]="status()"
+  [showClear]="true"
+  [placeholder]="'themes.toolbar.allStatuses' | transloco"
+  [ariaLabel]="'themes.toolbar.status' | transloco"
+  (onChange)="statusChange.emit($event.value ?? null)"
+/>

@@ -267,5 +267,93 @@
     "resultCountFew": "{{count}} та даража",
     "resultCountMany": "{{count}} та даража",
     "resultCountOther": "{{count}} та даража"
+  },
+  "themes": {
+    "columns": {
+      "theme": "Мавзу",
+      "category": "Тоифа",
+      "status": "Ҳолат",
+      "updated": "Ўзгартирилган",
+      "actions": "Амаллар"
+    },
+    "fields": {
+      "title": "Сарлавҳа",
+      "category": "Тоифа",
+      "description": "Тавсиф",
+      "explanation": "Изоҳ",
+      "status": "Ҳолат"
+    },
+    "help": {
+      "category": "Ҳаётий мавзу — ҳаёт соҳаси, масалан, пазандачилик. Грамматика — инглиз тили грамматикаси қоидаси, масалан, Present Simple."
+    },
+    "status": {
+      "pending": "Текширувда",
+      "approved": "Тасдиқланган",
+      "rejected": "Рад этилган"
+    },
+    "category": {
+      "topic": "Ҳаётий мавзу",
+      "grammar": "Грамматика"
+    },
+    "toolbar": {
+      "search": "Мавзуларни қидириш",
+      "searchPlaceholder": "Сарлавҳа бўйича қидириш",
+      "category": "Тоифа",
+      "allCategories": "Барча тоифалар",
+      "status": "Ҳолат",
+      "allStatuses": "Барча ҳолатлар"
+    },
+    "actions": {
+      "edit": "Таҳрирлаш",
+      "editFor": "{{name}} ни таҳрирлаш",
+      "delete": "Ўчириш",
+      "deleteFor": "{{name}} ни ўчириш"
+    },
+    "crumbs": {
+      "create": "Яратиш",
+      "edit": "Таҳрирлаш",
+      "theme": "Мавзу"
+    },
+    "form": {
+      "editTitle": "Мавзуни таҳрирлаш",
+      "details": "Асосий маълумот",
+      "content": "Мазмун",
+      "chooseCategory": "Тоифани танланг",
+      "create": "Яратиш",
+      "characterCount": "{{count}} / {{max}}",
+      "backToReview": "Ўзгаришлар сақлангач, мавзу қайта текширувга юборилади."
+    },
+    "view": {
+      "updated": "Ўзгартирилган: {{date}}",
+      "rejectedNote": "Рад этилган мавзуларни талабаларга бириктириб бўлмайди.",
+      "noExplanation": "Ҳали изоҳ йўқ."
+    },
+    "create": {
+      "success": "«{{name}}» мавзуси яратилди"
+    },
+    "edit": {
+      "success": "«{{name}}» мавзуси сақланди"
+    },
+    "delete": {
+      "title": "«{{name}}» ўчирилсинми?",
+      "message": "Бу мавзу бутунлай ўчирилади.",
+      "success": "«{{name}}» мавзуси ўчирилди"
+    },
+    "states": {
+      "emptyTitle": "Ҳали мавзулар йўқ",
+      "emptyMessage": "Биринчи мавзуни яратинг. Ундан фойдаланишдан олдин у текширилади.",
+      "noResultsTitle": "Филтрларингизга мос мавзу йўқ",
+      "noResultsMessage": "Бошқа сарлавҳа, тоифа ёки ҳолатни синаб кўринг.",
+      "errorTitle": "Мавзуларни юклаб бўлмади",
+      "errorMessage": "Уланишни текширинг ва қайта уриниб кўринг.",
+      "loadErrorTitle": "Мавзуни юклаб бўлмади",
+      "notFoundTitle": "Мавзу топилмади",
+      "notFoundMessage": "Эҳтимол, у ўчирилган ёки ҳавола нотўғри."
+    },
+    "backToList": "Мавзулар рўйхатига",
+    "resultCountOne": "{{count}} та мавзу",
+    "resultCountFew": "{{count}} та мавзу",
+    "resultCountMany": "{{count}} та мавзу",
+    "resultCountOther": "{{count}} та мавзу"
   }
 }

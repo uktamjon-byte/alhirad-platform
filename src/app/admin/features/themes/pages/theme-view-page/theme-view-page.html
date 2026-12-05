@@ -1,0 +1,77 @@
+<app-admin-page-header [title]="theme()?.title ?? ('themes.crumbs.theme' | transloco)">
+  @if (theme(); as current) {
+    <div class="d-flex flex-wrap align-items-start gap-2">
+      <button type="button" class="btn btn-label-danger" (click)="delete(current)">
+        <i class="ti ti-trash me-1" aria-hidden="true"></i>{{ 'themes.actions.delete' | transloco }}
+      </button>
+      <a class="btn btn-primary" [routerLink]="['/themes', current.id, 'edit']">
+        <i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ 'themes.actions.edit' | transloco }}
+      </a>
+    </div>
+  }
+</app-admin-page-header>
+
+<div class="row justify-content-center">
+  <div class="col-xl-8">
+    @switch (loadState()) {
+      @case ('loading') {
+        <div class="card">
+          <div class="d-flex justify-content-center py-5" aria-busy="true">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+            </div>
+          </div>
+        </div>
+      }
+      @case ('notFound') {
+        <app-empty-state
+          class="card"
+          icon="ti-category"
+          [title]="'themes.states.notFoundTitle'"
+          [message]="'themes.states.notFoundMessage'"
+        >
+          <a class="btn btn-label-secondary" routerLink="/themes">{{ 'themes.backToList' | transloco }}</a>
+        </app-empty-state>
+      }
+      @case ('failed') {
+        <app-empty-state
+          class="card"
+          variant="error"
+          [title]="'themes.states.loadErrorTitle'"
+          [message]="'themes.states.errorMessage'"
+        >
+          <button type="button" class="btn btn-label-secondary" (click)="load()">
+            <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ 'common.tryAgain' | transloco }}
+          </button>
+        </app-empty-state>
+      }
+      @default {
+        @if (theme(); as current) {
+          <article class="card">
+            <div class="card-body">
+              <div class="d-flex flex-wrap align-items-center gap-2 text-body-secondary">
+                <app-theme-status-badge [status]="current.status" />
+                <span class="fw-medium text-body-emphasis">{{ categoryLabels[current.category] | transloco }}</span>
+                <span aria-hidden="true">·</span>
+                <span [attr.title]="dateTime()">{{ 'themes.view.updated' | transloco: { date: date() } }}</span>
+              </div>
+              @if (current.status === 'rejected') {
+                <p class="small text-body-secondary mt-2 mb-0">{{ 'themes.view.rejectedNote' | transloco }}</p>
+              }
+
+              <h2 class="h6 mt-4 mb-2">{{ 'themes.fields.description' | transloco }}</h2>
+              <p class="theme-text mb-0">{{ current.description }}</p>
+
+              <h2 class="h6 mt-4 mb-2">{{ 'themes.fields.explanation' | transloco }}</h2>
+              @if (current.explanation) {
+                <p class="theme-text mb-0">{{ current.explanation }}</p>
+              } @else {
+                <p class="text-body-secondary mb-0">{{ 'themes.view.noExplanation' | transloco }}</p>
+              }
+            </div>
+          </article>
+        }
+      }
+    }
+  </div>
+</div>

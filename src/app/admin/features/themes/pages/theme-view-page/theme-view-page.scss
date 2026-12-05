@@ -1,0 +1,5 @@
+// Theme text is plain multi-line text: keep its line breaks, and wrap long words.
+.theme-text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
