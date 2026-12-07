@@ -355,5 +355,80 @@
     "resultCountFew": "{{count}} та мавзу",
     "resultCountMany": "{{count}} та мавзу",
     "resultCountOther": "{{count}} та мавзу"
+  },
+  "teacherRatings": {
+    "toolbar": {
+      "search": "Ўқитувчиларни қидириш",
+      "searchPlaceholder": "Ўқитувчи исми бўйича қидириш"
+    },
+    "columns": {
+      "teacher": "Ўқитувчи",
+      "average": "Ўртача баҳо",
+      "ratings": "Баҳолар",
+      "lastRating": "Охирги баҳо",
+      "student": "Талаба",
+      "score": "Баҳо",
+      "comment": "Изоҳ",
+      "date": "Сана"
+    },
+    "outOf": "{{score}} / {{max}}",
+    "noRatings": "Ҳали баҳо йўқ",
+    "clearSearch": "Қидирувни тозалаш",
+    "backToList": "Ўқитувчилар рейтингига",
+    "crumbs": {
+      "teacher": "Ўқитувчи"
+    },
+    "states": {
+      "emptyTitle": "Кўрсатиш учун ўқитувчи йўқ",
+      "emptyMessage": "Ўқитувчилар платформага қўшилгандан кейин шу ерда кўринади.",
+      "noResultsTitle": "Қидирувингизга мос ўқитувчи йўқ",
+      "noResultsMessage": "Бошқа исмни синаб кўринг.",
+      "errorTitle": "Ўқитувчилар рейтингини юклаб бўлмади",
+      "errorMessage": "Уланишни текширинг ва қайта уриниб кўринг.",
+      "notFoundTitle": "Ўқитувчи топилмади",
+      "notFoundMessage": "Ўқитувчи ўчирилган ёки ҳавола нотўғри бўлиши мумкин.",
+      "loadErrorTitle": "Ўқитувчи баҳоларини юклаб бўлмади"
+    },
+    "resultCountOne": "{{count}} та ўқитувчи",
+    "resultCountFew": "{{count}} та ўқитувчи",
+    "resultCountMany": "{{count}} та ўқитувчи",
+    "resultCountOther": "{{count}} та ўқитувчи",
+    "summary": {
+      "title": "Талабалар фикри",
+      "outOf": "{{max}} дан",
+      "basedOnOne": "{{count}} та баҳо асосида",
+      "basedOnFew": "{{count}} та баҳо асосида",
+      "basedOnMany": "{{count}} та баҳо асосида",
+      "basedOnOther": "{{count}} та баҳо асосида",
+      "distribution": "Баҳолар тақсимоти",
+      "rowLabel": "{{score}} баҳо: {{count}} ({{percent}})",
+      "countPercent": "{{count}} ({{percent}})"
+    },
+    "feedback": {
+      "title": "Фикрлар",
+      "score": "Баҳо",
+      "allScores": "Барча баҳолар",
+      "comments": "Изоҳлар",
+      "allFeedback": "Барчаси",
+      "withComments": "Изоҳ билан",
+      "sort": "Саралаш",
+      "sortNewest": "Аввал янгилари",
+      "sortOldest": "Аввал эскилари",
+      "sortHighest": "Аввал юқори баҳо",
+      "sortLowest": "Аввал паст баҳо",
+      "noComment": "Изоҳсиз",
+      "edited": "{{date}} да ўзгартирилган",
+      "states": {
+        "emptyTitle": "Ҳали фикр йўқ",
+        "emptyMessage": "Талабаларнинг баҳолари дарслардан кейин шу ерда кўринади.",
+        "noResultsTitle": "Филтрларга мос фикр йўқ",
+        "noResultsMessage": "Бошқа баҳони танланг ёки барча фикрларни кўрсатинг.",
+        "errorTitle": "Фикрларни юклаб бўлмади"
+      },
+      "resultCountOne": "{{count}} та баҳо",
+      "resultCountFew": "{{count}} та баҳо",
+      "resultCountMany": "{{count}} та баҳо",
+      "resultCountOther": "{{count}} та баҳо"
+    }
   }
 }

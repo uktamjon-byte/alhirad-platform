@@ -25,7 +25,7 @@ The problem it solves: give a learning center a single system to manage staff an
 - **Group management:** an admin creates a group (optionally adding students at creation time), and manages membership afterward.
 - **Library management:** an admin uploads/views/downloads/removes educational resources; students will eventually have read-only access (future).
 - **Attendance:** a teacher records attendance after a lesson starts (workflow details TODO).
-- **Teacher ratings review:** top management reviews anonymous per-teacher ratings submitted by students; the actual submission flow is student-side (future), but admin-side review may be buildable once ratings data exists.
+- **Teacher ratings review:** students may rate a teacher from 1 to 5, with an optional comment, after each lesson, and can change a rating later. Admin staff review each teacher's ratings, including who gave them; teachers can't see ratings. Submission is student-side (future); the admin review pages are spec'd in [08-teacher-ratings.md](./features/08-teacher-ratings.md).
 
 ## Feature categories
 
@@ -43,7 +43,7 @@ The problem it solves: give a learning center a single system to manage staff an
 | Task Management & AI Generation | Confirmed (uniqueness/approval TODO) | §B.9 |
 | Preferences (light/dark, language) | Confirmed (scoping TODO) | §B.10 |
 | AI Dashboard | Partially defined | §B.11 |
-| Teacher Ratings | Confirmed (scale/format TODO) | §B.12 |
+| Teacher Ratings | Confirmed (roles/permission keys TODO) | §B.12 |
 | Attendance | Partially defined | §B.13 |
 | Progress & Teacher Performance | Future / unconfirmed | §B.14 |
 | Parent Communication (Telegram) | Future | §B.15 |

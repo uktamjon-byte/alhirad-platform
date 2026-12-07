@@ -1,0 +1,11 @@
+@import '../../../../../../styles/tokens/sass-context';
+
+// Selects share a row on wide screens and take the full width on narrow ones.
+p-select {
+  flex: 1 1 100%;
+  min-inline-size: 11rem;
+
+  @include media-breakpoint-up(md) {
+    flex: 0 1 auto;
+  }
+}

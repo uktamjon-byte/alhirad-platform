@@ -145,6 +145,7 @@ Every data view defines all of these. Status is never shown by color alone.
 - Helper classes: `.table-actions` for the narrow, end-aligned actions column, and `.text-tabular` for numbers.
 - Alignment: text at the start, numbers and file sizes at the end with `tabular-nums`, status and format badges at the start, actions at the end.
 - Primary column: avatar or file-type icon, then the name (`--bs-heading-color`, weight 500, a link if a detail exists), with muted secondary text below it.
+- **Descriptions get their own column** (decided 2026-12-07 by the user, on Levels and Themes): a "Description" column after the name, in muted text clamped to two lines, with the full text in `title`. Don't put a description under the name.
 - Status: `.badge.bg-label-*` with a text label.
 - Dates: `Intl` per the [localization rules](../code-standards.md#localization), with the full date and time in a `title`.
 

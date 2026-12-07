@@ -158,9 +158,15 @@ See [product-scope.md](./product-scope.md) for the current-phase vs. future-phas
 - Students can rate their teachers; ratings must be anonymous.
 - Top management can review ratings for individual teachers.
 - Ordinary teachers must **not** have access to information that identifies individual reviewers.
+- Decided 2026-12-05 (user):
+  - A rating is one overall score from 1 to 5, with an optional comment. There are no separate criteria.
+  - A student may rate a teacher after each lesson. Rating is optional, a student can rate the same lesson only once, and a student can change a rating they gave earlier.
+  - Ratings are anonymous to teachers: teachers can't see ratings at all. Admin staff can see which student gave each rating and comment.
+  - Admin staff can't edit, hide, or delete ratings. No minimum number of ratings before results show, and no reports, date ranges, or exports for now.
+  - Student feedback is the only rating source for now. Administrative evaluations may be added later.
 
 **TODO**
-- Rating scale, criteria, and reporting format.
+- Which staff roles count as admin staff for ratings, and the permission keys.
 
 ### 13. Attendance
 **Partially defined**

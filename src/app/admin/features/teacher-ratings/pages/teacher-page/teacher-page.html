@@ -1,0 +1,131 @@
+<app-admin-page-header [title]="summary()?.teacherName ?? ('teacherRatings.crumbs.teacher' | transloco)" />
+
+@switch (loadState()) {
+  @case ('loading') {
+    <div class="card">
+      <div class="d-flex justify-content-center py-5" aria-busy="true">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+        </div>
+      </div>
+    </div>
+  }
+  @case ('notFound') {
+    <app-empty-state
+      class="card"
+      variant="error"
+      [title]="'teacherRatings.states.notFoundTitle'"
+      [message]="'teacherRatings.states.notFoundMessage'"
+    >
+      <a class="btn btn-label-secondary" routerLink="/teacher-ratings">
+        {{ 'teacherRatings.backToList' | transloco }}
+      </a>
+    </app-empty-state>
+  }
+  @case ('failed') {
+    <app-empty-state
+      class="card"
+      variant="error"
+      [title]="'teacherRatings.states.loadErrorTitle'"
+      [message]="'teacherRatings.states.errorMessage'"
+    >
+      <button type="button" class="btn btn-label-secondary" (click)="retryAll()">
+        <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ 'common.tryAgain' | transloco }}
+      </button>
+    </app-empty-state>
+  }
+  @default {
+    @if (summary(); as current) {
+      <div class="row g-4">
+        <!-- Side by side only from xxl: below that, the feedback table needs the full width. -->
+        <div class="col-xxl-4">
+          <app-rating-summary [summary]="current" />
+        </div>
+
+        <div class="col-xxl-8">
+          <section class="card" aria-labelledby="teacher-feedback-title">
+            <div class="card-body pb-0">
+              <h2 id="teacher-feedback-title" class="h5 mb-0">{{ 'teacherRatings.feedback.title' | transloco }}</h2>
+            </div>
+
+            @if (current.ratingCount === 0) {
+              <app-empty-state
+                icon="ti-inbox"
+                [title]="'teacherRatings.feedback.states.emptyTitle'"
+                [message]="'teacherRatings.feedback.states.emptyMessage'"
+              />
+            } @else {
+              <app-ratings-toolbar
+                class="card-body"
+                [state]="state()"
+                (scoreChange)="update({ score: $event, page: 1 })"
+                (commentsChange)="update({ comments: $event, page: 1 })"
+                (sortChange)="update({ sort: $event, page: 1 })"
+              />
+
+              <p class="visually-hidden" aria-live="polite">
+                @if (result() && !loading() && !failed()) {
+                  {{ resultCount().key | transloco: { count: resultCount().count } }}
+                }
+              </p>
+
+              @if (failed()) {
+                <app-empty-state
+                  class="border-top"
+                  variant="error"
+                  [title]="'teacherRatings.feedback.states.errorTitle'"
+                  [message]="'teacherRatings.states.errorMessage'"
+                >
+                  <button type="button" class="btn btn-label-secondary" [disabled]="loading()" (click)="retryRatings()">
+                    @if (loading()) {
+                      <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+                    } @else {
+                      <i class="ti ti-refresh me-1" aria-hidden="true"></i>
+                    }
+                    {{ 'common.tryAgain' | transloco }}
+                  </button>
+                </app-empty-state>
+              } @else if (result(); as page) {
+                @if (page.total === 0 && filtering()) {
+                  <app-empty-state
+                    class="border-top"
+                    icon="ti-search"
+                    [title]="'teacherRatings.feedback.states.noResultsTitle'"
+                    [message]="'teacherRatings.feedback.states.noResultsMessage'"
+                  >
+                    <button type="button" class="btn btn-link" (click)="clearFilters()">
+                      {{ 'common.clearFilters' | transloco }}
+                    </button>
+                  </app-empty-state>
+                } @else {
+                  <div [class.opacity-50]="loading()" [attr.aria-busy]="loading()">
+                    <app-ratings-table [items]="page.items" />
+                  </div>
+                  <p-paginator
+                    [first]="(state().page - 1) * state().pageSize"
+                    [rows]="state().pageSize"
+                    [totalRecords]="page.total"
+                    [rowsPerPageOptions]="pageSizes"
+                    [templateLeft]="rangeText"
+                    (onPageChange)="onPageChange($event)"
+                  />
+                  <ng-template #rangeText>
+                    <span class="text-body-secondary text-tabular">
+                      {{ 'common.pagination.range' | transloco: range() }}
+                    </span>
+                  </ng-template>
+                }
+              } @else {
+                <div class="d-flex justify-content-center border-top py-5" aria-busy="true">
+                  <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+                  </div>
+                </div>
+              }
+            }
+          </section>
+        </div>
+      </div>
+    }
+  }
+}

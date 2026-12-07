@@ -1,0 +1,43 @@
+<div class="card-body">
+  <h2 class="h5 mb-3">{{ 'teacherRatings.summary.title' | transloco }}</h2>
+
+  @if (average(); as average) {
+    <!-- Full width below xxl: the average and the distribution sit side by side from md. -->
+    <div class="row g-4">
+      <div class="col-md-5 col-xxl-12">
+        <div class="d-flex align-items-baseline gap-2">
+          <i class="ti ti-star text-warning fs-3 align-self-center" aria-hidden="true"></i>
+          <span class="fs-2 fw-semibold text-body-emphasis text-tabular">{{ average }}</span>
+          <span class="text-body-secondary">{{ 'teacherRatings.summary.outOf' | transloco: { max: max() } }}</span>
+        </div>
+        <p class="text-body-secondary mb-0">
+          {{ basedOn().key | transloco: { count: basedOn().count } }}
+        </p>
+      </div>
+
+      <div class="col-md-7 col-xxl-12">
+        <h3 class="h6 mb-2">{{ 'teacherRatings.summary.distribution' | transloco }}</h3>
+        <ul class="list-unstyled mb-0">
+          @for (row of rows(); track row.score) {
+            <li class="d-flex align-items-center gap-2 mb-2">
+              <span class="visually-hidden">
+                {{ 'teacherRatings.summary.rowLabel' | transloco: { score: row.label, count: row.count, percent: row.percent } }}
+              </span>
+              <span class="summary-score d-flex align-items-center gap-1 text-tabular" aria-hidden="true">
+                {{ row.label }}<i class="ti ti-star" aria-hidden="true"></i>
+              </span>
+              <div class="progress flex-grow-1" aria-hidden="true">
+                <div class="progress-bar" [style.width.%]="row.width"></div>
+              </div>
+              <span class="summary-count small text-body-secondary text-end text-tabular" aria-hidden="true">
+                {{ 'teacherRatings.summary.countPercent' | transloco: { count: row.count, percent: row.percent } }}
+              </span>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  } @else {
+    <p class="text-body-secondary mb-0">{{ 'teacherRatings.noRatings' | transloco }}</p>
+  }
+</div>

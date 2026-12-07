@@ -1,0 +1,14 @@
+<p-iconfield class="col-12 col-md-6 col-xl-4">
+  <p-inputicon class="ti ti-search" />
+  <input
+    pInputText
+    id="teacher-ratings-search"
+    type="search"
+    class="w-100"
+    autocomplete="off"
+    [attr.aria-label]="'teacherRatings.toolbar.search' | transloco"
+    [placeholder]="'teacherRatings.toolbar.searchPlaceholder' | transloco"
+    [value]="searchText()"
+    (input)="onSearchInput($any($event.target).value)"
+  />
+</p-iconfield>

@@ -355,5 +355,80 @@
     "resultCountFew": "{{count}} темы",
     "resultCountMany": "{{count}} тем",
     "resultCountOther": "{{count}} темы"
+  },
+  "teacherRatings": {
+    "toolbar": {
+      "search": "Поиск преподавателей",
+      "searchPlaceholder": "Поиск по имени преподавателя"
+    },
+    "columns": {
+      "teacher": "Преподаватель",
+      "average": "Средняя оценка",
+      "ratings": "Оценки",
+      "lastRating": "Последняя оценка",
+      "student": "Студент",
+      "score": "Оценка",
+      "comment": "Комментарий",
+      "date": "Дата"
+    },
+    "outOf": "{{score}} / {{max}}",
+    "noRatings": "Оценок пока нет",
+    "clearSearch": "Очистить поиск",
+    "backToList": "К рейтингу преподавателей",
+    "crumbs": {
+      "teacher": "Преподаватель"
+    },
+    "states": {
+      "emptyTitle": "Нет преподавателей",
+      "emptyMessage": "Преподаватели появятся здесь после добавления на платформу.",
+      "noResultsTitle": "Нет преподавателей по вашему запросу",
+      "noResultsMessage": "Попробуйте другое имя.",
+      "errorTitle": "Не удалось загрузить рейтинг преподавателей",
+      "errorMessage": "Проверьте подключение и попробуйте снова.",
+      "notFoundTitle": "Преподаватель не найден",
+      "notFoundMessage": "Возможно, преподаватель удалён или ссылка неверна.",
+      "loadErrorTitle": "Не удалось загрузить оценки преподавателя"
+    },
+    "resultCountOne": "{{count}} преподаватель",
+    "resultCountFew": "{{count}} преподавателя",
+    "resultCountMany": "{{count}} преподавателей",
+    "resultCountOther": "{{count}} преподавателя",
+    "summary": {
+      "title": "Отзывы студентов",
+      "outOf": "из {{max}}",
+      "basedOnOne": "На основе {{count}} оценки",
+      "basedOnFew": "На основе {{count}} оценок",
+      "basedOnMany": "На основе {{count}} оценок",
+      "basedOnOther": "На основе {{count}} оценки",
+      "distribution": "Распределение оценок",
+      "rowLabel": "Оценка {{score}}: {{count}} ({{percent}})",
+      "countPercent": "{{count}} ({{percent}})"
+    },
+    "feedback": {
+      "title": "Отзывы",
+      "score": "Оценка",
+      "allScores": "Все оценки",
+      "comments": "Комментарии",
+      "allFeedback": "Все",
+      "withComments": "С комментариями",
+      "sort": "Сортировка",
+      "sortNewest": "Сначала новые",
+      "sortOldest": "Сначала старые",
+      "sortHighest": "Сначала высокие",
+      "sortLowest": "Сначала низкие",
+      "noComment": "Без комментария",
+      "edited": "Изменено {{date}}",
+      "states": {
+        "emptyTitle": "Отзывов пока нет",
+        "emptyMessage": "Оценки студентов появятся здесь после занятий.",
+        "noResultsTitle": "Нет отзывов по выбранным фильтрам",
+        "noResultsMessage": "Выберите другую оценку или покажите все отзывы.",
+        "errorTitle": "Не удалось загрузить отзывы"
+      },
+      "resultCountOne": "{{count}} оценка",
+      "resultCountFew": "{{count}} оценки",
+      "resultCountMany": "{{count}} оценок",
+      "resultCountOther": "{{count}} оценки"
+    }
   }
 }

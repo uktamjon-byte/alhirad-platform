@@ -355,5 +355,80 @@
     "resultCountFew": "{{count}} themes",
     "resultCountMany": "{{count}} themes",
     "resultCountOther": "{{count}} themes"
+  },
+  "teacherRatings": {
+    "toolbar": {
+      "search": "Search teachers",
+      "searchPlaceholder": "Search by teacher name"
+    },
+    "columns": {
+      "teacher": "Teacher",
+      "average": "Average",
+      "ratings": "Ratings",
+      "lastRating": "Last rating",
+      "student": "Student",
+      "score": "Score",
+      "comment": "Comment",
+      "date": "Date"
+    },
+    "outOf": "{{score}} / {{max}}",
+    "noRatings": "No ratings yet",
+    "clearSearch": "Clear search",
+    "backToList": "Back to teacher ratings",
+    "crumbs": {
+      "teacher": "Teacher"
+    },
+    "states": {
+      "emptyTitle": "No teachers to show",
+      "emptyMessage": "Teachers appear here once they’re added to the platform.",
+      "noResultsTitle": "No teachers match your search",
+      "noResultsMessage": "Try a different name.",
+      "errorTitle": "Couldn’t load teacher ratings",
+      "errorMessage": "Check your connection and try again.",
+      "notFoundTitle": "Teacher not found",
+      "notFoundMessage": "This teacher may have been removed, or the link is wrong.",
+      "loadErrorTitle": "Couldn’t load this teacher’s ratings"
+    },
+    "resultCountOne": "{{count}} teacher",
+    "resultCountFew": "{{count}} teachers",
+    "resultCountMany": "{{count}} teachers",
+    "resultCountOther": "{{count}} teachers",
+    "summary": {
+      "title": "Student feedback",
+      "outOf": "out of {{max}}",
+      "basedOnOne": "Based on {{count}} rating",
+      "basedOnFew": "Based on {{count}} ratings",
+      "basedOnMany": "Based on {{count}} ratings",
+      "basedOnOther": "Based on {{count}} ratings",
+      "distribution": "Score distribution",
+      "rowLabel": "Score {{score}}: {{count}} ({{percent}})",
+      "countPercent": "{{count}} ({{percent}})"
+    },
+    "feedback": {
+      "title": "Feedback",
+      "score": "Score",
+      "allScores": "All scores",
+      "comments": "Comments",
+      "allFeedback": "All",
+      "withComments": "With comments",
+      "sort": "Sort",
+      "sortNewest": "Newest first",
+      "sortOldest": "Oldest first",
+      "sortHighest": "Highest score",
+      "sortLowest": "Lowest score",
+      "noComment": "No comment",
+      "edited": "Edited {{date}}",
+      "states": {
+        "emptyTitle": "No feedback yet",
+        "emptyMessage": "Students’ ratings appear here after their lessons.",
+        "noResultsTitle": "No feedback matches your filters",
+        "noResultsMessage": "Try a different score, or show all feedback.",
+        "errorTitle": "Couldn’t load feedback"
+      },
+      "resultCountOne": "{{count}} rating",
+      "resultCountFew": "{{count}} ratings",
+      "resultCountMany": "{{count}} ratings",
+      "resultCountOther": "{{count}} ratings"
+    }
   }
 }

@@ -1,19 +1,18 @@
-// Below this, the table scrolls inside its card rather than squeezing the title and description.
+// Below these, the table scrolls inside its card rather than squeezing the title and description.
 .theme-title {
-  min-inline-size: 16rem;
+  min-inline-size: 10rem;
+  text-decoration: none;
 
-  a {
-    text-decoration: none;
-
-    &:hover,
-    &:focus-visible {
-      text-decoration: underline;
-    }
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
   }
 }
 
-// Long descriptions stay two lines in the list; the theme's page shows them in full.
+// Long descriptions stay two lines in the list, with the full text in the tooltip; the theme's
+// page shows them in full.
 .theme-description {
+  min-inline-size: 16rem;
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;

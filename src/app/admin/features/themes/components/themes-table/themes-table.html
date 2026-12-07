@@ -15,6 +15,7 @@
       <th pSortableColumn="title">
         {{ 'themes.columns.theme' | transloco }} <p-sortIcon field="title" />
       </th>
+      <th>{{ 'themes.fields.description' | transloco }}</th>
       <th>{{ 'themes.columns.category' | transloco }}</th>
       <th>{{ 'themes.columns.status' | transloco }}</th>
       <th pSortableColumn="updatedAt" class="d-none d-md-table-cell">
@@ -29,10 +30,10 @@
   <ng-template #body let-theme>
     <tr>
       <td>
-        <div class="theme-title">
-          <a class="fw-medium text-body-emphasis" [routerLink]="['/themes', theme.id]">{{ theme.title }}</a>
-          <div class="theme-description small text-body-secondary mt-1">{{ theme.description }}</div>
-        </div>
+        <a class="theme-title d-block fw-medium text-body-emphasis" [routerLink]="['/themes', theme.id]">{{ theme.title }}</a>
+      </td>
+      <td>
+        <div class="theme-description text-body-secondary" [attr.title]="theme.description">{{ theme.description }}</div>
       </td>
       <td class="text-nowrap">{{ categoryLabel(theme) | transloco }}</td>
       <td class="text-nowrap"><app-theme-status-badge [status]="theme.status" /></td>

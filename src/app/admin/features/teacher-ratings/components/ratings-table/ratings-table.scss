@@ -1,0 +1,11 @@
+// Below these, the table scrolls inside its card rather than squeezing the name and comment.
+.rating-student {
+  min-inline-size: 11rem;
+}
+
+// Comments are plain multi-line text: keep their line breaks, and wrap long words.
+.rating-comment {
+  min-inline-size: 14rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

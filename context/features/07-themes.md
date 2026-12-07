@@ -32,7 +32,8 @@ Mirrors `/levels`; only the differences are listed.
 
   | Column | Content | Sortable |
   |---|---|---|
-  | Theme | The title as a link to the theme's page, in heading color, weight 500, with the description below in muted small text, clamped to two lines | By title (default, ascending) |
+  | Theme | The title as a link to the theme's page, in heading color, weight 500 | By title (default, ascending) |
+  | Description | Muted text clamped to two lines, with the full text in `title`. Its own column, not under the title (user, 2026-12-07) | — |
   | Category | Topic or Grammar, as text | — |
   | Status | Soft badge: `bg-label-warning` Pending review, `bg-label-success` Approved, `bg-label-danger` Rejected | — |
   | Updated | Localized date, with date and time in `title`; hidden below `md` | Yes |

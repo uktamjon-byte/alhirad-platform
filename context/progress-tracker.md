@@ -110,6 +110,23 @@
   - **Check-harness failures, not app bugs:** "Clear filters" was checked inside the mock's delay and passes when retried. The breadcrumbs were confirmed separately.
   - The new Russian, Tajik, and Uzbek text needs a native speaker's check.
   - **Next:** slice 2, mock AI generation. Remaining open questions are in [its Dependencies](./features/07-themes.md#dependencies).
+- **Teacher Ratings** (2026-12-05): wrote [08-teacher-ratings.md](./features/08-teacher-ratings.md) on branch `admin-teacher-ratings`, revised and approved the same day with the user's decisions (recorded in `product-overview.md` §B.12). Admin-side review only: a teacher list with averages and a per-teacher page with a summary and each rating with its student, read-only, on an in-memory mock. Teachers see no ratings. Student feedback is the only source, with a `source` field left for administrative evaluations later. A student rates a lesson at most once (user, 2026-12-05).
+  - **Built** (2026-12-05):
+    - `/teacher-ratings` lists teachers with search, four sortable columns (unrated teachers sort last both ways), a paginator, and URL state.
+    - `/teacher-ratings/:teacherId` shows the summary with a score distribution, then each rating with its student, score badge, comment, date, and an "Edited" date. It has a score filter, a with-comments filter, a sort select, a paginator, and URL state.
+    - `TeacherRatingsService` is an in-memory mock: 15 teachers (two unrated), 40 students, and seeded ratings, at most one per student per lesson.
+    - Shared change: `formatNumber` takes optional `Intl` options, and `formatDecimal` was added for averages, in `core/i18n/intl-format.ts`.
+  - **Bundle:** initial 505.69 kB (unchanged). `teacher-ratings-routes` is a lazy 33.30 kB. No new dependencies, icons, or PrimeNG token modules.
+  - **Checked** in headless Chrome against the production build, 63 checks:
+    - Sorting by mouse and keyboard with `aria-sort`, search with the live count, no results and Clear search, the error state, paging with Back, and an out-of-range page.
+    - The name link, the summary agreeing with the table, the score filter and with-comments filter by click, filters surviving a reload, both score sorts, no results with Clear filters, an unrated teacher, an unknown id, and dates without a time.
+    - All four languages, light and dark, 320, 768, and 1280px on both pages, with no overflow, no raw keys, and no console errors.
+  - **Check-harness failures, not app bugs** (each re-checked by hand): Clear search was read before the reload finished, and the score-5 filter was tried on a teacher with no 5s.
+  - **Found and fixed:** at 1280px the two cards side by side cut off the feedback table's Date column, so they now stack below `xxl`.
+  - The new Russian, Tajik, and Uzbek text needs a native speaker's check.
+- **Description column** (2026-12-07, user decision): the Levels and Themes tables show the description in its own column after the name, clamped to two lines with the full text in a tooltip, instead of under the name. Recorded as a B8 rule. It reuses the `fields.description` keys, so there's no new text.
+  - **Checked** in headless Chrome against the production build: both tables in all four languages at 320, 768, and 1280px, light and dark, with no overflow, no raw keys, and no console errors.
+  - **Bundle:** initial unchanged at 505.69 kB.
 - **Next:** review the Library and Levels, confirm the Levels data model, then commit. The open questions in [05-library.md](./features/05-library.md#dependencies) still have interim answers.
 
 The design-system Part B changes are approved. Everything is uncommitted.
@@ -132,7 +149,7 @@ Carried from `product-overview.md` (not re-resolved here, just indexed):
 - Theme/task approval workflow and responsible roles; task-uniqueness definition.
 - Preference (language/theme) account-vs-device scoping. Interim: saved per browser.
 - AI Dashboard model-provider configuration/permissions/content.
-- Teacher-rating scale/criteria/reporting format.
+- Which staff roles see teacher ratings (scale, rules, and visibility decided 2026-12-05).
 - Attendance workflow/statuses.
 - Whether Progress/Teacher-Performance tracking ships at all.
 - Accounting and full Lessons workflow — blocked on the missing `functional_requirement_education_platform.pdf`.
@@ -173,6 +190,13 @@ New, from the Levels spec ([06-levels.md → Dependencies](./features/06-levels.
 | How do levels relate to themes, tasks, lessons, and groups? Deleting a level in use needs its own logic, which the backend hasn't decided yet (user, 2026-12-04). | Delete behavior and future level pickers. | Delete always succeeds |
 | Who may create, edit, and delete levels? Not decided yet (user, 2026-12-04). | Action visibility and permission keys. | The mock user sees every action |
 | How are level descriptions translated? Decided 2026-12-04: names are never translated and descriptions are. Open: entered by staff or AI, which languages are required, and the fallback. | The data model and the form. | One description, shown as entered |
+
+New, from the Teacher Ratings spec ([08-teacher-ratings.md → Dependencies](./features/08-teacher-ratings.md#dependencies)). Scale, rating rules, visibility, moderation, and reporting were decided 2026-12-05 (see `product-overview.md` §B.12). Still open:
+
+| Question | Why it matters | Interim |
+|---|---|---|
+| Which staff roles count as admin staff for ratings, and the permission keys | Route access; teachers must be excluded | Mock user sees everything |
+| The backend contract, including how a changed rating is stored | `TeacherRatingsService` is the only integration point | In-memory mock |
 
 Shell assumptions to confirm:
 - Sidebar sections, order, labels, and route paths are as in the shell spec.

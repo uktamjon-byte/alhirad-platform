@@ -1,0 +1,82 @@
+<app-admin-page-header [title]="'admin.nav.teacherRatings' | transloco" />
+
+<section class="card" [attr.aria-label]="'admin.nav.teacherRatings' | transloco">
+  <app-teachers-toolbar
+    class="card-body"
+    [search]="state().search"
+    (searchChange)="update({ search: $event, page: 1 })"
+  />
+
+  <p class="visually-hidden" aria-live="polite">
+    @if (result() && !loading() && !failed()) {
+      {{ resultCount().key | transloco: { count: resultCount().count } }}
+    }
+  </p>
+
+  @if (failed()) {
+    <app-empty-state
+      class="border-top"
+      variant="error"
+      [title]="'teacherRatings.states.errorTitle'"
+      [message]="'teacherRatings.states.errorMessage'"
+    >
+      <button type="button" class="btn btn-label-secondary" [disabled]="loading()" (click)="retry()">
+        @if (loading()) {
+          <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+        } @else {
+          <i class="ti ti-refresh me-1" aria-hidden="true"></i>
+        }
+        {{ 'common.tryAgain' | transloco }}
+      </button>
+    </app-empty-state>
+  } @else if (result(); as page) {
+    @if (page.total === 0) {
+      @if (searching()) {
+        <app-empty-state
+          class="border-top"
+          icon="ti-search"
+          [title]="'teacherRatings.states.noResultsTitle'"
+          [message]="'teacherRatings.states.noResultsMessage'"
+        >
+          <button type="button" class="btn btn-link" (click)="clearSearch()">
+            {{ 'teacherRatings.clearSearch' | transloco }}
+          </button>
+        </app-empty-state>
+      } @else {
+        <app-empty-state
+          class="border-top"
+          icon="ti-star"
+          [title]="'teacherRatings.states.emptyTitle'"
+          [message]="'teacherRatings.states.emptyMessage'"
+        />
+      }
+    } @else {
+      <div [class.opacity-50]="loading()" [attr.aria-busy]="loading()">
+        <app-teachers-table
+          [items]="page.items"
+          [sort]="state().sort"
+          (sortChange)="update({ sort: $event, page: 1 })"
+        />
+      </div>
+      <p-paginator
+        [first]="(state().page - 1) * state().pageSize"
+        [rows]="state().pageSize"
+        [totalRecords]="page.total"
+        [rowsPerPageOptions]="pageSizes"
+        [templateLeft]="rangeText"
+        (onPageChange)="onPageChange($event)"
+      />
+      <ng-template #rangeText>
+        <span class="text-body-secondary text-tabular">
+          {{ 'common.pagination.range' | transloco: range() }}
+        </span>
+      </ng-template>
+    }
+  } @else {
+    <div class="d-flex justify-content-center border-top py-5" aria-busy="true">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+      </div>
+    </div>
+  }
+</section>

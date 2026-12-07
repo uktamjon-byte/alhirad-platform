@@ -1,0 +1,32 @@
+<p-select
+  inputId="teacher-ratings-score"
+  [options]="scoreOptions()"
+  optionLabel="label"
+  optionValue="value"
+  [ngModel]="state().score"
+  [showClear]="true"
+  [placeholder]="'teacherRatings.feedback.allScores' | transloco"
+  [ariaLabel]="'teacherRatings.feedback.score' | transloco"
+  (onChange)="scoreChange.emit($event.value ?? null)"
+/>
+
+<p-selectbutton
+  [options]="commentOptions()"
+  optionLabel="label"
+  optionValue="value"
+  [allowEmpty]="false"
+  [ngModel]="state().comments"
+  [attr.aria-label]="'teacherRatings.feedback.comments' | transloco"
+  (onChange)="commentsChange.emit($event.value)"
+/>
+
+<p-select
+  class="ms-md-auto"
+  inputId="teacher-ratings-sort"
+  [options]="sortOptions()"
+  optionLabel="label"
+  optionValue="value"
+  [ngModel]="state().sort"
+  [ariaLabel]="'teacherRatings.feedback.sort' | transloco"
+  (onChange)="sortChange.emit($event.value)"
+/>

@@ -18,6 +18,7 @@
       <th pSortableColumn="name">
         {{ 'levels.columns.level' | transloco }} <p-sortIcon field="name" />
       </th>
+      <th>{{ 'levels.fields.description' | transloco }}</th>
       <th pSortableColumn="updatedAt" class="d-none d-md-table-cell">
         {{ 'levels.columns.updated' | transloco }} <p-sortIcon field="updatedAt" />
       </th>
@@ -31,15 +32,17 @@
     <tr>
       <td class="text-end text-tabular">{{ order(level) }}</td>
       <td>
-        <div class="level-name">
-          <div class="d-flex align-items-center gap-2">
-            <span class="badge bg-label-primary">{{ level.code }}</span>
-            <span class="fw-medium text-body-emphasis">{{ level.name }}</span>
-          </div>
-          @if (level.description) {
-            <div class="small text-body-secondary mt-1">{{ level.description }}</div>
-          }
+        <div class="level-name d-flex align-items-center gap-2">
+          <span class="badge bg-label-primary">{{ level.code }}</span>
+          <span class="fw-medium text-body-emphasis">{{ level.name }}</span>
         </div>
+      </td>
+      <td>
+        @if (level.description) {
+          <div class="level-description text-body-secondary" [attr.title]="level.description">{{ level.description }}</div>
+        } @else {
+          <span class="text-body-secondary" aria-hidden="true">—</span>
+        }
       </td>
       <td class="d-none d-md-table-cell text-nowrap" [attr.title]="dateTime(level)">{{ date(level) }}</td>
       <td class="table-actions">

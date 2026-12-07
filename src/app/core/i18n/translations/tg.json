@@ -355,5 +355,80 @@
     "resultCountFew": "{{count}} мавзӯъ",
     "resultCountMany": "{{count}} мавзӯъ",
     "resultCountOther": "{{count}} мавзӯъ"
+  },
+  "teacherRatings": {
+    "toolbar": {
+      "search": "Ҷустуҷӯи муаллимон",
+      "searchPlaceholder": "Ҷустуҷӯ аз рӯи номи муаллим"
+    },
+    "columns": {
+      "teacher": "Муаллим",
+      "average": "Баҳои миёна",
+      "ratings": "Баҳоҳо",
+      "lastRating": "Баҳои охирин",
+      "student": "Донишҷӯ",
+      "score": "Баҳо",
+      "comment": "Шарҳ",
+      "date": "Сана"
+    },
+    "outOf": "{{score}} / {{max}}",
+    "noRatings": "Ҳоло баҳо нест",
+    "clearSearch": "Тоза кардани ҷустуҷӯ",
+    "backToList": "Ба рейтинги муаллимон",
+    "crumbs": {
+      "teacher": "Муаллим"
+    },
+    "states": {
+      "emptyTitle": "Муаллиме барои намоиш нест",
+      "emptyMessage": "Муаллимон пас аз илова шудан ба платформа дар ин ҷо пайдо мешаванд.",
+      "noResultsTitle": "Муаллиме ба ҷустуҷӯи шумо мувофиқ нест",
+      "noResultsMessage": "Номи дигарро санҷед.",
+      "errorTitle": "Рейтинги муаллимон бор карда нашуд",
+      "errorMessage": "Пайвастро санҷед ва дубора кӯшиш кунед.",
+      "notFoundTitle": "Муаллим ёфт нашуд",
+      "notFoundMessage": "Шояд муаллим нест карда шудааст ё истинод нодуруст аст.",
+      "loadErrorTitle": "Баҳоҳои муаллим бор карда нашуданд"
+    },
+    "resultCountOne": "{{count}} муаллим",
+    "resultCountFew": "{{count}} муаллим",
+    "resultCountMany": "{{count}} муаллим",
+    "resultCountOther": "{{count}} муаллим",
+    "summary": {
+      "title": "Фикру мулоҳизаи донишҷӯён",
+      "outOf": "аз {{max}}",
+      "basedOnOne": "Дар асоси {{count}} баҳо",
+      "basedOnFew": "Дар асоси {{count}} баҳо",
+      "basedOnMany": "Дар асоси {{count}} баҳо",
+      "basedOnOther": "Дар асоси {{count}} баҳо",
+      "distribution": "Тақсимоти баҳоҳо",
+      "rowLabel": "Баҳои {{score}}: {{count}} ({{percent}})",
+      "countPercent": "{{count}} ({{percent}})"
+    },
+    "feedback": {
+      "title": "Фикру мулоҳизаҳо",
+      "score": "Баҳо",
+      "allScores": "Ҳамаи баҳоҳо",
+      "comments": "Шарҳҳо",
+      "allFeedback": "Ҳама",
+      "withComments": "Бо шарҳ",
+      "sort": "Тартиб",
+      "sortNewest": "Аввал навтаринҳо",
+      "sortOldest": "Аввал кӯҳнатаринҳо",
+      "sortHighest": "Аввал баҳои баланд",
+      "sortLowest": "Аввал баҳои паст",
+      "noComment": "Бе шарҳ",
+      "edited": "Тағйир дода шуд {{date}}",
+      "states": {
+        "emptyTitle": "Ҳоло фикру мулоҳиза нест",
+        "emptyMessage": "Баҳоҳои донишҷӯён пас аз дарсҳо дар ин ҷо пайдо мешаванд.",
+        "noResultsTitle": "Фикру мулоҳизае ба филтрҳо мувофиқ нест",
+        "noResultsMessage": "Баҳои дигарро интихоб кунед ё ҳамаро нишон диҳед.",
+        "errorTitle": "Фикру мулоҳизаҳо бор карда нашуданд"
+      },
+      "resultCountOne": "{{count}} баҳо",
+      "resultCountFew": "{{count}} баҳо",
+      "resultCountMany": "{{count}} баҳо",
+      "resultCountOther": "{{count}} баҳо"
+    }
   }
 }

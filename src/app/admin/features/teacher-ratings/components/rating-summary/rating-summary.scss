@@ -1,0 +1,8 @@
+// Fixed widths at both ends keep every bar starting and ending at the same place.
+.summary-score {
+  flex: 0 0 2.25rem;
+}
+
+.summary-count {
+  flex: 0 0 5.5rem;
+}

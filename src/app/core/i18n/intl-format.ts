@@ -20,8 +20,17 @@ function numberLocale(language: LanguageCode): string {
   return Intl.NumberFormat.supportedLocalesOf(language).length > 0 ? language : numberFallback;
 }
 
-export function formatNumber(value: number, language: LanguageCode): string {
-  return new Intl.NumberFormat(numberLocale(language)).format(value);
+export function formatNumber(
+  value: number,
+  language: LanguageCode,
+  options?: Intl.NumberFormatOptions
+): string {
+  return new Intl.NumberFormat(numberLocale(language), options).format(value);
+}
+
+/** One decimal place, always shown, such as "4,0" in Russian. For averages. */
+export function formatDecimal(value: number, language: LanguageCode): string {
+  return formatNumber(value, language, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 }
 
 /** A fraction from 0 to 1 as a whole percentage, such as "45 %" in Russian. */
