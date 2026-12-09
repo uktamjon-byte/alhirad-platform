@@ -27,9 +27,9 @@ The fields are not defined in the product documents; these are an **interim view
 
   | Column | Content | Align | Sortable |
   |---|---|---|---|
-  | Order | The number, tabular | End | Yes (default, ascending) |
+  | Order | The number, tabular; hidden below `sm`, where the code badge already shows the order | End | Yes (default, ascending) |
   | Level | Code in a `bg-label-primary` badge, then the name (heading color, weight 500) | Start | By name |
-  | Description | Muted text clamped to two lines, with the full text in `title`; "—" when empty. Its own column, not under the name (user, 2026-12-07) | Start | — |
+  | Description | Muted text clamped to two lines, with the full text in `title`; "—" when empty. Its own column, not under the name (user, 2026-12-07); hidden below `md`, where it would be squeezed (no sideways scroll, B8, user 2026-12-09) | Start | — |
   | Updated | Localized date, with date and time in `title`; hidden below `md` | Start | Yes |
   | Actions | Two icon buttons with tooltips: `ti-pencil` Edit, then `ti-trash` Delete (`.btn-icon-danger`). No overflow menu (B8, decided 2026-12-04) | End | — |
 

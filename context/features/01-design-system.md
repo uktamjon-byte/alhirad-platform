@@ -135,12 +135,12 @@ Every data view defines all of these. Status is never shown by color alone.
 **Structure:** a card holds three parts:
 
 1. **Toolbar** (`.card-body`, `d-flex flex-wrap gap-3`): search input (`ti-search` start icon, filters as you type with a 300 ms debounce) and filter selects at the start; bulk actions or the view toggle at the end.
-2. **Table:** `p-table` with `[rowHover]="true"` and `[scrollable]="true"`, so it scrolls sideways inside its card on narrow screens.
+2. **Table:** `p-table` with `[rowHover]="true"` and `[scrollable]="true"`. The scroll container is only a safety net: the table is built never to scroll sideways (see Small screens below).
 3. **Footer** (`.card-body`, with no border of its own, because the last row's border separates it): the range text and pagination (B9).
 
 **Visual rules** (preset tokens, plus `_table.scss` for what tokens can't express):
 
-- Header: `--bs-heading-color`, `0.8125rem` uppercase, weight 500, letter spacing `0.02em`, no wrapping, top and bottom border.
+- Header: `--bs-heading-color`, `0.8125rem` uppercase, weight 500, letter spacing `0.02em`, top and bottom border. No wrapping from `md` up; below `md`, long headers (Russian, Tajik) wrap.
 - Cells: `0.75rem` vertical and `1rem` horizontal padding, with `1.5rem` on the first and last cells to line up with the card. Row borders are `--bs-border-color`, the background is paper, and the hover tint is `--bs-secondary-bg-subtle`.
 - Helper classes: `.table-actions` for the narrow, end-aligned actions column, and `.text-tabular` for numbers.
 - Alignment: text at the start, numbers and file sizes at the end with `tabular-nums`, status and format badges at the start, actions at the end.
@@ -163,7 +163,14 @@ Every data view defines all of these. Status is never shown by color alone.
 
 **Selection (only when a feature's spec asks for bulk actions; the Library decided against it on 2026-12-02 as overengineered):** a first checkbox column. The header checkbox selects the current page and can show a mixed state. The toolbar then swaps its filters for "*N* selected" and the bulk actions.
 
-**Small screens:** the table scrolls horizontally inside its card, and the page doesn't. A feature may hide minor columns below `md` with `d-none d-md-table-cell`. A card-list alternative is up to each feature.
+**Small screens: no sideways scroll** (user, 2026-12-09; first on Groups, then every list page, because horizontal scroll hurt the experience on laptops and phones). Neither the table nor the page scrolls horizontally, from 320px up, in every language:
+
+- No fixed minimum widths on name cells, and no forced single lines on text that can wrap. Long names and file names wrap (`overflow-wrap: anywhere`). A clamped description may keep a readable minimum width, because its column hides before it gets squeezed.
+- Columns appear by breakpoint (`d-none d-{bp}-table-cell` on the header and the cell). The primary column and actions always show.
+- What a hidden column holds moves under the name in small muted text (`d-{bp}-none`), so nothing is lost on a phone. The exception is a description, which keeps its own column and simply hides (see Descriptions above); the detail page or edit dialog shows it.
+- Each feature's spec lists which column appears at which breakpoint.
+- A sortable column that hides takes its header sort with it on small screens. Features with a Sort select keep every sort; the others keep sorting by the columns still shown.
+- Check with a measurement, not by eye: the table container's `scrollWidth` equals its `clientWidth` at 320–1920px in all four languages.
 
 **States:** B7, shown in one full-width cell (`<td colspan>`) so the header stays in place.
 
@@ -195,7 +202,7 @@ The deciding feature records its choice in its spec. Delete never gets its own p
 - Header: `app-page-header`, titled "Create *thing*" or "Edit *thing*". The breadcrumb is Dashboard › *Feature* (linked) › Create or Edit. A resolved entity name as the last crumb waits for data-driven breadcrumbs ([architecture.md](../architecture.md#routing-and-interfaces)). The page header has no actions on form pages.
 - Body: one card per section (`h2.h5` card title), in a centered column (`col-xl-8`). A single-section form is one card.
 - Actions: after the last card, aligned to the end: Cancel (`btn-label-secondary`, back to the list) and the primary action (Create or Save), with the busy state from B3.
-- Unsaved changes: leaving a dirty form asks "Discard changes?" through a feature-level `canDeactivate` that calls `ConfirmDialog.confirmDiscard()`. Approved 2026-12-02 as the one exception to "guards decide access only". Built with Themes (2026-12-05): the form page implements `canLeave()`, and `unsavedChangesGuard` in `admin/features/themes/guards/` calls it. Move it to `shared/` once a second feature needs it (B1).
+- Unsaved changes: leaving a dirty form asks "Discard changes?" through a feature-level `canDeactivate` that calls `ConfirmDialog.confirmDiscard()`. Approved 2026-12-02 as the one exception to "guards decide access only". Built with Themes (2026-12-05): the form page implements `canLeave()`, and `unsavedChangesGuard` calls it. It moved to `shared/guards/` when Groups became the second feature to need it (2026-12-08, B1).
 - After saving: navigate to the list (or the detail page, once one exists) and show a success toast.
 - Edit loading and errors: B7 inside the page body, with the header still shown.
 

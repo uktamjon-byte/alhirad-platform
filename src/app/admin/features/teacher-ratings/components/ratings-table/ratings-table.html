@@ -1,3 +1,7 @@
+<!--
+  Columns appear as the width allows, so the table never scrolls sideways (user, 2026-12-09).
+  Below md, the comment and date sit under the student's name.
+-->
 <p-table
   [value]="rows()"
   dataKey="id"
@@ -11,7 +15,7 @@
     <tr>
       <th>{{ 'teacherRatings.columns.student' | transloco }}</th>
       <th>{{ 'teacherRatings.columns.score' | transloco }}</th>
-      <th>{{ 'teacherRatings.columns.comment' | transloco }}</th>
+      <th class="d-none d-md-table-cell">{{ 'teacherRatings.columns.comment' | transloco }}</th>
       <th class="d-none d-md-table-cell">{{ 'teacherRatings.columns.date' | transloco }}</th>
     </tr>
   </ng-template>
@@ -19,9 +23,22 @@
   <ng-template #body let-rating>
     <tr>
       <td>
-        <div class="rating-student d-flex align-items-center gap-2">
+        <div class="d-flex align-items-center gap-2">
           <span class="avatar avatar-sm bg-label-secondary" aria-hidden="true">{{ initials(rating.student.name) }}</span>
-          <span class="fw-medium text-body-emphasis">{{ rating.student.name }}</span>
+          <span class="rating-name fw-medium text-body-emphasis">{{ rating.student.name }}</span>
+        </div>
+        <div class="d-md-none mt-2">
+          @if (rating.comment) {
+            <p class="rating-comment small mb-1">{{ rating.comment }}</p>
+          } @else {
+            <div class="small text-body-secondary mb-1">{{ 'teacherRatings.feedback.noComment' | transloco }}</div>
+          }
+          <div class="small text-body-secondary">
+            {{ date(rating.submittedAt) }}
+            @if (rating.updatedAt) {
+              · {{ 'teacherRatings.feedback.edited' | transloco: { date: date(rating.updatedAt) } }}
+            }
+          </div>
         </div>
       </td>
       <td class="text-nowrap">
@@ -29,7 +46,7 @@
           {{ 'teacherRatings.outOf' | transloco: score(rating.score) }}
         </span>
       </td>
-      <td>
+      <td class="d-none d-md-table-cell">
         @if (rating.comment) {
           <p class="rating-comment mb-0">{{ rating.comment }}</p>
         } @else {

@@ -1,3 +1,7 @@
+<!--
+  Columns appear as the width allows, so the table never scrolls sideways (user, 2026-12-09).
+  Below lg, the Title cell also carries the category; below md, the size and upload date.
+-->
 <p-table
   [value]="rows()"
   dataKey="id"
@@ -15,12 +19,12 @@
       <th pSortableColumn="title">
         {{ 'library.columns.title' | transloco }} <p-sortIcon field="title" />
       </th>
-      <th class="d-none d-md-table-cell">{{ 'library.columns.category' | transloco }}</th>
-      <th class="d-none d-md-table-cell">{{ 'library.columns.format' | transloco }}</th>
-      <th pSortableColumn="size" class="text-end">
+      <th class="d-none d-lg-table-cell">{{ 'library.columns.category' | transloco }}</th>
+      <th class="d-none d-xl-table-cell">{{ 'library.columns.format' | transloco }}</th>
+      <th pSortableColumn="size" class="d-none d-md-table-cell text-end">
         {{ 'library.columns.size' | transloco }} <p-sortIcon field="size" />
       </th>
-      <th pSortableColumn="uploadedAt">
+      <th pSortableColumn="uploadedAt" class="d-none d-md-table-cell">
         {{ 'library.columns.uploaded' | transloco }} <p-sortIcon field="uploadedAt" />
       </th>
       <th class="table-actions">
@@ -32,9 +36,9 @@
   <ng-template #body let-material>
     <tr>
       <td>
-        <div class="material-name d-flex align-items-center gap-3">
+        <div class="d-flex align-items-center gap-3">
           <app-format-tile [family]="material.family" />
-          <div>
+          <div class="material-text">
             @if (material.hasFile) {
               <button
                 type="button"
@@ -47,15 +51,20 @@
               <div class="fw-medium text-body-emphasis">{{ material.title }}</div>
             }
             <div class="small text-body-secondary">{{ material.fileName }}</div>
+            <div class="material-meta d-lg-none small text-body-secondary">
+              <span class="badge bg-label-secondary text-wrap text-start">{{ categoryLabel(material.category) | transloco }}</span>
+              <span class="d-md-none text-nowrap text-tabular">{{ size(material) }}</span>
+              <span class="d-md-none" [attr.title]="dateTime(material)">{{ date(material) }}</span>
+            </div>
           </div>
         </div>
       </td>
-      <td class="d-none d-md-table-cell">
+      <td class="d-none d-lg-table-cell">
         <span class="badge bg-label-secondary">{{ categoryLabel(material.category) | transloco }}</span>
       </td>
-      <td class="d-none d-md-table-cell text-uppercase">{{ material.extension }}</td>
-      <td class="text-end text-nowrap text-tabular">{{ size(material) }}</td>
-      <td class="text-nowrap" [attr.title]="dateTime(material)">{{ date(material) }}</td>
+      <td class="d-none d-xl-table-cell text-uppercase">{{ material.extension }}</td>
+      <td class="d-none d-md-table-cell text-end text-nowrap text-tabular">{{ size(material) }}</td>
+      <td class="d-none d-md-table-cell text-nowrap" [attr.title]="dateTime(material)">{{ date(material) }}</td>
       <td class="table-actions">
         <app-material-actions [material]="material" (action)="action.emit({ material, action: $event })" />
       </td>

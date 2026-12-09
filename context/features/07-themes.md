@@ -33,11 +33,13 @@ Mirrors `/levels`; only the differences are listed.
   | Column | Content | Sortable |
   |---|---|---|
   | Theme | The title as a link to the theme's page, in heading color, weight 500 | By title (default, ascending) |
-  | Description | Muted text clamped to two lines, with the full text in `title`. Its own column, not under the title (user, 2026-12-07) | — |
-  | Category | Topic or Grammar, as text | — |
-  | Status | Soft badge: `bg-label-warning` Pending review, `bg-label-success` Approved, `bg-label-danger` Rejected | — |
-  | Updated | Localized date, with date and time in `title`; hidden below `md` | Yes |
+  | Description | Muted text clamped to two lines, with the full text in `title`. Its own column, not under the title (user, 2026-12-07); shown from `xxl` only, and in full on the theme's page | — |
+  | Category | Topic or Grammar, as text; from `lg`, and under the title below that | — |
+  | Status | Soft badge: `bg-label-warning` Pending review, `bg-label-success` Approved, `bg-label-danger` Rejected; from `md`, and under the title below that | — |
+  | Updated | Localized date, with date and time in `title`; from `xl` | Yes |
   | Actions | `ti-pencil` Edit and `ti-trash` Delete icon buttons with tooltips (B8). No overflow menu | — |
+
+  No sideways scroll (B8, user 2026-12-09): columns appear by breakpoint as listed. Below `xl` the Updated header hides, and Themes has no Sort select, so sorting by Updated needs a wider screen.
 
 - **Paginator:** rows per page 10, 25, 50. **URL state** (`q`, `category`, `status`, sort, page, page size) through `shared/list/list-params.ts`, as in Levels.
 

@@ -41,12 +41,12 @@
       "addUser": "Add user",
       "addTeacher": "Add teacher",
       "addStudent": "Add student",
-      "createGroup": "Create group",
       "createTheme": "Create theme",
       "addLevel": "Add level",
       "createTask": "Create task",
       "generateWithAi": "Generate with AI",
-      "uploadFile": "Upload file"
+      "uploadFile": "Upload file",
+      "createGroup": "Create group"
     }
   },
   "status": {
@@ -429,6 +429,118 @@
       "resultCountFew": "{{count}} ratings",
       "resultCountMany": "{{count}} ratings",
       "resultCountOther": "{{count}} ratings"
+    }
+  },
+  "groups": {
+    "columns": {
+      "group": "Group",
+      "level": "Level",
+      "teacher": "Teacher",
+      "students": "Students",
+      "updated": "Updated",
+      "actions": "Actions"
+    },
+    "fields": {
+      "description": "Description",
+      "level": "Level",
+      "teacher": "Teacher",
+      "name": "Name"
+    },
+    "toolbar": {
+      "search": "Search groups",
+      "searchPlaceholder": "Search by name",
+      "level": "Level",
+      "allLevels": "All levels",
+      "teacher": "Teacher",
+      "allTeachers": "All teachers"
+    },
+    "actions": {
+      "delete": "Delete",
+      "deleteFor": "Delete {{name}}",
+      "edit": "Edit",
+      "editFor": "Edit {{name}}"
+    },
+    "crumbs": {
+      "group": "Group",
+      "create": "Create",
+      "edit": "Edit"
+    },
+    "view": {
+      "details": "Details",
+      "students": "Students",
+      "updated": "Updated {{date}}",
+      "noDescription": "No description",
+      "studentCountOne": "{{count}} student",
+      "studentCountFew": "{{count}} students",
+      "studentCountMany": "{{count}} students",
+      "studentCountOther": "{{count}} students",
+      "noStudentsTitle": "No students in this group",
+      "noStudentsMessage": "Students added to this group will be listed here.",
+      "about": "About",
+      "summary": "Group summary"
+    },
+    "delete": {
+      "title": "Delete “{{name}}”?",
+      "message": "The group will be removed permanently.",
+      "messageWithStudentsOne": "The group will be removed permanently. Its {{count}} student stays in the system.",
+      "messageWithStudentsFew": "The group will be removed permanently. Its {{count}} students stay in the system.",
+      "messageWithStudentsMany": "The group will be removed permanently. Its {{count}} students stay in the system.",
+      "messageWithStudentsOther": "The group will be removed permanently. Its {{count}} students stay in the system.",
+      "success": "Group “{{name}}” deleted"
+    },
+    "states": {
+      "emptyTitle": "No groups yet",
+      "emptyMessage": "Groups you create will be listed here.",
+      "noResultsTitle": "No groups match your filters",
+      "noResultsMessage": "Try a different name, level, or teacher.",
+      "errorTitle": "Couldn’t load groups",
+      "errorMessage": "Check your connection and try again.",
+      "loadErrorTitle": "Couldn’t load the group",
+      "notFoundTitle": "Group not found",
+      "notFoundMessage": "It may have been deleted, or the link may be wrong.",
+      "formErrorTitle": "Couldn’t load the form"
+    },
+    "backToList": "Back to groups",
+    "resultCountOne": "{{count}} group",
+    "resultCountFew": "{{count}} groups",
+    "resultCountMany": "{{count}} groups",
+    "resultCountOther": "{{count}} groups",
+    "form": {
+      "editTitle": "Edit group",
+      "create": "Create",
+      "chooseLevel": "Choose a level",
+      "chooseTeacher": "Choose a teacher",
+      "descriptionHelp": "Optional.",
+      "addStudents": "Add students",
+      "noStudents": "No students added yet.",
+      "removeStudent": "Remove {{name}}"
+    },
+    "errors": {
+      "nameTaken": "A group with this name already exists"
+    },
+    "create": {
+      "success": "Group “{{name}}” created"
+    },
+    "edit": {
+      "success": "Group “{{name}}” saved"
+    },
+    "picker": {
+      "title": "Add students",
+      "search": "Search students",
+      "searchPlaceholder": "Search by name",
+      "add": "Add",
+      "limited": "Showing {{shown}} of {{total}}. Refine your search.",
+      "errorTitle": "Couldn’t load students",
+      "noResultsTitle": "No students match",
+      "noResultsMessage": "Try a different name. Students already in the group aren’t listed.",
+      "selectedOne": "{{count}} selected",
+      "selectedFew": "{{count}} selected",
+      "selectedMany": "{{count}} selected",
+      "selectedOther": "{{count}} selected",
+      "resultCountOne": "{{count}} student found",
+      "resultCountFew": "{{count}} students found",
+      "resultCountMany": "{{count}} students found",
+      "resultCountOther": "{{count}} students found"
     }
   }
 }

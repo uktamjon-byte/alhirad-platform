@@ -1,0 +1,148 @@
+<app-admin-page-header
+  [title]="(editing ? 'groups.form.editTitle' : 'admin.actions.createGroup') | transloco"
+/>
+
+<div class="row justify-content-center">
+  <div class="col-xl-8">
+    @switch (loadState()) {
+      @case ('loading') {
+        <div class="card">
+          <div class="d-flex justify-content-center py-5" aria-busy="true">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+            </div>
+          </div>
+        </div>
+      }
+      @case ('notFound') {
+        <app-empty-state
+          class="card"
+          icon="ti-users-group"
+          [title]="'groups.states.notFoundTitle'"
+          [message]="'groups.states.notFoundMessage'"
+        >
+          <a class="btn btn-label-secondary" routerLink="/groups">{{ 'groups.backToList' | transloco }}</a>
+        </app-empty-state>
+      }
+      @case ('failed') {
+        <app-empty-state
+          class="card"
+          variant="error"
+          [title]="'groups.states.formErrorTitle'"
+          [message]="'groups.states.errorMessage'"
+        >
+          <button type="button" class="btn btn-label-secondary" (click)="load()">
+            <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ 'common.tryAgain' | transloco }}
+          </button>
+        </app-empty-state>
+      }
+      @default {
+        <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+          @if (failed()) {
+            <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
+              <i class="ti ti-alert-circle fs-5" aria-hidden="true"></i>
+              {{ 'common.errors.saveFailed' | transloco }}
+            </div>
+          }
+
+          <section class="card mb-4" aria-labelledby="group-details-title">
+            <div class="card-body">
+              <h2 class="h5 card-title mb-4" id="group-details-title">{{ 'groups.view.details' | transloco }}</h2>
+              <app-form-field [label]="'groups.fields.name'" [errors]="{ nameTaken: 'groups.errors.nameTaken' }">
+                <input [id]="ids.name" class="form-control" formControlName="name" autocomplete="off" required />
+              </app-form-field>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <app-form-field [label]="'groups.fields.level'">
+                    <select [id]="ids.levelId" class="form-select" formControlName="levelId" required>
+                      <option value="" disabled>{{ 'groups.form.chooseLevel' | transloco }}</option>
+                      @for (level of options()?.levels ?? []; track level.id) {
+                        <option [value]="level.id">{{ level.code }} · {{ level.name }}</option>
+                      }
+                    </select>
+                  </app-form-field>
+                </div>
+                <div class="col-md-6">
+                  <app-form-field [label]="'groups.fields.teacher'">
+                    <select [id]="ids.teacherId" class="form-select" formControlName="teacherId" required>
+                      <option value="" disabled>{{ 'groups.form.chooseTeacher' | transloco }}</option>
+                      @for (teacher of options()?.teachers ?? []; track teacher.id) {
+                        <option [value]="teacher.id">{{ teacher.name }}</option>
+                      }
+                    </select>
+                  </app-form-field>
+                </div>
+              </div>
+              <app-form-field [label]="'groups.fields.description'" [help]="'groups.form.descriptionHelp'">
+                <textarea [id]="ids.description" class="form-control" formControlName="description" rows="3"></textarea>
+              </app-form-field>
+            </div>
+          </section>
+
+          <section class="card mb-4" aria-labelledby="group-students-title">
+            <div class="card-body">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <h2 class="h5 card-title mb-0" id="group-students-title">
+                  {{ 'groups.view.students' | transloco }}
+                  <span class="text-body-secondary fw-normal fs-6 ms-1">
+                    {{ studentCount().key | transloco: { count: studentCount().count } }}
+                  </span>
+                </h2>
+                <button
+                  type="button"
+                  id="group-add-students"
+                  class="btn btn-label-primary"
+                  [disabled]="saving()"
+                  (click)="openPicker()"
+                >
+                  <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'groups.form.addStudents' | transloco }}
+                </button>
+              </div>
+              @if (students().length === 0) {
+                <p class="text-body-secondary mb-0">{{ 'groups.form.noStudents' | transloco }}</p>
+              } @else {
+                <ul class="list-unstyled row g-2 mb-0">
+                  @for (student of students(); track student.id; let i = $index) {
+                    <li class="col-sm-6 col-lg-4">
+                      <div class="d-flex align-items-center gap-2">
+                        <span class="avatar avatar-sm" [class]="avatarTone(student.id)" aria-hidden="true">{{ initials(student.name) }}</span>
+                        <span class="flex-grow-1 text-body-emphasis text-truncate">{{ student.name }}</span>
+                        <button
+                          type="button"
+                          class="btn btn-icon btn-icon-sm group-member-remove"
+                          [disabled]="saving()"
+                          [attr.aria-label]="'groups.form.removeStudent' | transloco: { name: student.name }"
+                          (click)="remove(student, i)"
+                        >
+                          <i class="ti ti-x" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    </li>
+                  }
+                </ul>
+              }
+            </div>
+          </section>
+
+          <div class="d-flex flex-wrap justify-content-end gap-2">
+            <a
+              class="btn btn-label-secondary"
+              [routerLink]="backLink"
+              [class.disabled]="saving()"
+              [attr.aria-disabled]="saving() || null"
+              [attr.tabindex]="saving() ? -1 : null"
+            >
+              {{ 'common.cancel' | transloco }}
+            </a>
+            <button type="submit" class="btn btn-primary" [disabled]="saving()" [attr.aria-busy]="saving() || null">
+              @if (saving()) {
+                <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+              }
+              {{ (editing ? 'common.save' : 'groups.form.create') | transloco }}
+            </button>
+          </div>
+        </form>
+      }
+    }
+  </div>
+</div>

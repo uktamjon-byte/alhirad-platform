@@ -104,6 +104,18 @@ See [product-scope.md](./product-scope.md) for the current-phase vs. future-phas
 - Delete groups, subject to permissions.
 - Add students while creating a group, or to an existing group.
 - Manage group membership.
+- Decided 2026-12-07 (user):
+  - A group has a name and a description.
+  - Every group has exactly one teacher.
+  - Every group belongs to one level, from the Levels module (§7).
+  - A student can be in several groups at the same time.
+  - Until Student management exists, students added to groups come from mock data.
+
+**Future / possible**
+- Further group fields, such as subject, schedule dates, or status, may be added later.
+
+**TODO**
+- Which roles view, create, edit, and delete groups, whether teachers see only their own groups, and the permission keys.
 
 ### 7. Levels
 **Confirmed**
@@ -111,7 +123,7 @@ See [product-scope.md](./product-scope.md) for the current-phase vs. future-phas
 - Initial levels may be introduced through deployment seeds.
 
 **TODO**
-- The exact initial levels and their relationship with tasks and lessons. Themes don't belong to a level (decided 2026-12-04, see §5). Anything further is to be decided with the backend.
+- The exact initial levels and their relationship with tasks and lessons. Themes don't belong to a level (decided 2026-12-04, see §5). Every group belongs to one level (decided 2026-12-07, see §6). Anything further is to be decided with the backend.
 
 ### 8. Notifications
 **Confirmed (initial use case)**

@@ -1,0 +1,19 @@
+<a
+  class="btn btn-icon btn-icon-sm"
+  [routerLink]="['/groups', group().id, 'edit']"
+  [attr.aria-label]="'groups.actions.editFor' | transloco: { name: group().name }"
+  [ngbTooltip]="'groups.actions.edit' | transloco"
+  container="body"
+>
+  <i class="ti ti-pencil" aria-hidden="true"></i>
+</a>
+<button
+  type="button"
+  class="btn btn-icon btn-icon-sm btn-icon-danger"
+  [attr.aria-label]="'groups.actions.deleteFor' | transloco: { name: group().name }"
+  [ngbTooltip]="'groups.actions.delete' | transloco"
+  container="body"
+  (click)="delete.emit()"
+>
+  <i class="ti ti-trash" aria-hidden="true"></i>
+</button>

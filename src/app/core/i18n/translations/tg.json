@@ -41,12 +41,12 @@
       "addUser": "Илова кардани корбар",
       "addTeacher": "Илова кардани муаллим",
       "addStudent": "Илова кардани донишҷӯ",
-      "createGroup": "Эҷоди гурӯҳ",
       "createTheme": "Эҷоди мавзӯъ",
       "addLevel": "Илова кардани сатҳ",
       "createTask": "Эҷоди вазифа",
       "generateWithAi": "Тавлид бо зеҳни сунъӣ",
-      "uploadFile": "Боргузории файл"
+      "uploadFile": "Боргузории файл",
+      "createGroup": "Эҷоди гурӯҳ"
     }
   },
   "status": {
@@ -429,6 +429,118 @@
       "resultCountFew": "{{count}} баҳо",
       "resultCountMany": "{{count}} баҳо",
       "resultCountOther": "{{count}} баҳо"
+    }
+  },
+  "groups": {
+    "columns": {
+      "group": "Гурӯҳ",
+      "level": "Сатҳ",
+      "teacher": "Муаллим",
+      "students": "Донишҷӯён",
+      "updated": "Тағйир дода шуд",
+      "actions": "Амалҳо"
+    },
+    "fields": {
+      "description": "Тавсиф",
+      "level": "Сатҳ",
+      "teacher": "Муаллим",
+      "name": "Ном"
+    },
+    "toolbar": {
+      "search": "Ҷустуҷӯи гурӯҳҳо",
+      "searchPlaceholder": "Ҷустуҷӯ аз рӯи ном",
+      "level": "Сатҳ",
+      "allLevels": "Ҳамаи сатҳҳо",
+      "teacher": "Муаллим",
+      "allTeachers": "Ҳамаи муаллимон"
+    },
+    "actions": {
+      "delete": "Нест кардан",
+      "deleteFor": "Нест кардани {{name}}",
+      "edit": "Таҳрир",
+      "editFor": "Таҳрири {{name}}"
+    },
+    "crumbs": {
+      "group": "Гурӯҳ",
+      "create": "Эҷод",
+      "edit": "Таҳрир"
+    },
+    "view": {
+      "details": "Маълумот",
+      "students": "Донишҷӯён",
+      "updated": "Тағйир дода шуд {{date}}",
+      "noDescription": "Тавсиф нест",
+      "studentCountOne": "{{count}} донишҷӯ",
+      "studentCountFew": "{{count}} донишҷӯ",
+      "studentCountMany": "{{count}} донишҷӯ",
+      "studentCountOther": "{{count}} донишҷӯ",
+      "noStudentsTitle": "Дар ин гурӯҳ донишҷӯ нест",
+      "noStudentsMessage": "Донишҷӯёне, ки ба ин гурӯҳ илова мешаванд, дар ин ҷо пайдо мешаванд.",
+      "about": "Дар бораи гурӯҳ",
+      "summary": "Хулосаи гурӯҳ"
+    },
+    "delete": {
+      "title": "«{{name}}» нест карда шавад?",
+      "message": "Гурӯҳ пурра нест карда мешавад.",
+      "messageWithStudentsOne": "Гурӯҳ пурра нест карда мешавад. {{count}} донишҷӯи он дар система мемонад.",
+      "messageWithStudentsFew": "Гурӯҳ пурра нест карда мешавад. {{count}} донишҷӯи он дар система мемонанд.",
+      "messageWithStudentsMany": "Гурӯҳ пурра нест карда мешавад. {{count}} донишҷӯи он дар система мемонанд.",
+      "messageWithStudentsOther": "Гурӯҳ пурра нест карда мешавад. {{count}} донишҷӯи он дар система мемонанд.",
+      "success": "Гурӯҳи «{{name}}» нест карда шуд"
+    },
+    "states": {
+      "emptyTitle": "Ҳоло гурӯҳҳо нестанд",
+      "emptyMessage": "Гурӯҳҳое, ки эҷод мекунед, дар ин ҷо пайдо мешаванд.",
+      "noResultsTitle": "Гурӯҳе ба филтрҳои шумо мувофиқ нест",
+      "noResultsMessage": "Ном, сатҳ ё муаллими дигарро санҷед.",
+      "errorTitle": "Гурӯҳҳо бор карда нашуданд",
+      "errorMessage": "Пайвастро санҷед ва дубора кӯшиш кунед.",
+      "loadErrorTitle": "Гурӯҳ бор карда нашуд",
+      "notFoundTitle": "Гурӯҳ ёфт нашуд",
+      "notFoundMessage": "Шояд он нест карда шудааст ё пайванд нодуруст аст.",
+      "formErrorTitle": "Шакл бор карда нашуд"
+    },
+    "backToList": "Бозгашт ба гурӯҳҳо",
+    "resultCountOne": "{{count}} гурӯҳ",
+    "resultCountFew": "{{count}} гурӯҳ",
+    "resultCountMany": "{{count}} гурӯҳ",
+    "resultCountOther": "{{count}} гурӯҳ",
+    "form": {
+      "editTitle": "Таҳрири гурӯҳ",
+      "create": "Эҷод",
+      "chooseLevel": "Сатҳро интихоб кунед",
+      "chooseTeacher": "Муаллимро интихоб кунед",
+      "descriptionHelp": "Ихтиёрӣ.",
+      "addStudents": "Илова кардани донишҷӯён",
+      "noStudents": "Ҳоло донишҷӯ илова нашудааст.",
+      "removeStudent": "Хориҷ кардани {{name}}"
+    },
+    "errors": {
+      "nameTaken": "Гурӯҳ бо ин ном аллакай вуҷуд дорад"
+    },
+    "create": {
+      "success": "Гурӯҳи «{{name}}» эҷод шуд"
+    },
+    "edit": {
+      "success": "Гурӯҳи «{{name}}» нигоҳ дошта шуд"
+    },
+    "picker": {
+      "title": "Илова кардани донишҷӯён",
+      "search": "Ҷустуҷӯи донишҷӯён",
+      "searchPlaceholder": "Ҷустуҷӯ аз рӯи ном",
+      "add": "Илова кардан",
+      "limited": "{{shown}} аз {{total}} нишон дода шудааст. Ҷустуҷӯро дақиқ кунед.",
+      "errorTitle": "Донишҷӯён бор карда нашуданд",
+      "noResultsTitle": "Донишҷӯ ёфт нашуд",
+      "noResultsMessage": "Номи дигарро санҷед. Донишҷӯёне, ки аллакай дар гурӯҳанд, нишон дода намешаванд.",
+      "selectedOne": "{{count}} интихоб шуд",
+      "selectedFew": "{{count}} интихоб шуд",
+      "selectedMany": "{{count}} интихоб шуд",
+      "selectedOther": "{{count}} интихоб шуд",
+      "resultCountOne": "{{count}} донишҷӯ ёфт шуд",
+      "resultCountFew": "{{count}} донишҷӯ ёфт шуд",
+      "resultCountMany": "{{count}} донишҷӯ ёфт шуд",
+      "resultCountOther": "{{count}} донишҷӯ ёфт шуд"
     }
   }
 }

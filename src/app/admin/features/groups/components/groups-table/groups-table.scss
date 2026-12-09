@@ -1,0 +1,36 @@
+// No fixed widths and no forced single lines: text wraps, so the columns shown at each width fit
+// the card and the table never scrolls sideways (user, 2026-12-09). Which columns show is set in
+// the template.
+
+.group-cell {
+  min-inline-size: 9rem;
+}
+
+.group-name {
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
+
+// What the hidden columns would show, under the name: level, teacher, and count.
+.group-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-block-start: 0.25rem;
+}
+
+// Long descriptions stay two lines in the list, with the full text in the tooltip; the group's
+// page shows them in full.
+.group-description {
+  min-inline-size: 11rem;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}

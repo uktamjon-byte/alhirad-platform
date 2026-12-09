@@ -1,3 +1,8 @@
+<!--
+  Columns appear as the width allows, so the table never scrolls sideways (user, 2026-12-09).
+  The description column shows from md (its own column, never under the name: B8); below sm,
+  the order column hides, since the code badge already shows the order.
+-->
 <p-table
   [value]="rows()"
   dataKey="id"
@@ -12,13 +17,13 @@
 >
   <ng-template #header>
     <tr>
-      <th pSortableColumn="order" class="text-end">
+      <th pSortableColumn="order" class="d-none d-sm-table-cell text-end">
         {{ 'levels.fields.order' | transloco }} <p-sortIcon field="order" />
       </th>
       <th pSortableColumn="name">
         {{ 'levels.columns.level' | transloco }} <p-sortIcon field="name" />
       </th>
-      <th>{{ 'levels.fields.description' | transloco }}</th>
+      <th class="d-none d-md-table-cell">{{ 'levels.fields.description' | transloco }}</th>
       <th pSortableColumn="updatedAt" class="d-none d-md-table-cell">
         {{ 'levels.columns.updated' | transloco }} <p-sortIcon field="updatedAt" />
       </th>
@@ -30,14 +35,14 @@
 
   <ng-template #body let-level>
     <tr>
-      <td class="text-end text-tabular">{{ order(level) }}</td>
+      <td class="d-none d-sm-table-cell text-end text-tabular">{{ order(level) }}</td>
       <td>
         <div class="level-name d-flex align-items-center gap-2">
           <span class="badge bg-label-primary">{{ level.code }}</span>
           <span class="fw-medium text-body-emphasis">{{ level.name }}</span>
         </div>
       </td>
-      <td>
+      <td class="d-none d-md-table-cell">
         @if (level.description) {
           <div class="level-description text-body-secondary" [attr.title]="level.description">{{ level.description }}</div>
         } @else {

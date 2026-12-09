@@ -30,7 +30,7 @@ One card holds the toolbar, the results in grid or list view, and the footer (B8
 | Uploaded | Localized date, with date and time in `title` | Start |
 | Actions | `ti-download` icon button, then an overflow menu: Open, Edit details, Download, divider, Delete | End |
 
-Category and Format hide below `md`; the other columns stay.
+No sideways scroll (B8, user 2026-12-09). Title and Actions always show; Size and Uploaded from `md`, Category from `lg`, Format from `xl` (the format tile and file name already show it). Below `lg` the category badge sits under the file name, and below `md` the size and date join it.
 
 **Grid view:**
 

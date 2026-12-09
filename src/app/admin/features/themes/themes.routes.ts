@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 
 import { Crumb } from '../../admin-navigation';
 import { ThemesService } from './data/themes.service';
-import { unsavedChangesGuard } from './guards/unsaved-changes.guard';
+import { unsavedChangesGuard } from '../../../shared/guards/unsaved-changes.guard';
 import { ThemeFormPage } from './pages/theme-form-page/theme-form-page';
 import { ThemeViewPage } from './pages/theme-view-page/theme-view-page';
 import { ThemesPage } from './pages/themes-page/themes-page';

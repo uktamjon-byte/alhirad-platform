@@ -1,4 +1,13 @@
-// Below this, the table scrolls inside its card rather than squeezing the title.
-.material-name {
-  min-inline-size: 15rem;
+// No minimum width: long titles and file names wrap rather than push the table sideways.
+.material-text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.material-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin-block-start: 0.25rem;
 }

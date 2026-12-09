@@ -1,13 +1,15 @@
-// Below these, the table scrolls inside its card rather than squeezing the name and description.
+// Names wrap rather than push the table sideways. The description keeps a readable width, and its
+// column hides below md instead (levels-table.html).
 .level-name {
-  min-inline-size: 10rem;
+  flex-wrap: wrap;
 }
 
 // Long descriptions stay two lines in the list, with the full text in the tooltip.
 .level-description {
-  min-inline-size: 16rem;
+  min-inline-size: 9rem;
   display: -webkit-box;
   overflow: hidden;
+  overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;

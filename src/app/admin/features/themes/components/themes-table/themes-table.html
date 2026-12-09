@@ -1,3 +1,8 @@
+<!--
+  Columns appear as the width allows, so the table never scrolls sideways (user, 2026-12-09).
+  Below lg, the Theme cell also carries the category; below md, the status. The description
+  shows from xxl; the theme's page always shows it.
+-->
 <p-table
   [value]="rows()"
   dataKey="id"
@@ -15,10 +20,10 @@
       <th pSortableColumn="title">
         {{ 'themes.columns.theme' | transloco }} <p-sortIcon field="title" />
       </th>
-      <th>{{ 'themes.fields.description' | transloco }}</th>
-      <th>{{ 'themes.columns.category' | transloco }}</th>
-      <th>{{ 'themes.columns.status' | transloco }}</th>
-      <th pSortableColumn="updatedAt" class="d-none d-md-table-cell">
+      <th class="d-none d-xxl-table-cell">{{ 'themes.fields.description' | transloco }}</th>
+      <th class="d-none d-lg-table-cell">{{ 'themes.columns.category' | transloco }}</th>
+      <th class="d-none d-md-table-cell">{{ 'themes.columns.status' | transloco }}</th>
+      <th pSortableColumn="updatedAt" class="d-none d-xl-table-cell">
         {{ 'themes.columns.updated' | transloco }} <p-sortIcon field="updatedAt" />
       </th>
       <th class="table-actions">
@@ -30,14 +35,19 @@
   <ng-template #body let-theme>
     <tr>
       <td>
-        <a class="theme-title d-block fw-medium text-body-emphasis" [routerLink]="['/themes', theme.id]">{{ theme.title }}</a>
+        <a class="theme-title fw-medium text-body-emphasis" [routerLink]="['/themes', theme.id]">{{ theme.title }}</a>
+        <div class="theme-meta d-lg-none small text-body-secondary">
+          <span class="d-md-none"><app-theme-status-badge [status]="theme.status" /></span>
+          <span class="d-md-none" aria-hidden="true">·</span>
+          <span>{{ categoryLabel(theme) | transloco }}</span>
+        </div>
       </td>
-      <td>
+      <td class="d-none d-xxl-table-cell">
         <div class="theme-description text-body-secondary" [attr.title]="theme.description">{{ theme.description }}</div>
       </td>
-      <td class="text-nowrap">{{ categoryLabel(theme) | transloco }}</td>
-      <td class="text-nowrap"><app-theme-status-badge [status]="theme.status" /></td>
-      <td class="d-none d-md-table-cell text-nowrap" [attr.title]="dateTime(theme)">{{ date(theme) }}</td>
+      <td class="d-none d-lg-table-cell">{{ categoryLabel(theme) | transloco }}</td>
+      <td class="d-none d-md-table-cell text-nowrap"><app-theme-status-badge [status]="theme.status" /></td>
+      <td class="d-none d-xl-table-cell text-nowrap" [attr.title]="dateTime(theme)">{{ date(theme) }}</td>
       <td class="table-actions">
         <app-theme-actions [theme]="theme" (delete)="delete.emit(theme)" />
       </td>

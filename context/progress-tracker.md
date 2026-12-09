@@ -127,6 +127,79 @@
 - **Description column** (2026-12-07, user decision): the Levels and Themes tables show the description in its own column after the name, clamped to two lines with the full text in a tooltip, instead of under the name. Recorded as a B8 rule. It reuses the `fields.description` keys, so there's no new text.
   - **Checked** in headless Chrome against the production build: both tables in all four languages at 320, 768, and 1280px, light and dark, with no overflow, no raw keys, and no console errors.
   - **Bundle:** initial unchanged at 505.69 kB.
+- **Student Groups** (2026-12-07): wrote [09-groups.md](./features/09-groups.md) on branch `admin-student-group`, then revised it the same day with the user's decisions, recorded in `product-overview.md` §B.6. A group has a name and a description, exactly one teacher, and one level. A student can be in several groups. Students come from mock data for now. The remaining defaults and the two slices are approved.
+  - **Slice 1 is done** (2026-12-07):
+    - `/groups` lists groups with search, level and teacher filters, sortable Group, Level (by level order), Students, and Updated columns, a paginator, and URL state.
+    - `groups/:id` is a read-only page with the details and the members.
+    - Delete works from the row and from the group's page. Its message gives the member count, with plurals, and says the students stay.
+    - `GroupsService` is an in-memory mock with 14 groups, 15 teachers, 60 students, and the six levels copied from the Levels seed with the same ids.
+    - Create group, Edit, and the empty states' actions come with slice 2, so no button leads to a missing page. For the same reason, `admin.actions.createGroup` and the `groups` mock page action were removed, because the i18n check rejects unused keys. Slice 2 adds the key back: "Create group", "Создать группу", "Эҷоди гурӯҳ", "Гуруҳ яратиш".
+    - `groups` has its own `initials()` helper, the same as Teacher Ratings'. Move it to `shared/` if a third feature needs it.
+  - **Bundle:** initial unchanged at 505.69 kB. `groups-routes` is a lazy 27.25 kB. No new dependencies, icons, or PrimeNG token modules.
+  - **Checked** in headless Chrome against the production build, 41 checks:
+    - Sorting by mouse and keyboard with `aria-sort`, and sort surviving a reload.
+    - Search with the live count, both filters from the URL and by click, an unknown id matching nothing, and Clear filters.
+    - The error state, paging with Back, and an out-of-range page.
+    - The view page: details, the member count and list, line breaks kept, an empty group, no description, and an unknown id.
+    - Delete from the view page and from a row, with focus on the card, and the empty state after deleting every group.
+    - Russian plurals.
+    - All four languages, light and dark, at 320, 768, and 1280px on both pages, with no overflow, no raw keys, and no console errors.
+  - **Check-harness failure, not an app bug:** a mouse click on the paginator's Next button fell outside the emulated viewport. A DOM click pages correctly.
+  - The new Russian, Tajik, and Uzbek text needs a native speaker's check.
+  - **Slice 2 is done** (2026-12-08):
+    - `groups/new` and `groups/:id/edit` are full-page forms with two cards:
+      - **Details:** Name, Level, and Teacher, all required, and an optional Description.
+      - **Students:** an **Add students** button and the member list, where Remove takes effect on Save.
+    - A duplicate name shows its error on the Name field. If the options or the group fail to load, the form shows the error state with **Try again**.
+    - **Student picker:** a modal with name search, up to 20 results, and a "Showing 20 of *N*" line. Ticked students stay ticked across searches, and students already in the form are left out. `Esc` or Cancel with a selection asks "Discard changes?".
+    - Create group is in the header and the empty state, Edit is on each row and on the group's page, and an empty group's **Add students** goes to its edit page. `admin.actions.createGroup` is back in all four languages.
+    - `unsavedChangesGuard` moved to `shared/guards/`, with `git mv`, and Themes imports it from there.
+    - `GroupsService` gained `create`, `update`, and `searchStudents`. `filterOptions` became `options`, because the form uses it too.
+    - **Fixed in the service:** a rejected duplicate name no longer uses up a group id.
+  - **Bundle:** initial unchanged at 505.69 kB. `groups-routes` is 47.05 kB (12.2 kB transferred), up from 27.25 kB, mostly `@angular/forms`. No new dependencies, icons, or PrimeNG token modules.
+  - **Checked** in headless Chrome against the production build, 38 slice 2 checks, plus the 41 slice 1 checks again:
+    - Create from the header, required errors with focus on Name, the duplicate name, and the busy state. Saving goes to the group's page with a toast and the chosen students.
+    - The picker: its limit line, search, selections kept across searches, students already added left out, `Esc` asking only with a selection, and its error and no-results states.
+    - Remove, with no dialog and focus moving on.
+    - Edit: prefilled, saving a new level and an added student, and a member-list change alone counting as unsaved.
+    - "Discard changes?" on Cancel and on Back, keep editing, and a clean form leaving without asking.
+    - Row Edit, an unknown id, and an empty group's Add students.
+    - Themes still asks after the guard moved.
+    - The form and the open picker in all four languages, light and dark, and 320, 768, and 1280px, with no overflow and no raw keys. Russian plurals, and no console errors.
+  - **Check-harness failures, not app bugs:**
+    - Bootstrap's smooth scrolling moved buttons after the script measured them. Fixed with an instant scroll in the script.
+    - The page reload in `go()` resets the in-memory mock.
+    - Dialogs were read before their content had rendered.
+    - A success toast covered the Cancel button and caught the next click.
+    - The flows that failed intermittently were each repeated ten times by themselves and worked every time: focus after a duplicate name, saving, and Cancel on a clean form.
+    - Final runs on 2026-12-09: 41/41 and 38/38.
+  - The new Russian, Tajik, and Uzbek text needs a native speaker's check.
+  - **Review changes** (2026-12-09, user requests):
+    - **The table no longer scrolls sideways.** It overflowed at every width below 1920px, by 300px at 1280. The fixed widths and forced single lines are gone, and columns appear by breakpoint:
+      - Below `md`: Group and Actions only, with the level badge, teacher, and "14 students" under the name.
+      - From `md`: Level and Students.
+      - From `lg`: Teacher.
+      - From `xxl`: Description and Updated.
+      - Measured with zero overflow at 16 widths from 320 to 1920px, in all four languages.
+      - Recorded in 09-groups.md, and as a Groups exception in B8.
+    - **The group page was redesigned:**
+      - A full-width summary card with Level, Teacher, and Students stat tiles.
+      - An About card with the description and the updated date.
+      - A Students card with the count in a pill and members as bordered chips.
+      - Member avatars keep one soft tone per student, the same in the edit form.
+      - New keys: `groups.view.about` and `groups.view.summary`.
+    - **Lighter page background:** light-mode `$body-bg` went from `#f2f3f7`, which read as silver, to `#f7f8fa`. Form controls inside cards follow it, which removes the second "silver". Contrast on the page improves: muted text 4.92:1, up from 4.71. Recorded in ui-context.md. Dark mode is unchanged.
+    - **Bundle:** initial unchanged at 505.69 kB. `groups-routes` is 49.90 kB.
+    - **Checked:** both suites again, 41/41 and 38/38, plus screenshots of the list at 375, 1280, and 1440px and the group page at 375 and 1440px, in light and dark.
+- **No sideways scroll on every list page** (2026-12-09, user decision): horizontal scroll hurt the experience on laptops and phones, so the Groups approach is now the B8 rule for all list tables. Library, Levels, Themes, and both Teacher Ratings tables were rebuilt:
+  - Before, they overflowed by up to 540px at 320px wide (Themes), and Themes still overflowed by 76px at 1200px (106px in Russian).
+  - Fixed minimum widths and forced single lines are gone; names, titles, and file names wrap.
+  - Columns appear by breakpoint, and what a hidden column holds moves under the name. Each spec (05–08) lists the breakpoints.
+  - Descriptions keep their own column (the 2026-12-07 rule) and hide where they'd be squeezed: Levels from `md`, Themes from `xxl`.
+  - Below `md`, table headers may wrap, so long Russian and Tajik headers fit (`_table.scss`).
+  - Teacher Ratings shows "19 ratings" under the name below `sm`, with the existing `feedback.resultCount*` keys. No new text.
+  - **Trade-off:** where a sortable header hides and the page has no Sort select (Levels' Order and Updated, Themes' Updated, Teacher Ratings' Ratings), that sort needs a wider screen.
+  - **Checked:** six list tables (Groups included) at 11 widths from 320 to 1920px in all four languages, 264 cases, all with zero overflow; screenshots at 375 and 1280px; `npm run build`. Groups suites still 41/41 and 38/38. Initial bundle 505.78 kB (+0.09).
 - **Next:** review the Library and Levels, confirm the Levels data model, then commit. The open questions in [05-library.md](./features/05-library.md#dependencies) still have interim answers.
 
 The design-system Part B changes are approved. Everything is uncommitted.
@@ -197,6 +270,15 @@ New, from the Teacher Ratings spec ([08-teacher-ratings.md → Dependencies](./f
 |---|---|---|
 | Which staff roles count as admin staff for ratings, and the permission keys | Route access; teachers must be excluded | Mock user sees everything |
 | The backend contract, including how a changed rating is stored | `TeacherRatingsService` is the only integration point | In-memory mock |
+
+New, from the Student Groups spec ([09-groups.md → Dependencies](./features/09-groups.md#dependencies)):
+
+| Question | Why it matters | Interim |
+|---|---|---|
+| Later fields: subject, schedule dates, status | The form, table, and filters | Not built (name, description, one teacher, one level decided 2026-12-07) |
+| Which roles view, create, edit, and delete groups; do teachers see only their own? | Action visibility and permission keys | Mock user sees everything |
+| Deleting a level or teacher that groups use, or a group that lessons or attendance use | Delete behavior | Always succeeds |
+| The backend contract, including the source of level, teacher, and student data | `GroupsService` is the only integration point | In-memory mock; levels copy the Levels seed |
 
 Shell assumptions to confirm:
 - Sidebar sections, order, labels, and route paths are as in the shell spec.

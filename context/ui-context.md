@@ -64,7 +64,7 @@ The background is 16% of the color mixed into paper. Text is **not** the solid c
 
 | Role | Token | Light | Dark |
 |---|---|---|---|
-| Page background | `--bs-body-bg` | `#f2f3f7` | `#25293c` |
+| Page background | `--bs-body-bg` | `#f7f8fa` | `#25293c` |
 | Paper (cards, overlays) | `--app-paper-bg` | `#ffffff` | `#2f3349` |
 | Heading text | `--bs-heading-color` | `#444050` | `#cfcde4` |
 | Body text | `--bs-body-color` | `#5d5b67` | `#acabc1` |
@@ -75,7 +75,7 @@ The background is 16% of the color mixed into paper. Text is **not** the solid c
 
 Light body text is darker than Vuexy's `#6d6b77`, because muted text needs that value to pass AA and must stay distinct from body text.
 
-The light page and border are deeper than Vuexy's, because white surfaces blended into the page. Both are cool slate, like dark mode. Paler greys read as pinkish beside the page, even with blue as their strongest channel, so the border carries a clear blue tint. It is 1.47:1 on paper, close to dark mode's 1.38:1. Muted text is 4.71:1 on the page, so the page can't get much darker.
+The light page is a near-white cool tint, `#f7f8fa` (user decision, 2026-12-09). The earlier `#f2f3f7` read as silver on a laptop screen, and so did the form controls inside cards, which take the page color. White paper stays distinct through its border and shadow rather than through a darker page. The border keeps a clear blue tint, because paler greys read as pinkish beside the page. It is 1.47:1 on paper, close to dark mode's 1.38:1. On the page, muted text is 4.92:1 and body text 6.26:1.
 
 ### Color usage rules
 

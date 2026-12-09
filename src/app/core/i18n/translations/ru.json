@@ -41,12 +41,12 @@
       "addUser": "Добавить пользователя",
       "addTeacher": "Добавить преподавателя",
       "addStudent": "Добавить студента",
-      "createGroup": "Создать группу",
       "createTheme": "Создать тему",
       "addLevel": "Добавить уровень",
       "createTask": "Создать задание",
       "generateWithAi": "Сгенерировать с помощью ИИ",
-      "uploadFile": "Загрузить файл"
+      "uploadFile": "Загрузить файл",
+      "createGroup": "Создать группу"
     }
   },
   "status": {
@@ -429,6 +429,118 @@
       "resultCountFew": "{{count}} оценки",
       "resultCountMany": "{{count}} оценок",
       "resultCountOther": "{{count}} оценки"
+    }
+  },
+  "groups": {
+    "columns": {
+      "group": "Группа",
+      "level": "Уровень",
+      "teacher": "Преподаватель",
+      "students": "Студенты",
+      "updated": "Изменена",
+      "actions": "Действия"
+    },
+    "fields": {
+      "description": "Описание",
+      "level": "Уровень",
+      "teacher": "Преподаватель",
+      "name": "Название"
+    },
+    "toolbar": {
+      "search": "Поиск групп",
+      "searchPlaceholder": "Поиск по названию",
+      "level": "Уровень",
+      "allLevels": "Все уровни",
+      "teacher": "Преподаватель",
+      "allTeachers": "Все преподаватели"
+    },
+    "actions": {
+      "delete": "Удалить",
+      "deleteFor": "Удалить {{name}}",
+      "edit": "Изменить",
+      "editFor": "Изменить {{name}}"
+    },
+    "crumbs": {
+      "group": "Группа",
+      "create": "Создание",
+      "edit": "Изменение"
+    },
+    "view": {
+      "details": "Сведения",
+      "students": "Студенты",
+      "updated": "Изменена {{date}}",
+      "noDescription": "Нет описания",
+      "studentCountOne": "{{count}} студент",
+      "studentCountFew": "{{count}} студента",
+      "studentCountMany": "{{count}} студентов",
+      "studentCountOther": "{{count}} студента",
+      "noStudentsTitle": "В группе нет студентов",
+      "noStudentsMessage": "Здесь появятся студенты, добавленные в группу.",
+      "about": "О группе",
+      "summary": "Сводка по группе"
+    },
+    "delete": {
+      "title": "Удалить «{{name}}»?",
+      "message": "Группа будет удалена безвозвратно.",
+      "messageWithStudentsOne": "Группа будет удалена безвозвратно. Её {{count}} студент останется в системе.",
+      "messageWithStudentsFew": "Группа будет удалена безвозвратно. Её {{count}} студента останутся в системе.",
+      "messageWithStudentsMany": "Группа будет удалена безвозвратно. Её {{count}} студентов останутся в системе.",
+      "messageWithStudentsOther": "Группа будет удалена безвозвратно. Её {{count}} студента останутся в системе.",
+      "success": "Группа «{{name}}» удалена"
+    },
+    "states": {
+      "emptyTitle": "Групп пока нет",
+      "emptyMessage": "Здесь появятся созданные группы.",
+      "noResultsTitle": "Нет групп по вашим фильтрам",
+      "noResultsMessage": "Попробуйте другое название, уровень или преподавателя.",
+      "errorTitle": "Не удалось загрузить группы",
+      "errorMessage": "Проверьте подключение и попробуйте снова.",
+      "loadErrorTitle": "Не удалось загрузить группу",
+      "notFoundTitle": "Группа не найдена",
+      "notFoundMessage": "Возможно, она удалена или ссылка неверна.",
+      "formErrorTitle": "Не удалось загрузить форму"
+    },
+    "backToList": "Назад к группам",
+    "resultCountOne": "{{count}} группа",
+    "resultCountFew": "{{count}} группы",
+    "resultCountMany": "{{count}} групп",
+    "resultCountOther": "{{count}} группы",
+    "form": {
+      "editTitle": "Изменить группу",
+      "create": "Создать",
+      "chooseLevel": "Выберите уровень",
+      "chooseTeacher": "Выберите преподавателя",
+      "descriptionHelp": "Необязательно.",
+      "addStudents": "Добавить студентов",
+      "noStudents": "Студенты пока не добавлены.",
+      "removeStudent": "Убрать {{name}}"
+    },
+    "errors": {
+      "nameTaken": "Группа с таким названием уже существует"
+    },
+    "create": {
+      "success": "Группа «{{name}}» создана"
+    },
+    "edit": {
+      "success": "Группа «{{name}}» сохранена"
+    },
+    "picker": {
+      "title": "Добавить студентов",
+      "search": "Поиск студентов",
+      "searchPlaceholder": "Поиск по имени",
+      "add": "Добавить",
+      "limited": "Показано {{shown}} из {{total}}. Уточните поиск.",
+      "errorTitle": "Не удалось загрузить студентов",
+      "noResultsTitle": "Студенты не найдены",
+      "noResultsMessage": "Попробуйте другое имя. Студенты, уже состоящие в группе, не показаны.",
+      "selectedOne": "Выбран {{count}}",
+      "selectedFew": "Выбрано {{count}}",
+      "selectedMany": "Выбрано {{count}}",
+      "selectedOther": "Выбрано {{count}}",
+      "resultCountOne": "Найден {{count}} студент",
+      "resultCountFew": "Найдено {{count}} студента",
+      "resultCountMany": "Найдено {{count}} студентов",
+      "resultCountOther": "Найдено {{count}} студента"
     }
   }
 }

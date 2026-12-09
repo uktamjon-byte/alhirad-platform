@@ -1,0 +1,131 @@
+<app-admin-page-header [title]="group()?.name ?? ('groups.crumbs.group' | transloco)">
+  @if (group(); as current) {
+    <div class="d-flex flex-wrap align-items-start gap-2">
+      <button type="button" class="btn btn-label-danger" (click)="delete(current)">
+        <i class="ti ti-trash me-1" aria-hidden="true"></i>{{ 'groups.actions.delete' | transloco }}
+      </button>
+      <a class="btn btn-primary" [routerLink]="['/groups', current.id, 'edit']">
+        <i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ 'groups.actions.edit' | transloco }}
+      </a>
+    </div>
+  }
+</app-admin-page-header>
+
+@switch (loadState()) {
+  @case ('loading') {
+    <div class="card">
+      <div class="d-flex justify-content-center py-5" aria-busy="true">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+        </div>
+      </div>
+    </div>
+  }
+  @case ('notFound') {
+    <app-empty-state
+      class="card"
+      icon="ti-users-group"
+      [title]="'groups.states.notFoundTitle'"
+      [message]="'groups.states.notFoundMessage'"
+    >
+      <a class="btn btn-label-secondary" routerLink="/groups">{{ 'groups.backToList' | transloco }}</a>
+    </app-empty-state>
+  }
+  @case ('failed') {
+    <app-empty-state
+      class="card"
+      variant="error"
+      [title]="'groups.states.loadErrorTitle'"
+      [message]="'groups.states.errorMessage'"
+    >
+      <button type="button" class="btn btn-label-secondary" (click)="load()">
+        <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ 'common.tryAgain' | transloco }}
+      </button>
+    </app-empty-state>
+  }
+  @default {
+    @if (group(); as current) {
+      <!-- Summary: the three facts staff look for first, as stat tiles. -->
+      <section class="card mb-4" [attr.aria-label]="'groups.view.summary' | transloco">
+        <dl class="group-stats row g-0 mb-0">
+          <div class="group-stat col-md-4">
+            <span class="avatar bg-label-primary" aria-hidden="true"><i class="ti ti-stairs-up"></i></span>
+            <div class="min-w-0">
+              <dt class="small text-body-secondary fw-normal">{{ 'groups.fields.level' | transloco }}</dt>
+              <dd class="d-flex flex-wrap align-items-center gap-2 mb-0">
+                <span class="badge bg-label-primary">{{ current.level.code }}</span>
+                <span class="h6 mb-0">{{ current.level.name }}</span>
+              </dd>
+            </div>
+          </div>
+          <div class="group-stat col-md-4">
+            <span class="avatar bg-label-info" aria-hidden="true">{{ initials(current.teacher.name) }}</span>
+            <div class="min-w-0">
+              <dt class="small text-body-secondary fw-normal">{{ 'groups.fields.teacher' | transloco }}</dt>
+              <dd class="h6 mb-0 text-truncate">{{ current.teacher.name }}</dd>
+            </div>
+          </div>
+          <div class="group-stat col-md-4">
+            <span class="avatar bg-label-success" aria-hidden="true"><i class="ti ti-users"></i></span>
+            <div class="min-w-0">
+              <dt class="small text-body-secondary fw-normal">{{ 'groups.columns.students' | transloco }}</dt>
+              <dd class="h6 mb-0 text-tabular">{{ studentTotal() }}</dd>
+            </div>
+          </div>
+        </dl>
+      </section>
+
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <section class="card" aria-labelledby="group-about-title">
+            <div class="card-body">
+              <h2 id="group-about-title" class="h5 mb-3">{{ 'groups.view.about' | transloco }}</h2>
+              @if (current.description) {
+                <p class="group-text mb-0">{{ current.description }}</p>
+              } @else {
+                <p class="text-body-secondary mb-0">{{ 'groups.view.noDescription' | transloco }}</p>
+              }
+            </div>
+            <div class="card-footer bg-transparent small text-body-secondary" [attr.title]="dateTime()">
+              {{ 'groups.view.updated' | transloco: { date: date() } }}
+            </div>
+          </section>
+        </div>
+
+        <div class="col-lg-8">
+          <section class="card" aria-labelledby="group-students-title">
+            <div class="card-body pb-0 d-flex align-items-center gap-2">
+              <h2 id="group-students-title" class="h5 mb-0">{{ 'groups.view.students' | transloco }}</h2>
+              <span class="badge rounded-pill bg-label-secondary text-tabular">
+                <span aria-hidden="true">{{ studentTotal() }}</span>
+                <span class="visually-hidden">{{ studentCount().key | transloco: { count: studentCount().count } }}</span>
+              </span>
+            </div>
+            @if (students().length === 0) {
+              <app-empty-state
+                icon="ti-users"
+                [title]="'groups.view.noStudentsTitle'"
+                [message]="'groups.view.noStudentsMessage'"
+              >
+                <a class="btn btn-label-primary" [routerLink]="['/groups', current.id, 'edit']">
+                  <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'groups.form.addStudents' | transloco }}
+                </a>
+              </app-empty-state>
+            } @else {
+              <div class="card-body">
+                <ul class="group-members list-unstyled mb-0">
+                  @for (student of students(); track student.id) {
+                    <li class="group-member">
+                      <span class="avatar avatar-sm" [class]="avatarTone(student.id)" aria-hidden="true">{{ initials(student.name) }}</span>
+                      <span class="text-body-emphasis text-truncate">{{ student.name }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          </section>
+        </div>
+      </div>
+    }
+  }
+}

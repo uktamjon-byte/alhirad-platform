@@ -1,11 +1,11 @@
-// Below these, the table scrolls inside its card rather than squeezing the name and comment.
-.rating-student {
-  min-inline-size: 11rem;
+// No minimum widths: names and comments wrap rather than push the table sideways.
+.rating-name {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 // Comments are plain multi-line text: keep their line breaks, and wrap long words.
 .rating-comment {
-  min-inline-size: 14rem;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }

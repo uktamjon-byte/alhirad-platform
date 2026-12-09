@@ -23,7 +23,7 @@ import {
   themeLimits
 } from '../../data/themes.models';
 import { ThemesService } from '../../data/themes.service';
-import { UnsavedChanges } from '../../guards/unsaved-changes.guard';
+import { UnsavedChanges } from '../../../../../shared/guards/unsaved-changes.guard';
 
 // Fields in the order they appear, so an invalid submit can focus the first invalid one.
 const fieldIds = {

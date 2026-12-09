@@ -41,12 +41,12 @@
       "addUser": "Фойдаланувчи қўшиш",
       "addTeacher": "Ўқитувчи қўшиш",
       "addStudent": "Ўқувчи қўшиш",
-      "createGroup": "Гуруҳ яратиш",
       "createTheme": "Мавзу яратиш",
       "addLevel": "Даража қўшиш",
       "createTask": "Топшириқ яратиш",
       "generateWithAi": "Сунъий интеллект билан яратиш",
-      "uploadFile": "Файл юклаш"
+      "uploadFile": "Файл юклаш",
+      "createGroup": "Гуруҳ яратиш"
     }
   },
   "status": {
@@ -429,6 +429,118 @@
       "resultCountFew": "{{count}} та баҳо",
       "resultCountMany": "{{count}} та баҳо",
       "resultCountOther": "{{count}} та баҳо"
+    }
+  },
+  "groups": {
+    "columns": {
+      "group": "Гуруҳ",
+      "level": "Даража",
+      "teacher": "Ўқитувчи",
+      "students": "Талабалар",
+      "updated": "Ўзгартирилган",
+      "actions": "Амаллар"
+    },
+    "fields": {
+      "description": "Тавсиф",
+      "level": "Даража",
+      "teacher": "Ўқитувчи",
+      "name": "Номи"
+    },
+    "toolbar": {
+      "search": "Гуруҳларни қидириш",
+      "searchPlaceholder": "Ном бўйича қидириш",
+      "level": "Даража",
+      "allLevels": "Барча даражалар",
+      "teacher": "Ўқитувчи",
+      "allTeachers": "Барча ўқитувчилар"
+    },
+    "actions": {
+      "delete": "Ўчириш",
+      "deleteFor": "{{name}} ни ўчириш",
+      "edit": "Таҳрирлаш",
+      "editFor": "{{name}} ни таҳрирлаш"
+    },
+    "crumbs": {
+      "group": "Гуруҳ",
+      "create": "Яратиш",
+      "edit": "Таҳрирлаш"
+    },
+    "view": {
+      "details": "Маълумотлар",
+      "students": "Талабалар",
+      "updated": "Ўзгартирилган: {{date}}",
+      "noDescription": "Тавсиф йўқ",
+      "studentCountOne": "{{count}} та талаба",
+      "studentCountFew": "{{count}} та талаба",
+      "studentCountMany": "{{count}} та талаба",
+      "studentCountOther": "{{count}} та талаба",
+      "noStudentsTitle": "Бу гуруҳда талабалар йўқ",
+      "noStudentsMessage": "Гуруҳга қўшилган талабалар шу ерда кўринади.",
+      "about": "Гуруҳ ҳақида",
+      "summary": "Гуруҳ хулосаси"
+    },
+    "delete": {
+      "title": "«{{name}}» ўчирилсинми?",
+      "message": "Гуруҳ бутунлай ўчирилади.",
+      "messageWithStudentsOne": "Гуруҳ бутунлай ўчирилади. Унинг {{count}} та талабаси тизимда қолади.",
+      "messageWithStudentsFew": "Гуруҳ бутунлай ўчирилади. Унинг {{count}} та талабаси тизимда қолади.",
+      "messageWithStudentsMany": "Гуруҳ бутунлай ўчирилади. Унинг {{count}} та талабаси тизимда қолади.",
+      "messageWithStudentsOther": "Гуруҳ бутунлай ўчирилади. Унинг {{count}} та талабаси тизимда қолади.",
+      "success": "«{{name}}» гуруҳи ўчирилди"
+    },
+    "states": {
+      "emptyTitle": "Ҳали гуруҳлар йўқ",
+      "emptyMessage": "Сиз яратган гуруҳлар шу ерда кўринади.",
+      "noResultsTitle": "Филтрларингизга мос гуруҳ йўқ",
+      "noResultsMessage": "Бошқа ном, даража ёки ўқитувчини синаб кўринг.",
+      "errorTitle": "Гуруҳларни юклаб бўлмади",
+      "errorMessage": "Уланишни текширинг ва қайта уриниб кўринг.",
+      "loadErrorTitle": "Гуруҳни юклаб бўлмади",
+      "notFoundTitle": "Гуруҳ топилмади",
+      "notFoundMessage": "Эҳтимол, у ўчирилган ёки ҳавола нотўғри.",
+      "formErrorTitle": "Шаклни юклаб бўлмади"
+    },
+    "backToList": "Гуруҳларга қайтиш",
+    "resultCountOne": "{{count}} та гуруҳ",
+    "resultCountFew": "{{count}} та гуруҳ",
+    "resultCountMany": "{{count}} та гуруҳ",
+    "resultCountOther": "{{count}} та гуруҳ",
+    "form": {
+      "editTitle": "Гуруҳни таҳрирлаш",
+      "create": "Яратиш",
+      "chooseLevel": "Даражани танланг",
+      "chooseTeacher": "Ўқитувчини танланг",
+      "descriptionHelp": "Ихтиёрий.",
+      "addStudents": "Талабалар қўшиш",
+      "noStudents": "Ҳали талабалар қўшилмаган.",
+      "removeStudent": "{{name}} ни олиб ташлаш"
+    },
+    "errors": {
+      "nameTaken": "Бу номдаги гуруҳ аллақачон мавжуд"
+    },
+    "create": {
+      "success": "«{{name}}» гуруҳи яратилди"
+    },
+    "edit": {
+      "success": "«{{name}}» гуруҳи сақланди"
+    },
+    "picker": {
+      "title": "Талабалар қўшиш",
+      "search": "Талабаларни қидириш",
+      "searchPlaceholder": "Исм бўйича қидириш",
+      "add": "Қўшиш",
+      "limited": "{{total}} тадан {{shown}} таси кўрсатилмоқда. Қидирувни аниқлаштиринг.",
+      "errorTitle": "Талабаларни юклаб бўлмади",
+      "noResultsTitle": "Талаба топилмади",
+      "noResultsMessage": "Бошқа исмни синаб кўринг. Гуруҳда бор талабалар кўрсатилмайди.",
+      "selectedOne": "{{count}} та танланди",
+      "selectedFew": "{{count}} та танланди",
+      "selectedMany": "{{count}} та танланди",
+      "selectedOther": "{{count}} та танланди",
+      "resultCountOne": "{{count}} та талаба топилди",
+      "resultCountFew": "{{count}} та талаба топилди",
+      "resultCountMany": "{{count}} та талаба топилди",
+      "resultCountOther": "{{count}} та талаба топилди"
     }
   }
 }

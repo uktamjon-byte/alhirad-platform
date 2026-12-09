@@ -60,10 +60,10 @@ Replaces the placeholder. Mirrors `/levels`; only the differences are listed.
   |---|---|---|---|
   | Teacher | Initials avatar, then the name as a link to the teacher's ratings page (heading color, weight 500) | Start | By name (default, ascending) |
   | Average | `ti-star` and the average to one decimal, "4.6 / 5", with `formatNumber`; "—" with "No ratings yet" for assistive technology when there are none | End | Yes |
-  | Ratings | The count, tabular | End | Yes |
+  | Ratings | The count, tabular; from `sm`, and "19 ratings" under the name below that | End | Yes |
   | Last rating | Localized date; hidden below `md` | Start | Yes |
 
-  No actions column: the name link is the only action. Teachers with no ratings are listed, and sort last by Average.
+  No sideways scroll (B8, user 2026-12-09); below `md`, headers wrap. No actions column: the name link is the only action. Teachers with no ratings are listed, and sort last by Average.
 - **Paginator:** 10, 25, 50. **URL state** (`q`, sort, page, page size) through `shared/list/list-params.ts`.
 
 ### Page: `/teacher-ratings/:teacherId` (one teacher)
@@ -79,7 +79,7 @@ Replaces the placeholder. Mirrors `/levels`; only the differences are listed.
     |---|---|
     | Student | Initials avatar and the student's name, as text (no link until student profiles exist) |
     | Score | Soft badge "4 / 5": `bg-label-success` for 4–5, `bg-label-warning` for 3, `bg-label-danger` for 1–2, with the number always in the text |
-    | Comment | Line breaks kept; muted "No comment" when empty |
+    | Comment | Line breaks kept; muted "No comment" when empty. Below `md`, it and the date sit under the student's name instead (no sideways scroll, B8) |
     | Date | The date given; if changed, a muted "Edited" with the change date below. Date only, no time. Hidden below `md` |
 
   - **Paginator** and **URL state** (`score`, `comments`, sort, page, page size), as on the list. "Newest" and "Oldest" sort by `submittedAt`.

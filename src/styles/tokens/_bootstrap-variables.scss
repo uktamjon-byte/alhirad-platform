@@ -17,7 +17,8 @@ $app-paper-bg: #fff;
 $app-paper-bg-dark: #2f3349;
 $app-soft-tint: 16%;
 
-$body-bg: #f2f3f7;
+// Near-white cool page (user, 2026-12-09): white paper stays distinct, without the silver look of #f2f3f7.
+$body-bg: #f7f8fa;
 $body-bg-dark: #25293c;
 
 // Text

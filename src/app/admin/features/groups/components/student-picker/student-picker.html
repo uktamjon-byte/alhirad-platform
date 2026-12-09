@@ -1,0 +1,85 @@
+<div class="modal-header">
+  <h2 class="modal-title h5" id="student-picker-title">{{ 'groups.picker.title' | transloco }}</h2>
+  <button type="button" class="btn-close" [attr.aria-label]="'common.close' | transloco" (click)="cancel()"></button>
+</div>
+
+<div class="modal-body">
+  <label class="visually-hidden" for="student-picker-search">{{ 'groups.picker.search' | transloco }}</label>
+  <div class="position-relative mb-3">
+    <i class="ti ti-search picker-search-icon text-body-secondary" aria-hidden="true"></i>
+    <input
+      id="student-picker-search"
+      type="search"
+      class="form-control picker-search"
+      autocomplete="off"
+      [placeholder]="'groups.picker.searchPlaceholder' | transloco"
+      [value]="search()"
+      (input)="onSearchInput($any($event.target).value)"
+    />
+  </div>
+
+  <p class="visually-hidden" aria-live="polite">
+    @if (result() && !loading() && !failed()) {
+      {{ resultCount().key | transloco: { count: resultCount().count } }}
+    }
+  </p>
+
+  <div class="picker-results">
+    @if (failed()) {
+      <app-empty-state
+        variant="error"
+        [title]="'groups.picker.errorTitle'"
+        [message]="'groups.states.errorMessage'"
+      >
+        <button type="button" class="btn btn-label-secondary" [disabled]="loading()" (click)="load()">
+          <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ 'common.tryAgain' | transloco }}
+        </button>
+      </app-empty-state>
+    } @else if (result(); as current) {
+      @if (current.items.length === 0) {
+        <app-empty-state
+          icon="ti-search"
+          [title]="'groups.picker.noResultsTitle'"
+          [message]="'groups.picker.noResultsMessage'"
+        />
+      } @else {
+        <ul class="list-unstyled mb-0" [class.opacity-50]="loading()" [attr.aria-busy]="loading()">
+          @for (student of current.items; track student.id) {
+            <li class="form-check picker-option">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                [id]="'student-option-' + student.id"
+                [checked]="isSelected(student)"
+                (change)="toggle(student, $any($event.target).checked)"
+              />
+              <label class="form-check-label d-flex align-items-center gap-2" [for]="'student-option-' + student.id">
+                <span class="avatar avatar-sm bg-label-secondary" aria-hidden="true">{{ initials(student.name) }}</span>
+                {{ student.name }}
+              </label>
+            </li>
+          }
+        </ul>
+        @if (limited(); as counts) {
+          <p class="small text-body-secondary mt-3 mb-0">{{ 'groups.picker.limited' | transloco: counts }}</p>
+        }
+      }
+    } @else {
+      <div class="d-flex justify-content-center py-5" aria-busy="true">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+<div class="modal-footer">
+  <span class="me-auto text-body-secondary" aria-live="polite">
+    {{ selectedCount().key | transloco: { count: selectedCount().count } }}
+  </span>
+  <button type="button" class="btn btn-label-secondary" (click)="cancel()">{{ 'common.cancel' | transloco }}</button>
+  <button type="button" class="btn btn-primary" [disabled]="selected().size === 0" (click)="add()">
+    {{ 'groups.picker.add' | transloco }}
+  </button>
+</div>

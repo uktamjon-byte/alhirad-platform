@@ -1,3 +1,7 @@
+<!--
+  Columns appear as the width allows, so the table never scrolls sideways (user, 2026-12-09).
+  Below sm, the rating count sits under the teacher's name; the last-rating date shows from md.
+-->
 <p-table
   [value]="rows()"
   dataKey="teacherId"
@@ -18,7 +22,7 @@
       <th pSortableColumn="averageScore" class="text-end">
         {{ 'teacherRatings.columns.average' | transloco }} <p-sortIcon field="averageScore" />
       </th>
-      <th pSortableColumn="ratingCount" class="text-end">
+      <th pSortableColumn="ratingCount" class="d-none d-sm-table-cell text-end">
         {{ 'teacherRatings.columns.ratings' | transloco }} <p-sortIcon field="ratingCount" />
       </th>
       <th pSortableColumn="lastRatedAt" class="d-none d-md-table-cell">
@@ -30,12 +34,14 @@
   <ng-template #body let-summary>
     <tr>
       <td>
-        <div class="teacher-name d-flex align-items-center gap-2">
+        <div class="d-flex align-items-center gap-2">
           <span class="avatar avatar-sm bg-label-primary" aria-hidden="true">{{ initials(summary.teacherName) }}</span>
-          <a class="fw-medium text-body-emphasis" [routerLink]="['/teacher-ratings', summary.teacherId]">
+          <a class="teacher-link fw-medium text-body-emphasis" [routerLink]="['/teacher-ratings', summary.teacherId]">
             {{ summary.teacherName }}
           </a>
         </div>
+        @let ratings = ratingCount(summary);
+        <div class="d-sm-none small text-body-secondary mt-1">{{ ratings.key | transloco: { count: ratings.count } }}</div>
       </td>
       <td class="text-end text-nowrap text-tabular">
         @if (summary.averageScore !== null) {
@@ -46,7 +52,7 @@
           <span class="visually-hidden">{{ 'teacherRatings.noRatings' | transloco }}</span>
         }
       </td>
-      <td class="text-end text-tabular">{{ count(summary) }}</td>
+      <td class="d-none d-sm-table-cell text-end text-tabular">{{ count(summary) }}</td>
       <td class="d-none d-md-table-cell text-nowrap">
         @if (summary.lastRatedAt) {
           {{ date(summary.lastRatedAt) }}

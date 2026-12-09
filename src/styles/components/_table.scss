@@ -9,6 +9,12 @@
     text-transform: uppercase;
     white-space: nowrap;
     color: var(--bs-heading-color);
+
+    // On phones, long headers (Russian, Tajik) wrap rather than push the table sideways
+    // (user, 2026-12-09).
+    @include media-breakpoint-down(md) {
+      white-space: normal;
+    }
   }
 
   // The first and last cells line up with the card's own padding.

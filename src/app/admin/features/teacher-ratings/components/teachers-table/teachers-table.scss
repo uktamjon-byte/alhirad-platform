@@ -1,4 +1,5 @@
-// Below this, the table scrolls inside its card rather than squeezing the name.
-.teacher-name {
-  min-inline-size: 12rem;
+// No minimum width: names wrap rather than push the table sideways.
+.teacher-link {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }

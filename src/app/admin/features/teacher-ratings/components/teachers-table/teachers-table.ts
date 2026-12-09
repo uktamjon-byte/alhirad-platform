@@ -4,7 +4,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { SortEvent } from 'primeng/api';
 import { TableModule } from 'primeng/table';
 
-import { formatDate, formatDecimal, formatNumber } from '../../../../../core/i18n/intl-format';
+import { formatDate, formatDecimal, formatNumber, pluralKey } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
 import {
   TeacherRatingSummary,
@@ -68,6 +68,17 @@ export class TeachersTable {
 
   protected count(summary: TeacherRatingSummary): string {
     return formatNumber(summary.ratingCount, this.preferences.language());
+  }
+
+  protected ratingCount(summary: TeacherRatingSummary): { key: string; count: string } {
+    const language = this.preferences.language();
+    const key = pluralKey(summary.ratingCount, language, {
+      one: 'teacherRatings.feedback.resultCountOne',
+      few: 'teacherRatings.feedback.resultCountFew',
+      many: 'teacherRatings.feedback.resultCountMany',
+      other: 'teacherRatings.feedback.resultCountOther'
+    });
+    return { key, count: formatNumber(summary.ratingCount, language) };
   }
 
   // Date only: rating times are never shown (08-teacher-ratings.md).

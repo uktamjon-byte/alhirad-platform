@@ -1,0 +1,53 @@
+@import '../../../../../../styles/tokens/sass-context';
+
+// Stat tiles: an icon or initials circle beside a label and a value. Stacked with a rule between
+// them on small screens, side by side with a vertical rule from md.
+.group-stat {
+  display: flex;
+  align-items: center;
+  gap: map-get($spacers, 3);
+  padding: map-get($spacers, 4);
+
+  & + & {
+    border-block-start: var(--bs-border-width) solid var(--bs-border-color);
+  }
+
+  @include media-breakpoint-up(md) {
+    & + & {
+      border-block-start: 0;
+      border-inline-start: var(--bs-border-width) solid var(--bs-border-color);
+    }
+  }
+
+  dt {
+    margin-block-end: map-get($spacers, 1);
+  }
+}
+
+// Lets long names truncate inside the flex row.
+.min-w-0 {
+  min-inline-size: 0;
+}
+
+// The description is plain multi-line text: keep its line breaks, and wrap long words.
+.group-text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+// Members as soft chips, in as many columns as fit.
+.group-members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: map-get($spacers, 2);
+}
+
+.group-member {
+  display: flex;
+  align-items: center;
+  gap: map-get($spacers, 2);
+  min-inline-size: 0;
+  padding: map-get($spacers, 2);
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+}
