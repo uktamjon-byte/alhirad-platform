@@ -200,6 +200,28 @@
   - Teacher Ratings shows "19 ratings" under the name below `sm`, with the existing `feedback.resultCount*` keys. No new text.
   - **Trade-off:** where a sortable header hides and the page has no Sort select (Levels' Order and Updated, Themes' Updated, Teacher Ratings' Ratings), that sort needs a wider screen.
   - **Checked:** six list tables (Groups included) at 11 widths from 320 to 1920px in all four languages, 264 cases, all with zero overflow; screenshots at 375 and 1280px; `npm run build`. Groups suites still 41/41 and 38/38. Initial bundle 505.78 kB (+0.09).
+- **AI Dashboard** (2026-12-09), on branch `admin-ai-dashboard`, spec [10-ai-dashboard.md](./features/10-ai-dashboard.md):
+  - **First version, replaced the same day.** It treated "modules" as platform features with abstract plans and statuses. The user reviewed it and corrected it: the AI models are the modules (Opus, Fable, Sonnet), and staff choose between them. The module list, panel, plans, and `?module=` URL state are gone.
+  - **Decisions** (user, 2026-12-09, recorded in `product-overview.md` §B.11):
+    - Models: Claude Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5.
+    - The dashboard sets a default model per AI feature (task generation, theme generation). The person generating can override it for one generation.
+    - No plans. A short description per model, with no prices.
+    - Text is frontend keys for now, and everyone can view the dashboard and change defaults.
+  - **Built:**
+    - `/ai-dashboard` has two cards:
+      - **Default models:** one row per feature with a model select that saves at once, with a busy state, a toast, and a revert on failure.
+      - **AI models:** the four models with descriptions and "Default for …" badges.
+    - Generate a theme opens `/themes/new`. Task generation shows a note until Tasks exists.
+    - `AiDashboardService` is an in-memory mock, with review-only switches `?mock=fail`, `?mock=empty`, and `?mock=save-fail`.
+    - [07-themes.md](./features/07-themes.md) slice 2 now includes a per-generation Model select that starts at the default.
+  - **Bundle:** initial 505.86 kB (+0.08 kB). `ai-dashboard-routes` is a lazy 9.17 kB. No new dependencies or icons.
+  - **Checked** in headless Chrome against the production build, 28 checks:
+    - Features, models, and badges; no prices.
+    - Changing a default by mouse and keyboard, with the busy state, toast, and badges moving; the failure toast and revert.
+    - Both launch cases, and the error, retry, and empty states.
+    - All four languages, light and dark, at 320, 768, 1280, and 1600px with no overflow and no raw keys. No console errors.
+  - The new Russian, Tajik, and Uzbek text needs a native speaker's check.
+  - **Next:** the per-generation Model select arrives with Themes slice 2 and Tasks. The defaults then move to a service those forms can reach.
 - **Next:** review the Library and Levels, confirm the Levels data model, then commit. The open questions in [05-library.md](./features/05-library.md#dependencies) still have interim answers.
 
 The design-system Part B changes are approved. Everything is uncommitted.
@@ -279,6 +301,15 @@ New, from the Student Groups spec ([09-groups.md → Dependencies](./features/09
 | Which roles view, create, edit, and delete groups; do teachers see only their own? | Action visibility and permission keys | Mock user sees everything |
 | Deleting a level or teacher that groups use, or a group that lessons or attendance use | Delete behavior | Always succeeds |
 | The backend contract, including the source of level, teacher, and student data | `GroupsService` is the only integration point | In-memory mock; levels copy the Levels seed |
+
+New, from the AI Dashboard spec ([10-ai-dashboard.md → Dependencies](./features/10-ai-dashboard.md#dependencies)). These refine the existing "AI Dashboard model-provider configuration/permissions/content" item above. Models, defaults, and the override were decided on 2026-12-09. Still open:
+
+| Question | Why it matters | Interim |
+|---|---|---|
+| Who may change defaults once permissions exist; the keys | Action visibility | Everyone |
+| Whether generators may pick any model, or only some | The Model select in generation forms | Any of the four |
+| Usage and token statistics (§B.11): here later, separate, or dropped | Scope | Out of scope |
+| The backend contract, including where the model list comes from | `AiDashboardService` is the only integration point | In-memory mock |
 
 Shell assumptions to confirm:
 - Sidebar sections, order, labels, and route paths are as in the shell spec.

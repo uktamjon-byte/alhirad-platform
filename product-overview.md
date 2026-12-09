@@ -161,9 +161,17 @@ See [product-scope.md](./product-scope.md) for the current-phase vs. future-phas
 ### 11. AI Dashboard
 **Partially defined**
 - Eventually should support: selecting AI models used by the application, viewing model usage information, monitoring token consumption, displaying relevant AI usage statistics.
+- Decided 2026-12-09 (user), see [10-ai-dashboard.md](./context/features/10-ai-dashboard.md):
+  - Tasks and themes are created by hand or generated with AI. The AI models are Claude Fable 5.2, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5.
+  - The dashboard sets a default model for each AI feature (task generation and theme generation). The person generating can switch to another model for that one generation.
+  - There are no plans. Each model shows its name and a short description, with no prices.
+  - Text is frontend translation keys for now. Permissions don't exist yet, so everyone can view the dashboard and change defaults.
+  - This replaces an earlier same-day version built around abstract modules and plans, which the user rejected after review.
 
 **TODO**
-- Model-provider configuration, permissions, and exact dashboard content are not yet defined.
+- Who may change defaults once permissions exist, and the permission keys.
+- Whether generators may choose any model, or only some.
+- Whether usage and token statistics become part of this dashboard.
 
 ### 12. Teacher Ratings
 **Confirmed**

@@ -542,5 +542,49 @@
       "resultCountMany": "{{count}} students found",
       "resultCountOther": "{{count}} students found"
     }
+  },
+  "aiDashboard": {
+    "states": {
+      "loadErrorTitle": "Couldn’t load the AI settings",
+      "errorMessage": "Check your connection and try again.",
+      "emptyTitle": "No AI models yet",
+      "emptyMessage": "AI models appear here once they’re set up."
+    },
+    "defaults": {
+      "title": "Default models",
+      "help": "Each feature starts with its default model. When generating, staff can switch to another model for that one generation.",
+      "label": "Default model",
+      "saving": "Saving…"
+    },
+    "models": {
+      "title": "AI models",
+      "help": "The models staff can choose when generating content."
+    },
+    "modelDescriptions": {
+      "fable": "The most capable model, for the hardest tasks. Slower than the others.",
+      "opus": "Strong and balanced. A good default for most generation.",
+      "sonnet": "Faster than Opus, for everyday generation.",
+      "haiku": "The fastest model, for simple, high-volume generation."
+    },
+    "launch": {
+      "generateThemeContent": "Generate a theme",
+      "tasksPending": "Task generation will open from the Tasks page once it’s built."
+    },
+    "features": {
+      "taskGeneration": {
+        "name": "Task generation",
+        "description": "Generates tasks from a prompt: multiple-choice questions, picture descriptions, and essays.",
+        "selectLabel": "Default model for task generation",
+        "defaultBadge": "Default for task generation",
+        "saved": "Task generation now uses {{model}} by default."
+      },
+      "themeContent": {
+        "name": "Theme generation",
+        "description": "Writes a theme’s description and explanation from a prompt, in the theme form.",
+        "selectLabel": "Default model for theme generation",
+        "defaultBadge": "Default for theme generation",
+        "saved": "Theme generation now uses {{model}} by default."
+      }
+    }
   }
 }

@@ -60,6 +60,7 @@ Full pages, as [B10](./01-design-system.md#b10-create-and-edit-modal-or-full-pag
 
 The inputs aren't decided yet (user, 2026-12-04: title, level, and perhaps description, to be settled later). *Interim:* the English prompt and the title go in, and Description and Explanation come out.
 
+- **Model** (user, 2026-12-09): a select in the AI card listing the AI models. It starts at theme generation's default from the [AI Dashboard](./10-ai-dashboard.md), and a change applies to this generation only.
 - Title or prompt empty: both are marked required, and the first empty one is focused.
 - A content field already has text: confirm first, "Replace the current text?", through `ConfirmDialog`.
 - While it runs: busy button, the content textareas read-only, Save disabled.

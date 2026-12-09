@@ -2,7 +2,7 @@
 
 This folder holds one Markdown spec per application feature. This file establishes the convention and the rule for creating them. Do not pre-create specs for features that aren't about to be implemented.
 
-Current specs: [01-design-system.md](./01-design-system.md), [02-admin-dashboard-shell.md](./02-admin-dashboard-shell.md), [03-localization.md](./03-localization.md), [04-application-foundation.md](./04-application-foundation.md), [05-library.md](./05-library.md), [06-levels.md](./06-levels.md), [07-themes.md](./07-themes.md) (slice 1 built), [08-teacher-ratings.md](./08-teacher-ratings.md) (built), [09-groups.md](./09-groups.md) (built).
+Current specs: [01-design-system.md](./01-design-system.md), [02-admin-dashboard-shell.md](./02-admin-dashboard-shell.md), [03-localization.md](./03-localization.md), [04-application-foundation.md](./04-application-foundation.md), [05-library.md](./05-library.md), [06-levels.md](./06-levels.md), [07-themes.md](./07-themes.md) (slice 1 built), [08-teacher-ratings.md](./08-teacher-ratings.md) (built), [09-groups.md](./09-groups.md) (built), [10-ai-dashboard.md](./10-ai-dashboard.md) (built).
 
 ## Naming
 

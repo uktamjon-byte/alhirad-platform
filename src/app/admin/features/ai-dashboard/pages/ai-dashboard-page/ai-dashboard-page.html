@@ -1,0 +1,117 @@
+<app-admin-page-header [title]="'admin.nav.aiDashboard' | transloco" />
+
+@switch (loadState()) {
+  @case ('loading') {
+    <div class="card">
+      <div class="d-flex justify-content-center py-5" aria-busy="true">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+        </div>
+      </div>
+    </div>
+  }
+  @case ('failed') {
+    <app-empty-state
+      class="card"
+      variant="error"
+      [title]="'aiDashboard.states.loadErrorTitle'"
+      [message]="'aiDashboard.states.errorMessage'"
+    >
+      <button type="button" class="btn btn-label-secondary" (click)="load()">
+        <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ 'common.tryAgain' | transloco }}
+      </button>
+    </app-empty-state>
+  }
+  @default {
+    @if (models().length === 0) {
+      <app-empty-state
+        class="card"
+        icon="ti-sparkles"
+        [title]="'aiDashboard.states.emptyTitle'"
+        [message]="'aiDashboard.states.emptyMessage'"
+      />
+    } @else {
+      <!-- Default models: which model each AI feature starts with. -->
+      <section class="card mb-4" aria-labelledby="ai-defaults-title">
+        <div class="card-body pb-2">
+          <h2 id="ai-defaults-title" class="h5 mb-1">{{ 'aiDashboard.defaults.title' | transloco }}</h2>
+          <p class="text-body-secondary mb-0">{{ 'aiDashboard.defaults.help' | transloco }}</p>
+        </div>
+        <ul class="list-group list-group-flush">
+          @for (feature of features(); track feature.key) {
+            @let busy = saving() === feature.key;
+            <li class="list-group-item py-3">
+              <div class="d-flex flex-column flex-md-row align-items-md-center gap-3">
+                <div class="d-flex align-items-start gap-3 flex-grow-1">
+                  <span class="avatar bg-label-primary" aria-hidden="true"><i class="ti fs-5" [class]="feature.icon"></i></span>
+                  <div>
+                    <h3 class="h6 mb-1">{{ feature.name | transloco }}</h3>
+                    <p class="small text-body-secondary mb-2">{{ feature.description | transloco }}</p>
+                    @if (launchRoute(feature); as launch) {
+                      <a class="btn btn-sm btn-label-primary" [routerLink]="launch.route">
+                        <i class="ti ti-sparkles me-1" aria-hidden="true"></i>{{ launch.label | transloco }}
+                      </a>
+                    } @else if (pendingNote(feature); as note) {
+                      <p class="small text-body-secondary fst-italic mb-0">{{ note | transloco }}</p>
+                    }
+                  </div>
+                </div>
+                <div class="flex-shrink-0">
+                  <label class="form-label small d-flex align-items-center gap-2" [for]="'ai-default-' + feature.key">
+                    {{ 'aiDashboard.defaults.label' | transloco }}
+                    @if (busy) {
+                      <span class="spinner-border spinner-border-sm text-primary" role="status">
+                        <span class="visually-hidden">{{ 'aiDashboard.defaults.saving' | transloco }}</span>
+                      </span>
+                    }
+                  </label>
+                  <select
+                    #modelSelect
+                    class="form-select"
+                    [id]="'ai-default-' + feature.key"
+                    [attr.aria-label]="feature.selectLabel | transloco"
+                    [disabled]="busy"
+                    (change)="changeDefault(feature, modelSelect)"
+                  >
+                    @for (model of models(); track model.id) {
+                      <option [value]="model.id" [selected]="model.id === feature.defaultModelId">{{ model.name }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <!-- The models staff can choose from. -->
+      <section class="card" aria-labelledby="ai-models-title">
+        <div class="card-body">
+          <h2 id="ai-models-title" class="h5 mb-1">{{ 'aiDashboard.models.title' | transloco }}</h2>
+          <p class="text-body-secondary mb-3">{{ 'aiDashboard.models.help' | transloco }}</p>
+          <ul class="row g-3 list-unstyled mb-0">
+            @for (model of models(); track model.id) {
+              @let usedBy = defaultsByModel().get(model.id) ?? [];
+              <li class="col-md-6 col-xxl-3">
+                <div class="h-100 border rounded p-3" [class.border-primary]="usedBy.length > 0">
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="avatar avatar-sm bg-label-primary" aria-hidden="true"><i class="ti ti-sparkles"></i></span>
+                    <h3 class="h6 mb-0">{{ model.name }}</h3>
+                  </div>
+                  <p class="small text-body-secondary mb-0">{{ model.description | transloco }}</p>
+                  @if (usedBy.length > 0) {
+                    <div class="d-flex flex-wrap gap-1 mt-2">
+                      @for (feature of usedBy; track feature.key) {
+                        <span class="badge bg-label-success text-wrap text-start">{{ feature.defaultBadge | transloco }}</span>
+                      }
+                    </div>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+        </div>
+      </section>
+    }
+  }
+}
