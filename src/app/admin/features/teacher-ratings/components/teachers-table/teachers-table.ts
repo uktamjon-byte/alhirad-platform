@@ -6,10 +6,10 @@ import { TableModule } from 'primeng/table';
 
 import { formatDate, formatDecimal, formatNumber, pluralKey } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
+import { initials } from '../../../../../shared/ui/avatar/avatar';
 import {
   TeacherRatingSummary,
   TeacherSort,
-  initials,
   maxScore
 } from '../../data/teacher-ratings.models';
 

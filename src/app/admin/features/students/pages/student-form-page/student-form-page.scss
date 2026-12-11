@@ -1,0 +1,27 @@
+@import '../../../../../../styles/tokens/sass-context';
+
+// The chosen groups as bordered rows in two columns from md: name, then level and teacher, with
+// Remove at the end.
+.student-form-groups {
+  display: grid;
+  gap: map-get($spacers, 2);
+
+  @include media-breakpoint-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.student-form-group {
+  display: flex;
+  align-items: center;
+  gap: map-get($spacers, 2);
+  padding: map-get($spacers, 2) map-get($spacers, 3);
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  overflow-wrap: anywhere;
+}
+
+// Lets long names wrap inside the flex row.
+.min-w-0 {
+  min-inline-size: 0;
+}

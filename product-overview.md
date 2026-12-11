@@ -64,6 +64,13 @@ See [product-scope.md](./product-scope.md) for the current-phase vs. future-phas
 - Individual user profiles; users can view and edit permitted profile information.
 - Different roles may have different editable fields and permissions — do not assume every user can edit every field.
 
+- Students, decided 2026-12-09 (user; see [11-students.md](./context/features/11-students.md)):
+  - A student record has a required name and an optional email, unique when given. Other fields wait for the §A sign-in decision.
+  - Students are deleted permanently. There is no status or deactivation.
+  - A student's teachers and levels come only from their groups (§6). A student has no level or teacher of their own.
+  - Group membership can be edited from both the group form and the student form.
+  - Deleting a student removes their group memberships. What happens to their ratings (§12) and attendance (§13) is for the backend to decide.
+
 **Partially defined**
 - Whether Users/Agents, Teachers, and Students share one underlying `User` model at the data level has not been finalized (noted for awareness; does not block the three separate management pages at the UI level).
 
@@ -110,6 +117,7 @@ See [product-scope.md](./product-scope.md) for the current-phase vs. future-phas
   - Every group belongs to one level, from the Levels module (§7).
   - A student can be in several groups at the same time.
   - Until Student management exists, students added to groups come from mock data.
+- Decided 2026-12-09 (user): membership can also be edited from the student form (§3).
 
 **Future / possible**
 - Further group fields, such as subject, schedule dates, or status, may be added later.

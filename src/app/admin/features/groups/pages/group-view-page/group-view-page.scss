@@ -42,6 +42,16 @@
   gap: map-get($spacers, 2);
 }
 
+// Each member links to the student's profile (D4, 11-students.md).
+.group-member-name {
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
+
 .group-member {
   display: flex;
   align-items: center;

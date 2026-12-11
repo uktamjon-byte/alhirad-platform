@@ -174,6 +174,7 @@ Bootstrap and `ng-bootstrap` cover buttons, cards, dropdowns, tabs, pagination, 
 |---|---|---|
 | Soft backgrounds, soft buttons | Global CSS | Built |
 | Avatar, including `.avatar-lg` | Global CSS | Built |
+| Avatar helpers: `initials()`, and `avatarTone()` for one soft tone per person | `shared/ui/avatar/avatar.ts` | Moved from Groups and Teacher Ratings 2026-12-09, when Students became the third user |
 | Icon button, including `.btn-icon-sm` | Global CSS | Built |
 | Table look on top of PrimeNG (uppercase header, card-edge padding, `.table-actions`, `.text-tabular`) | Global CSS, `_table.scss` | Built 2026-12-02, moved to `p-table` 2026-12-03 |
 | Confirm dialog | `ConfirmDialog` service over `NgbModal`, provided on the interface route | Built 2026-12-02 |

@@ -117,7 +117,7 @@
                   @for (student of students(); track student.id) {
                     <li class="group-member">
                       <span class="avatar avatar-sm" [class]="avatarTone(student.id)" aria-hidden="true">{{ initials(student.name) }}</span>
-                      <span class="text-body-emphasis text-truncate">{{ student.name }}</span>
+                      <a class="group-member-name text-body-emphasis text-truncate" [routerLink]="['/users/students', student.id]">{{ student.name }}</a>
                     </li>
                   }
                 </ul>

@@ -127,7 +127,7 @@
           <div class="d-flex flex-wrap justify-content-end gap-2">
             <a
               class="btn btn-label-secondary"
-              [routerLink]="backLink"
+              [routerLink]="backLink()"
               [class.disabled]="saving()"
               [attr.aria-disabled]="saving() || null"
               [attr.tabindex]="saving() ? -1 : null"

@@ -543,6 +543,126 @@
       "resultCountOther": "{{count}} та талаба топилди"
     }
   },
+  "students": {
+    "columns": {
+      "student": "Ўқувчи",
+      "levels": "Даражалар",
+      "groups": "Гуруҳлар",
+      "teachers": "Ўқитувчилар",
+      "added": "Қўшилган",
+      "actions": "Амаллар"
+    },
+    "fields": {
+      "name": "Исм",
+      "groups": "Гуруҳлар",
+      "levels": "Даражалар",
+      "teachers": "Ўқитувчилар",
+      "teacher": "Ўқитувчи",
+      "email": "Электрон почта"
+    },
+    "toolbar": {
+      "search": "Ўқувчиларни қидириш",
+      "searchPlaceholder": "Исм ёки почта бўйича қидириш",
+      "group": "Гуруҳ",
+      "allGroups": "Барча гуруҳлар",
+      "noGroup": "Гуруҳсиз",
+      "level": "Даража",
+      "allLevels": "Барча даражалар",
+      "teacher": "Ўқитувчи",
+      "allTeachers": "Барча ўқитувчилар"
+    },
+    "actions": {
+      "delete": "Ўчириш",
+      "deleteFor": "{{name}} ни ўчириш",
+      "edit": "Таҳрирлаш",
+      "editFor": "{{name}} ни таҳрирлаш"
+    },
+    "crumbs": {
+      "student": "Ўқувчи",
+      "add": "Қўшиш",
+      "edit": "Таҳрирлаш"
+    },
+    "table": {
+      "noGroup": "Гуруҳда эмас",
+      "moreTeachers": "+{{count}}"
+    },
+    "view": {
+      "summary": "Ўқувчи хулосаси",
+      "details": "Маълумотлар",
+      "groups": "Гуруҳлар",
+      "noEmail": "Почта йўқ",
+      "noLevels": "Даража йўқ",
+      "added": "Қўшилган: {{date}}",
+      "updated": "Ўзгартирилган: {{date}}",
+      "groupCountOne": "{{count}} та гуруҳ",
+      "groupCountFew": "{{count}} та гуруҳ",
+      "groupCountMany": "{{count}} та гуруҳ",
+      "groupCountOther": "{{count}} та гуруҳ",
+      "noGroupsTitle": "Ҳеч қайси гуруҳда эмас",
+      "noGroupsMessage": "Ўқувчи қўшилган гуруҳлар шу ерда кўринади."
+    },
+    "delete": {
+      "title": "«{{name}}» ўчирилсинми?",
+      "message": "Ўқувчи бутунлай ўчирилади.",
+      "messageWithGroupsOne": "Ўқувчи бутунлай ўчирилади ва {{count}} та гуруҳдан чиқарилади.",
+      "messageWithGroupsFew": "Ўқувчи бутунлай ўчирилади ва {{count}} та гуруҳдан чиқарилади.",
+      "messageWithGroupsMany": "Ўқувчи бутунлай ўчирилади ва {{count}} та гуруҳдан чиқарилади.",
+      "messageWithGroupsOther": "Ўқувчи бутунлай ўчирилади ва {{count}} та гуруҳдан чиқарилади.",
+      "success": "«{{name}}» ўқувчиси ўчирилди"
+    },
+    "states": {
+      "emptyTitle": "Ҳали ўқувчилар йўқ",
+      "emptyMessage": "Сиз қўшган ўқувчилар шу ерда кўринади.",
+      "noResultsTitle": "Филтрларингизга мос ўқувчи йўқ",
+      "noResultsMessage": "Бошқа исм, почта, гуруҳ, даража ёки ўқитувчини синаб кўринг.",
+      "errorTitle": "Ўқувчиларни юклаб бўлмади",
+      "errorMessage": "Уланишни текширинг ва қайта уриниб кўринг.",
+      "loadErrorTitle": "Ўқувчини юклаб бўлмади",
+      "notFoundTitle": "Ўқувчи топилмади",
+      "notFoundMessage": "Эҳтимол, у ўчирилган ёки ҳавола нотўғри.",
+      "formErrorTitle": "Шаклни юклаб бўлмади"
+    },
+    "backToList": "Ўқувчиларга қайтиш",
+    "resultCountOne": "{{count}} та ўқувчи",
+    "resultCountFew": "{{count}} та ўқувчи",
+    "resultCountMany": "{{count}} та ўқувчи",
+    "resultCountOther": "{{count}} та ўқувчи",
+    "form": {
+      "editTitle": "Ўқувчини таҳрирлаш",
+      "create": "Қўшиш",
+      "emailHelp": "Ихтиёрий. Ҳар бир ўқувчининг почтаси алоҳида бўлиши керак.",
+      "addGroups": "Гуруҳларга қўшиш",
+      "noGroups": "Ҳали ҳеч қайси гуруҳда эмас.",
+      "removeGroup": "«{{name}}» дан чиқариш"
+    },
+    "errors": {
+      "emailTaken": "Бу почтали ўқувчи аллақачон мавжуд"
+    },
+    "create": {
+      "success": "«{{name}}» ўқувчиси қўшилди"
+    },
+    "edit": {
+      "success": "«{{name}}» ўқувчиси сақланди"
+    },
+    "picker": {
+      "title": "Гуруҳларга қўшиш",
+      "search": "Гуруҳларни қидириш",
+      "searchPlaceholder": "Гуруҳ номи бўйича қидириш",
+      "add": "Қўшиш",
+      "limited": "{{total}} тадан {{shown}} таси кўрсатилмоқда. Қидирувни аниқлаштиринг.",
+      "errorTitle": "Гуруҳларни юклаб бўлмади",
+      "noResultsTitle": "Мос гуруҳ йўқ",
+      "noResultsMessage": "Бошқа номни синаб кўринг. Ўқувчи аллақачон аъзо бўлган гуруҳлар кўрсатилмайди.",
+      "selectedOne": "{{count}} та танланди",
+      "selectedFew": "{{count}} та танланди",
+      "selectedMany": "{{count}} та танланди",
+      "selectedOther": "{{count}} та танланди",
+      "resultCountOne": "{{count}} та гуруҳ топилди",
+      "resultCountFew": "{{count}} та гуруҳ топилди",
+      "resultCountMany": "{{count}} та гуруҳ топилди",
+      "resultCountOther": "{{count}} та гуруҳ топилди"
+    }
+  },
   "aiDashboard": {
     "states": {
       "loadErrorTitle": "Сунъий интеллект созламаларини юклаб бўлмади",

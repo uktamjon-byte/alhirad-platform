@@ -1,9 +1,9 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { startWith } from 'rxjs';
+import { map, startWith } from 'rxjs';
 
 import { formatNumber } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
@@ -60,13 +60,22 @@ export class ThemeFormPage implements UnsavedChanges {
   private readonly dialogs = inject(ConfirmDialog);
   private readonly toasts = inject(Toasts);
 
-  private readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id');
+  /**
+   * Follows the URL. The router reuses this component when only the id changes, so a snapshot
+   * would keep editing the previous theme. `new` and `:id/edit` are separate routes, so `editing`
+   * never changes.
+   */
+  private readonly id = toSignal(
+    inject(ActivatedRoute).paramMap.pipe(map((params) => params.get('id'))),
+    { requireSync: true }
+  );
+  private requestId = 0;
 
   protected readonly ids = fieldIds;
   protected readonly limits = themeLimits;
   protected readonly categories = themeCategories;
   protected readonly categoryLabels = categoryLabels;
-  protected readonly editing = this.id !== null;
+  protected readonly editing = this.id() !== null;
   protected readonly loadState = signal<LoadState>(this.editing ? 'loading' : 'ready');
   protected readonly theme = signal<Theme | null>(null);
   protected readonly saving = signal(false);
@@ -74,7 +83,10 @@ export class ThemeFormPage implements UnsavedChanges {
   private saved = false;
 
   /** Where Cancel goes: the theme's page when editing, the list when creating. */
-  protected readonly backLink = this.id ? ['/themes', this.id] : ['/themes'];
+  protected readonly backLink = computed(() => {
+    const id = this.id();
+    return id ? ['/themes', id] : ['/themes'];
+  });
 
   protected readonly form = new FormGroup({
     title: new FormControl('', {
@@ -114,9 +126,16 @@ export class ThemeFormPage implements UnsavedChanges {
   );
 
   constructor() {
-    if (this.editing) {
-      void this.load();
-    }
+    effect(() => {
+      const id = this.id();
+      if (id) {
+        untracked(() => {
+          this.saved = false;
+          this.failed.set(false);
+          void this.load(id);
+        });
+      }
+    });
   }
 
   canLeave(): boolean | Promise<boolean> {
@@ -129,10 +148,19 @@ export class ThemeFormPage implements UnsavedChanges {
     return !this.form.dirty || this.dialogs.confirmDiscard();
   }
 
-  protected async load(): Promise<void> {
+  protected async load(id = this.id()): Promise<void> {
+    if (!id) {
+      return;
+    }
+    const request = ++this.requestId;
     this.loadState.set('loading');
+    this.theme.set(null);
     try {
-      const theme = await this.themes.get(this.id!);
+      const theme = await this.themes.get(id);
+      // A reply for an id the page has since left is dropped.
+      if (request !== this.requestId) {
+        return;
+      }
       this.theme.set(theme);
       this.form.reset({
         title: theme.title,
@@ -142,7 +170,9 @@ export class ThemeFormPage implements UnsavedChanges {
       });
       this.loadState.set('ready');
     } catch (error) {
-      this.loadState.set(error instanceof ThemeNotFoundError ? 'notFound' : 'failed');
+      if (request === this.requestId) {
+        this.loadState.set(error instanceof ThemeNotFoundError ? 'notFound' : 'failed');
+      }
     }
   }
 
@@ -157,10 +187,9 @@ export class ThemeFormPage implements UnsavedChanges {
     this.form.disable();
     // Valid, so the category has been chosen.
     const changes = this.form.getRawValue() as ThemeChanges;
+    const id = this.id();
     try {
-      const saved = this.id
-        ? await this.themes.update(this.id, changes)
-        : await this.themes.create(changes);
+      const saved = id ? await this.themes.update(id, changes) : await this.themes.create(changes);
       this.saved = true;
       await this.router.navigate(['/themes', saved.id]);
       this.toasts.success(this.editing ? 'themes.edit.success' : 'themes.create.success', {

@@ -543,6 +543,126 @@
       "resultCountOther": "Найдено {{count}} студента"
     }
   },
+  "students": {
+    "columns": {
+      "student": "Студент",
+      "levels": "Уровни",
+      "groups": "Группы",
+      "teachers": "Преподаватели",
+      "added": "Добавлен",
+      "actions": "Действия"
+    },
+    "fields": {
+      "name": "Имя",
+      "groups": "Группы",
+      "levels": "Уровни",
+      "teachers": "Преподаватели",
+      "teacher": "Преподаватель",
+      "email": "Эл. почта"
+    },
+    "toolbar": {
+      "search": "Поиск студентов",
+      "searchPlaceholder": "Поиск по имени или почте",
+      "group": "Группа",
+      "allGroups": "Все группы",
+      "noGroup": "Без группы",
+      "level": "Уровень",
+      "allLevels": "Все уровни",
+      "teacher": "Преподаватель",
+      "allTeachers": "Все преподаватели"
+    },
+    "actions": {
+      "delete": "Удалить",
+      "deleteFor": "Удалить {{name}}",
+      "edit": "Изменить",
+      "editFor": "Изменить {{name}}"
+    },
+    "crumbs": {
+      "student": "Студент",
+      "add": "Добавление",
+      "edit": "Изменение"
+    },
+    "table": {
+      "noGroup": "Не состоит в группе",
+      "moreTeachers": "+{{count}}"
+    },
+    "view": {
+      "summary": "Сводка по студенту",
+      "details": "Сведения",
+      "groups": "Группы",
+      "noEmail": "Нет почты",
+      "noLevels": "Нет уровней",
+      "added": "Добавлен {{date}}",
+      "updated": "Изменён {{date}}",
+      "groupCountOne": "{{count}} группа",
+      "groupCountFew": "{{count}} группы",
+      "groupCountMany": "{{count}} групп",
+      "groupCountOther": "{{count}} группы",
+      "noGroupsTitle": "Не состоит ни в одной группе",
+      "noGroupsMessage": "Здесь появятся группы, в которые входит студент."
+    },
+    "delete": {
+      "title": "Удалить «{{name}}»?",
+      "message": "Студент будет удалён безвозвратно.",
+      "messageWithGroupsOne": "Студент будет удалён безвозвратно и исключён из {{count}} группы.",
+      "messageWithGroupsFew": "Студент будет удалён безвозвратно и исключён из {{count}} групп.",
+      "messageWithGroupsMany": "Студент будет удалён безвозвратно и исключён из {{count}} групп.",
+      "messageWithGroupsOther": "Студент будет удалён безвозвратно и исключён из {{count}} группы.",
+      "success": "Студент «{{name}}» удалён"
+    },
+    "states": {
+      "emptyTitle": "Студентов пока нет",
+      "emptyMessage": "Здесь появятся добавленные студенты.",
+      "noResultsTitle": "Нет студентов по вашим фильтрам",
+      "noResultsMessage": "Попробуйте другое имя, почту, группу, уровень или преподавателя.",
+      "errorTitle": "Не удалось загрузить студентов",
+      "errorMessage": "Проверьте подключение и попробуйте снова.",
+      "loadErrorTitle": "Не удалось загрузить студента",
+      "notFoundTitle": "Студент не найден",
+      "notFoundMessage": "Возможно, он удалён или ссылка неверна.",
+      "formErrorTitle": "Не удалось загрузить форму"
+    },
+    "backToList": "Назад к студентам",
+    "resultCountOne": "{{count}} студент",
+    "resultCountFew": "{{count}} студента",
+    "resultCountMany": "{{count}} студентов",
+    "resultCountOther": "{{count}} студента",
+    "form": {
+      "editTitle": "Изменение студента",
+      "create": "Добавить",
+      "emailHelp": "Необязательно. У каждого студента своя почта.",
+      "addGroups": "Добавить в группы",
+      "noGroups": "Пока не состоит ни в одной группе.",
+      "removeGroup": "Исключить из группы «{{name}}»"
+    },
+    "errors": {
+      "emailTaken": "Студент с такой почтой уже есть"
+    },
+    "create": {
+      "success": "Студент «{{name}}» добавлен"
+    },
+    "edit": {
+      "success": "Студент «{{name}}» сохранён"
+    },
+    "picker": {
+      "title": "Добавить в группы",
+      "search": "Поиск групп",
+      "searchPlaceholder": "Поиск по названию группы",
+      "add": "Добавить",
+      "limited": "Показано {{shown}} из {{total}}. Уточните поиск.",
+      "errorTitle": "Не удалось загрузить группы",
+      "noResultsTitle": "Нет подходящих групп",
+      "noResultsMessage": "Попробуйте другое название. Группы, в которых студент уже состоит, не показаны.",
+      "selectedOne": "Выбрана {{count}}",
+      "selectedFew": "Выбрано {{count}}",
+      "selectedMany": "Выбрано {{count}}",
+      "selectedOther": "Выбрано {{count}}",
+      "resultCountOne": "Найдена {{count}} группа",
+      "resultCountFew": "Найдено {{count}} группы",
+      "resultCountMany": "Найдено {{count}} групп",
+      "resultCountOther": "Найдено {{count}} группы"
+    }
+  },
   "aiDashboard": {
     "states": {
       "loadErrorTitle": "Не удалось загрузить настройки ИИ",

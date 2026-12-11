@@ -1,0 +1,155 @@
+<app-admin-page-header [title]="student()?.name ?? ('students.crumbs.student' | transloco)">
+  @if (student(); as current) {
+    <div class="d-flex flex-wrap align-items-start gap-2">
+      <button type="button" class="btn btn-label-danger" (click)="delete(current)">
+        <i class="ti ti-trash me-1" aria-hidden="true"></i>{{ 'students.actions.delete' | transloco }}
+      </button>
+      <a class="btn btn-primary" [routerLink]="['/users/students', current.id, 'edit']">
+        <i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ 'students.actions.edit' | transloco }}
+      </a>
+    </div>
+  }
+</app-admin-page-header>
+
+@switch (loadState()) {
+  @case ('loading') {
+    <div class="card">
+      <div class="d-flex justify-content-center py-5" aria-busy="true">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+        </div>
+      </div>
+    </div>
+  }
+  @case ('notFound') {
+    <app-empty-state
+      class="card"
+      icon="ti-users"
+      [title]="'students.states.notFoundTitle'"
+      [message]="'students.states.notFoundMessage'"
+    >
+      <a class="btn btn-label-secondary" routerLink="/users/students">{{ 'students.backToList' | transloco }}</a>
+    </app-empty-state>
+  }
+  @case ('failed') {
+    <app-empty-state
+      class="card"
+      variant="error"
+      [title]="'students.states.loadErrorTitle'"
+      [message]="'students.states.errorMessage'"
+    >
+      <button type="button" class="btn btn-label-secondary" (click)="load()">
+        <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ 'common.tryAgain' | transloco }}
+      </button>
+    </app-empty-state>
+  }
+  @default {
+    @if (student(); as current) {
+      <!-- Summary: groups, and the levels and teachers that come from them (D3). -->
+      <section class="card mb-4" [attr.aria-label]="'students.view.summary' | transloco">
+        <dl class="student-stats row g-0 mb-0">
+          <div class="student-stat col-md-4">
+            <span class="avatar bg-label-success" aria-hidden="true"><i class="ti ti-users-group"></i></span>
+            <div class="min-w-0">
+              <dt class="small text-body-secondary fw-normal">{{ 'students.fields.groups' | transloco }}</dt>
+              <dd class="h6 mb-0 text-tabular">{{ groupTotal() }}</dd>
+            </div>
+          </div>
+          <div class="student-stat col-md-4">
+            <span class="avatar bg-label-primary" aria-hidden="true"><i class="ti ti-stairs-up"></i></span>
+            <div class="min-w-0">
+              <dt class="small text-body-secondary fw-normal">{{ 'students.fields.levels' | transloco }}</dt>
+              <dd class="d-flex flex-wrap align-items-center gap-1 mb-0">
+                @for (level of current.levels; track level.id) {
+                  <span class="badge bg-label-primary" [attr.title]="level.name">{{ level.code }}</span>
+                } @empty {
+                  <span class="h6 mb-0 text-body-secondary" aria-hidden="true">—</span>
+                  <span class="visually-hidden">{{ 'students.view.noLevels' | transloco }}</span>
+                }
+              </dd>
+            </div>
+          </div>
+          <div class="student-stat col-md-4">
+            <span class="avatar bg-label-info" aria-hidden="true"><i class="ti ti-users"></i></span>
+            <div class="min-w-0">
+              <dt class="small text-body-secondary fw-normal">{{ 'students.fields.teachers' | transloco }}</dt>
+              <dd class="h6 mb-0 text-tabular">{{ teacherTotal() }}</dd>
+            </div>
+          </div>
+        </dl>
+      </section>
+
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <section class="card" aria-labelledby="student-details-title">
+            <div class="card-body">
+              <h2 id="student-details-title" class="h5 mb-3">{{ 'students.view.details' | transloco }}</h2>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="avatar avatar-lg flex-shrink-0" [class]="avatarTone(current.id)" aria-hidden="true">{{ initials(current.name) }}</span>
+                <span class="h6 mb-0 min-w-0 student-text">{{ current.name }}</span>
+              </div>
+              <dl class="mb-0">
+                <dt class="small text-body-secondary fw-normal">{{ 'students.fields.email' | transloco }}</dt>
+                <dd class="mb-0 student-text">
+                  @if (current.email) {
+                    <a [href]="'mailto:' + current.email">{{ current.email }}</a>
+                  } @else {
+                    <span class="text-body-secondary">{{ 'students.view.noEmail' | transloco }}</span>
+                  }
+                </dd>
+              </dl>
+            </div>
+            @if (dates(); as when) {
+              <div class="card-footer bg-transparent small text-body-secondary">
+                <div [attr.title]="when.addedFull">{{ 'students.view.added' | transloco: { date: when.added } }}</div>
+                <div [attr.title]="when.updatedFull">{{ 'students.view.updated' | transloco: { date: when.updated } }}</div>
+              </div>
+            }
+          </section>
+        </div>
+
+        <div class="col-lg-8">
+          <section class="card" aria-labelledby="student-groups-title">
+            <div class="card-body pb-0 d-flex align-items-center gap-2">
+              <h2 id="student-groups-title" class="h5 mb-0">{{ 'students.view.groups' | transloco }}</h2>
+              <span class="badge rounded-pill bg-label-secondary text-tabular">
+                <span aria-hidden="true">{{ groupTotal() }}</span>
+                <span class="visually-hidden">{{ groupCount().key | transloco: { count: groupCount().count } }}</span>
+              </span>
+            </div>
+            @if (current.groups.length === 0) {
+              <app-empty-state
+                icon="ti-users-group"
+                [title]="'students.view.noGroupsTitle'"
+                [message]="'students.view.noGroupsMessage'"
+              >
+                <a class="btn btn-label-primary" [routerLink]="['/users/students', current.id, 'edit']">
+                  <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'students.form.addGroups' | transloco }}
+                </a>
+              </app-empty-state>
+            } @else {
+              <div class="card-body">
+                <ul class="student-groups list-unstyled mb-0">
+                  @for (group of current.groups; track group.id) {
+                    <li class="student-group">
+                      <a class="student-group-name fw-medium text-body-emphasis" [routerLink]="['/groups', group.id]">{{ group.name }}</a>
+                      <div class="d-flex flex-wrap align-items-center gap-2 small">
+                        <span class="badge bg-label-primary">{{ group.level.code }}</span>
+                        <span class="text-body-secondary">{{ group.level.name }}</span>
+                      </div>
+                      <div class="d-flex align-items-center gap-2 small min-w-0">
+                        <span class="avatar avatar-sm bg-label-secondary flex-shrink-0" aria-hidden="true">{{ initials(group.teacher.name) }}</span>
+                        <span class="visually-hidden">{{ 'students.fields.teacher' | transloco }}</span>
+                        <span class="text-body text-truncate">{{ group.teacher.name }}</span>
+                      </div>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          </section>
+        </div>
+      </div>
+    }
+  }
+}

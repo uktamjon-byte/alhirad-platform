@@ -1,10 +1,19 @@
-import { Component, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
+import {
+  Component,
+  Injector,
+  afterNextRender,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { startWith } from 'rxjs';
+import { map, startWith } from 'rxjs';
 
 import { formatNumber, pluralKey } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
@@ -12,6 +21,7 @@ import { UnsavedChanges } from '../../../../../shared/guards/unsaved-changes.gua
 import { ConfirmDialog } from '../../../../../shared/ui/confirm-dialog/confirm-dialog';
 import { EmptyState } from '../../../../../shared/ui/empty-state/empty-state';
 import { FormField } from '../../../../../shared/ui/form-field/form-field';
+import { avatarTone, initials } from '../../../../../shared/ui/avatar/avatar';
 import { Toasts } from '../../../../../shared/ui/toasts/toasts';
 import { AdminPageHeader } from '../../../../admin-page-header/admin-page-header';
 import { StudentPicker } from '../../components/student-picker/student-picker';
@@ -20,10 +30,8 @@ import {
   GroupNotFoundError,
   GroupOptions,
   PersonRef,
-  avatarTone,
   byName,
-  groupLimits,
-  initials
+  groupLimits
 } from '../../data/groups.models';
 import { GroupsService } from '../../data/groups.service';
 
@@ -40,7 +48,7 @@ type LoadState = 'loading' | 'ready' | 'notFound' | 'failed';
 /**
  * Creates a group at `groups/new`, or edits one at `groups/:id/edit`, members included. A full page
  * rather than a modal, because the form holds its own list (01-design-system.md, B10). Membership
- * is changed only here, and saved with the group (09-groups.md).
+ * is changed here and in the student form (D4), and saved with the group (09-groups.md).
  */
 @Component({
   selector: 'app-group-form-page',
@@ -57,13 +65,22 @@ export class GroupFormPage implements UnsavedChanges {
   private readonly dialogs = inject(ConfirmDialog);
   private readonly toasts = inject(Toasts);
 
-  private readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id');
+  /**
+   * Follows the URL. The router reuses this component when only the id changes, so a snapshot
+   * would keep editing the previous group. `new` and `:id/edit` are separate routes, so `editing`
+   * never changes.
+   */
+  private readonly id = toSignal(
+    inject(ActivatedRoute).paramMap.pipe(map((params) => params.get('id'))),
+    { requireSync: true }
+  );
+  private requestId = 0;
 
   protected readonly ids = fieldIds;
   protected readonly limits = groupLimits;
   protected readonly initials = initials;
   protected readonly avatarTone = avatarTone;
-  protected readonly editing = this.id !== null;
+  protected readonly editing = this.id() !== null;
   protected readonly loadState = signal<LoadState>('loading');
   protected readonly options = signal<GroupOptions | null>(null);
   protected readonly saving = signal(false);
@@ -71,7 +88,10 @@ export class GroupFormPage implements UnsavedChanges {
   private saved = false;
 
   /** Where Cancel goes: the group's page when editing, the list when creating. */
-  protected readonly backLink = this.id ? ['/groups', this.id] : ['/groups'];
+  protected readonly backLink = computed(() => {
+    const id = this.id();
+    return id ? ['/groups', id] : ['/groups'];
+  });
 
   protected readonly form = new FormGroup({
     name: new FormControl('', {
@@ -108,7 +128,15 @@ export class GroupFormPage implements UnsavedChanges {
   });
 
   constructor() {
-    void this.load();
+    // Runs once for a new group, and again whenever the edited group's id changes.
+    effect(() => {
+      const id = this.id();
+      untracked(() => {
+        this.saved = false;
+        this.failed.set(false);
+        void this.load(id);
+      });
+    });
   }
 
   canLeave(): boolean | Promise<boolean> {
@@ -122,13 +150,18 @@ export class GroupFormPage implements UnsavedChanges {
   }
 
   /** The level and teacher options, and the group when editing; any failure shows the error state. */
-  protected async load(): Promise<void> {
+  protected async load(id = this.id()): Promise<void> {
+    const request = ++this.requestId;
     this.loadState.set('loading');
     try {
       const [options, group] = await Promise.all([
         this.groups.options(),
-        this.id ? this.groups.get(this.id) : Promise.resolve(null)
+        id ? this.groups.get(id) : Promise.resolve(null)
       ]);
+      // A reply for an id the page has since left is dropped.
+      if (request !== this.requestId) {
+        return;
+      }
       this.options.set(options);
       if (group) {
         this.form.reset({
@@ -141,7 +174,9 @@ export class GroupFormPage implements UnsavedChanges {
       }
       this.loadState.set('ready');
     } catch (error) {
-      this.loadState.set(error instanceof GroupNotFoundError ? 'notFound' : 'failed');
+      if (request === this.requestId) {
+        this.loadState.set(error instanceof GroupNotFoundError ? 'notFound' : 'failed');
+      }
     }
   }
 
@@ -188,8 +223,9 @@ export class GroupFormPage implements UnsavedChanges {
     this.form.disable();
     const { students, ...fields } = this.form.getRawValue();
     const changes = { ...fields, studentIds: students.map((student) => student.id) };
+    const id = this.id();
     try {
-      const saved = this.id ? await this.groups.update(this.id, changes) : await this.groups.create(changes);
+      const saved = id ? await this.groups.update(id, changes) : await this.groups.create(changes);
       this.saved = true;
       await this.router.navigate(['/groups', saved.id]);
       this.toasts.success(this.editing ? 'groups.edit.success' : 'groups.create.success', { name: saved.name });

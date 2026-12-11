@@ -4,10 +4,10 @@ import { TableModule } from 'primeng/table';
 
 import { formatDate, formatNumber } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
+import { initials } from '../../../../../shared/ui/avatar/avatar';
 import {
   Score,
   TeacherRating,
-  initials,
   maxScore,
   scoreTone
 } from '../../data/teacher-ratings.models';

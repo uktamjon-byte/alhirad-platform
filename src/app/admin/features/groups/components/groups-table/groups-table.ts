@@ -6,7 +6,8 @@ import { TableModule } from 'primeng/table';
 
 import { formatDate, formatDateTime, formatNumber, pluralKey } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
-import { GroupListItem, GroupSort, initials } from '../../data/groups.models';
+import { initials } from '../../../../../shared/ui/avatar/avatar';
+import { GroupListItem, GroupSort } from '../../data/groups.models';
 import { GroupActions } from '../group-actions/group-actions';
 
 type SortField = 'name' | 'level' | 'studentCount' | 'updatedAt';

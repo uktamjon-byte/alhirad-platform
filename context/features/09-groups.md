@@ -62,7 +62,7 @@ Replaces the placeholder. Mirrors `/themes`; only the differences are listed.
   2. **About** (`col-lg-4`, natural height): the description with its line breaks kept, or muted "No description", and the updated date in the card footer.
   3. **Students** (`col-lg-8`):
      - The heading, with the count in a soft pill. Screen readers hear the full "12 students".
-     - The members sorted by name, as bordered chips in as many columns as fit. Each is an initials avatar and the name as text, with no link until student profiles exist.
+     - The members sorted by name, as bordered chips in as many columns as fit. Each is an initials avatar and the name as a link to the student's profile (since 2026-12-09, D4 in [11-students.md](./11-students.md)). The two mocks are separate, so a student deleted on the Students page still shows here until a backend exists, and its link opens "Student not found".
      - Each student's avatar keeps one soft tone: primary, success, info, or warning, never danger. The edit form uses the same tones.
      - No toolbar, paging, or URL state.
 - **No members:** `ti-users`, "No students in this group", and an **Add students** action that goes to the edit page.
@@ -75,7 +75,7 @@ Full pages, because the form **contains its own list** of members ([B10](./01-de
 - **Body:** a centered `col-xl-8` column with two cards:
   1. **Details:** Name; Level and Teacher side by side (`col-md-6`, `form-select`, starting at "Choose a level" and "Choose a teacher"); Description (3-row textarea).
   2. **Students** (with the count in the heading): an **Add students** button (`btn-label-primary`, `ti-plus`), then the selected students sorted by name, each with a `ti-x` icon button labelled "Remove *Name*". Removing here takes effect only on Save, so it asks no confirmation. With no students: muted "No students added yet". A group may be saved with no students.
-- **Membership is managed only here** (approved default). The view page is read-only, so there is one place and one Save for every change, with the existing discard protection.
+- **Membership is managed here and in the student form** ([11-students.md](./11-students.md), user decision 2026-12-09, which replaced "only here"). The view page stays read-only, and each form has one Save, with the existing discard protection.
 - **Validation, saving, and leaving:** B6 and B3, as in Themes. A duplicate name is shown on the Name field: "A group with this name already exists". A dirty form, including a changed member list, asks "Discard changes?" on Cancel, the breadcrumb, Back, and any other navigation. On success: go to the group's page and toast "Group “*name*” created" or "… saved".
 - **Edit loading:** B7 inside the page body; an unknown id shows the error state with a link back to Groups. If the level or teacher options fail to load, the form shows the error state with **Try again**.
 
@@ -137,7 +137,7 @@ There is no permission pattern in code yet ([architecture.md](../architecture.md
 - Links to lessons and attendance.
 - Moving students between groups in one action, bulk actions, and import.
 - Membership history, and dates a student joined or left.
-- A "Groups" section on student, teacher, or level pages, and blocking a level or teacher delete while groups use it.
+- A "Groups" section on teacher or level pages (the student profile has one, [11-students.md](./11-students.md)), and blocking a level or teacher delete while groups use it.
 - A teacher's own view of their groups, and permission-based hiding of actions.
 
 ## Acceptance criteria

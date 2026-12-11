@@ -1,15 +1,18 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { map } from 'rxjs';
 
 import { formatDate, formatDateTime, formatNumber, pluralKey } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
 import { ConfirmDialog } from '../../../../../shared/ui/confirm-dialog/confirm-dialog';
 import { EmptyState } from '../../../../../shared/ui/empty-state/empty-state';
+import { avatarTone, initials } from '../../../../../shared/ui/avatar/avatar';
 import { Toasts } from '../../../../../shared/ui/toasts/toasts';
 import { AdminPageHeader } from '../../../../admin-page-header/admin-page-header';
 import { confirmGroupDelete } from '../../data/confirm-group-delete';
-import { Group, GroupNotFoundError, avatarTone, initials } from '../../data/groups.models';
+import { Group, GroupNotFoundError } from '../../data/groups.models';
 import { GroupsService } from '../../data/groups.service';
 
 type LoadState = 'loading' | 'ready' | 'notFound' | 'failed';
@@ -32,7 +35,15 @@ export class GroupViewPage {
   private readonly dialogs = inject(ConfirmDialog);
   private readonly toasts = inject(Toasts);
 
-  protected readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id')!;
+  /**
+   * Follows the URL. The router reuses this component when only the id changes, so a snapshot
+   * would keep showing the previous group.
+   */
+  private readonly id = toSignal(
+    inject(ActivatedRoute).paramMap.pipe(map((params) => params.get('id')!)),
+    { requireSync: true }
+  );
+  private requestId = 0;
   protected readonly initials = initials;
   protected readonly avatarTone = avatarTone;
   protected readonly loadState = signal<LoadState>('loading');
@@ -73,16 +84,27 @@ export class GroupViewPage {
   });
 
   constructor() {
-    void this.load();
+    effect(() => {
+      const id = this.id();
+      untracked(() => void this.load(id));
+    });
   }
 
-  protected async load(): Promise<void> {
+  protected async load(id = this.id()): Promise<void> {
+    const request = ++this.requestId;
     this.loadState.set('loading');
+    this.group.set(null);
     try {
-      this.group.set(await this.groups.get(this.id));
-      this.loadState.set('ready');
+      const group = await this.groups.get(id);
+      // A reply for an id the page has since left is dropped.
+      if (request === this.requestId) {
+        this.group.set(group);
+        this.loadState.set('ready');
+      }
     } catch (error) {
-      this.loadState.set(error instanceof GroupNotFoundError ? 'notFound' : 'failed');
+      if (request === this.requestId) {
+        this.loadState.set(error instanceof GroupNotFoundError ? 'notFound' : 'failed');
+      }
     }
   }
 

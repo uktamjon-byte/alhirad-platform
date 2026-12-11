@@ -8,7 +8,8 @@ import { formatNumber, pluralKey } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
 import { ConfirmDialog } from '../../../../../shared/ui/confirm-dialog/confirm-dialog';
 import { EmptyState } from '../../../../../shared/ui/empty-state/empty-state';
-import { PersonRef, StudentSearchResult, byName, initials } from '../../data/groups.models';
+import { initials } from '../../../../../shared/ui/avatar/avatar';
+import { PersonRef, StudentSearchResult, byName } from '../../data/groups.models';
 import { GroupsService } from '../../data/groups.service';
 
 const searchDebounceMs = 300;

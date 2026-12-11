@@ -1,0 +1,35 @@
+// No fixed widths and no forced single lines: names and emails wrap, so the columns shown at each
+// width fit the card and the table never scrolls sideways (B8). Which columns show is set in the
+// template.
+
+.student-cell {
+  min-inline-size: 10rem;
+}
+
+// Lets long names and emails wrap inside the flex row.
+.min-w-0 {
+  min-inline-size: 0;
+}
+
+.student-name {
+  overflow-wrap: anywhere;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
+
+.student-email {
+  overflow-wrap: anywhere;
+}
+
+// What the hidden columns would show, under the name: the level badges and the group count.
+.student-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-block-start: 0.25rem;
+}

@@ -1,0 +1,50 @@
+<p-iconfield class="students-search">
+  <p-inputicon class="ti ti-search" />
+  <input
+    pInputText
+    id="students-search"
+    type="search"
+    class="w-100"
+    autocomplete="off"
+    [attr.aria-label]="'students.toolbar.search' | transloco"
+    [placeholder]="'students.toolbar.searchPlaceholder' | transloco"
+    [value]="searchText()"
+    (input)="onSearchInput($any($event.target).value)"
+  />
+</p-iconfield>
+
+<p-select
+  inputId="students-group"
+  [options]="groupOptions()"
+  optionLabel="label"
+  optionValue="value"
+  [ngModel]="group()"
+  [showClear]="true"
+  [placeholder]="'students.toolbar.allGroups' | transloco"
+  [ariaLabel]="'students.toolbar.group' | transloco"
+  (onChange)="groupChange.emit($event.value ?? null)"
+/>
+
+<p-select
+  inputId="students-level"
+  [options]="levelOptions()"
+  optionLabel="label"
+  optionValue="value"
+  [ngModel]="level()"
+  [showClear]="true"
+  [placeholder]="'students.toolbar.allLevels' | transloco"
+  [ariaLabel]="'students.toolbar.level' | transloco"
+  (onChange)="levelChange.emit($event.value ?? null)"
+/>
+
+<p-select
+  inputId="students-teacher"
+  [options]="teacherOptions()"
+  optionLabel="label"
+  optionValue="value"
+  [ngModel]="teacher()"
+  [showClear]="true"
+  [placeholder]="'students.toolbar.allTeachers' | transloco"
+  [ariaLabel]="'students.toolbar.teacher' | transloco"
+  (onChange)="teacherChange.emit($event.value ?? null)"
+/>

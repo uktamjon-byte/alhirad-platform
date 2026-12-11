@@ -123,16 +123,6 @@ export function scoreTone(score: Score): string {
   return score === 3 ? 'bg-label-warning' : 'bg-label-danger';
 }
 
-/** "Aziza Karimova" → "AK", for the avatar. */
-export function initials(name: string): string {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0].toLocaleUpperCase())
-    .join('');
-}
-
 /** Thrown by TeacherRatingsService for an unknown teacher id. */
 export class TeacherNotFoundError extends Error {
   constructor() {

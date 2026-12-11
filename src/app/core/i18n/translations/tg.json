@@ -543,6 +543,126 @@
       "resultCountOther": "{{count}} донишҷӯ ёфт шуд"
     }
   },
+  "students": {
+    "columns": {
+      "student": "Донишҷӯ",
+      "levels": "Сатҳҳо",
+      "groups": "Гурӯҳҳо",
+      "teachers": "Муаллимон",
+      "added": "Илова шуд",
+      "actions": "Амалҳо"
+    },
+    "fields": {
+      "name": "Ном",
+      "groups": "Гурӯҳҳо",
+      "levels": "Сатҳҳо",
+      "teachers": "Муаллимон",
+      "teacher": "Муаллим",
+      "email": "Почтаи электронӣ"
+    },
+    "toolbar": {
+      "search": "Ҷустуҷӯи донишҷӯён",
+      "searchPlaceholder": "Ҷустуҷӯ аз рӯи ном ё почта",
+      "group": "Гурӯҳ",
+      "allGroups": "Ҳамаи гурӯҳҳо",
+      "noGroup": "Бе гурӯҳ",
+      "level": "Сатҳ",
+      "allLevels": "Ҳамаи сатҳҳо",
+      "teacher": "Муаллим",
+      "allTeachers": "Ҳамаи муаллимон"
+    },
+    "actions": {
+      "delete": "Нест кардан",
+      "deleteFor": "Нест кардани {{name}}",
+      "edit": "Таҳрир",
+      "editFor": "Таҳрири {{name}}"
+    },
+    "crumbs": {
+      "student": "Донишҷӯ",
+      "add": "Илова",
+      "edit": "Таҳрир"
+    },
+    "table": {
+      "noGroup": "Дар гурӯҳ нест",
+      "moreTeachers": "+{{count}}"
+    },
+    "view": {
+      "summary": "Хулосаи донишҷӯ",
+      "details": "Маълумот",
+      "groups": "Гурӯҳҳо",
+      "noEmail": "Почта нест",
+      "noLevels": "Сатҳ нест",
+      "added": "Илова шуд {{date}}",
+      "updated": "Тағйир дода шуд {{date}}",
+      "groupCountOne": "{{count}} гурӯҳ",
+      "groupCountFew": "{{count}} гурӯҳ",
+      "groupCountMany": "{{count}} гурӯҳ",
+      "groupCountOther": "{{count}} гурӯҳ",
+      "noGroupsTitle": "Дар ягон гурӯҳ нест",
+      "noGroupsMessage": "Гурӯҳҳое, ки донишҷӯ ба онҳо дохил мешавад, дар ин ҷо пайдо мешаванд."
+    },
+    "delete": {
+      "title": "«{{name}}» нест карда шавад?",
+      "message": "Донишҷӯ пурра нест карда мешавад.",
+      "messageWithGroupsOne": "Донишҷӯ пурра нест карда мешавад ва аз {{count}} гурӯҳ хориҷ мегардад.",
+      "messageWithGroupsFew": "Донишҷӯ пурра нест карда мешавад ва аз {{count}} гурӯҳ хориҷ мегардад.",
+      "messageWithGroupsMany": "Донишҷӯ пурра нест карда мешавад ва аз {{count}} гурӯҳ хориҷ мегардад.",
+      "messageWithGroupsOther": "Донишҷӯ пурра нест карда мешавад ва аз {{count}} гурӯҳ хориҷ мегардад.",
+      "success": "Донишҷӯ «{{name}}» нест карда шуд"
+    },
+    "states": {
+      "emptyTitle": "Ҳоло донишҷӯён нестанд",
+      "emptyMessage": "Донишҷӯёне, ки илова мекунед, дар ин ҷо пайдо мешаванд.",
+      "noResultsTitle": "Донишҷӯе ба филтрҳои шумо мувофиқ нест",
+      "noResultsMessage": "Ном, почта, гурӯҳ, сатҳ ё муаллими дигарро санҷед.",
+      "errorTitle": "Донишҷӯён бор карда нашуданд",
+      "errorMessage": "Пайвастро санҷед ва дубора кӯшиш кунед.",
+      "loadErrorTitle": "Донишҷӯ бор карда нашуд",
+      "notFoundTitle": "Донишҷӯ ёфт нашуд",
+      "notFoundMessage": "Шояд он нест карда шудааст ё пайванд нодуруст аст.",
+      "formErrorTitle": "Шакл бор карда нашуд"
+    },
+    "backToList": "Бозгашт ба донишҷӯён",
+    "resultCountOne": "{{count}} донишҷӯ",
+    "resultCountFew": "{{count}} донишҷӯ",
+    "resultCountMany": "{{count}} донишҷӯ",
+    "resultCountOther": "{{count}} донишҷӯ",
+    "form": {
+      "editTitle": "Таҳрири донишҷӯ",
+      "create": "Илова кардан",
+      "emailHelp": "Ихтиёрӣ. Ҳар донишҷӯ бояд почтаи алоҳида дошта бошад.",
+      "addGroups": "Илова ба гурӯҳҳо",
+      "noGroups": "Ҳоло дар ягон гурӯҳ нест.",
+      "removeGroup": "Хориҷ кардан аз «{{name}}»"
+    },
+    "errors": {
+      "emailTaken": "Донишҷӯ бо ин почта аллакай вуҷуд дорад"
+    },
+    "create": {
+      "success": "Донишҷӯ «{{name}}» илова шуд"
+    },
+    "edit": {
+      "success": "Донишҷӯ «{{name}}» нигоҳ дошта шуд"
+    },
+    "picker": {
+      "title": "Илова ба гурӯҳҳо",
+      "search": "Ҷустуҷӯи гурӯҳҳо",
+      "searchPlaceholder": "Ҷустуҷӯ аз рӯи номи гурӯҳ",
+      "add": "Илова кардан",
+      "limited": "{{shown}} аз {{total}} нишон дода шуд. Ҷустуҷӯро дақиқ кунед.",
+      "errorTitle": "Гурӯҳҳо бор карда нашуданд",
+      "noResultsTitle": "Гурӯҳи мувофиқ нест",
+      "noResultsMessage": "Номи дигарро санҷед. Гурӯҳҳое, ки донишҷӯ аллакай дар онҳост, нишон дода намешаванд.",
+      "selectedOne": "{{count}} интихоб шуд",
+      "selectedFew": "{{count}} интихоб шуд",
+      "selectedMany": "{{count}} интихоб шуд",
+      "selectedOther": "{{count}} интихоб шуд",
+      "resultCountOne": "{{count}} гурӯҳ ёфт шуд",
+      "resultCountFew": "{{count}} гурӯҳ ёфт шуд",
+      "resultCountMany": "{{count}} гурӯҳ ёфт шуд",
+      "resultCountOther": "{{count}} гурӯҳ ёфт шуд"
+    }
+  },
   "aiDashboard": {
     "states": {
       "loadErrorTitle": "Танзимоти зеҳни сунъӣ бор карда нашуданд",

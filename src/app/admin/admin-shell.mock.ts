@@ -27,7 +27,6 @@ export const mockUser: ShellUser = {
 export const mockPageActions: Readonly<Record<string, readonly PageAction[]>> = {
   'users/agents': [{ label: 'admin.actions.addUser', icon: 'ti-plus', kind: 'primary' }],
   'users/teachers': [{ label: 'admin.actions.addTeacher', icon: 'ti-plus', kind: 'primary' }],
-  'users/students': [{ label: 'admin.actions.addStudent', icon: 'ti-plus', kind: 'primary' }],
   tasks: [
     { label: 'admin.actions.generateWithAi', icon: 'ti-sparkles', kind: 'secondary' },
     { label: 'admin.actions.createTask', icon: 'ti-plus', kind: 'primary' }

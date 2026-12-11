@@ -222,6 +222,65 @@
     - All four languages, light and dark, at 320, 768, 1280, and 1600px with no overflow and no raw keys. No console errors.
   - The new Russian, Tajik, and Uzbek text needs a native speaker's check.
   - **Next:** the per-generation Model select arrives with Themes slice 2 and Tasks. The defaults then move to a service those forms can reach.
+- **Students** (2026-12-09): wrote [11-students.md](./features/11-students.md) on branch `admin-studends`. The user accepted every recommendation (D1–D6) and both slices the same day. The decisions are recorded in `product-overview.md` §B.3 and §B.6:
+  - A student has a required name and an optional, unique email.
+  - Delete is permanent, with no status.
+  - Teachers and levels come only through groups.
+  - Membership can be edited from both the group and the student forms.
+  - The Students mock reads Groups' seed function.
+  - Deleting a student removes only their memberships.
+  - **Slice 1 is done** (2026-12-09):
+    - `/users/students` lists students with search on name and email, and group (with "Not in a group"), level, and teacher filters. Group, Groups, and Added sort from the column headers. It has a paginator and URL state, and columns appear by breakpoint (B8).
+    - `users/students/:id` is the read-only profile: summary tiles, details, and the student's groups linking to their group pages.
+    - Delete works from the row and the profile. Its message gives the group count, with plurals.
+    - `StudentsService` is an in-memory mock built from Groups' `createMockData()`: 60 students, 4 in no group, and every sixth without an email.
+    - Add student, Edit, and the empty state's action come with slice 2. `admin.actions.addStudent` was removed until then, as Groups did; its translations are recorded in the spec.
+  - **Changes outside the feature:**
+    - `initials()` and `avatarTone()` moved to `shared/ui/avatar/avatar.ts`, and Groups and Teacher Ratings import them from there.
+    - Group page members now link to the student profile (D4), and 09-groups.md was updated to match.
+  - **Bundle:** initial 505.87 kB (+0.01 kB). `students-routes` is a lazy 31.75 kB. No new dependencies, icons, or PrimeNG token modules.
+  - **Checked** in headless Chrome against the production build, 59/59:
+    - Header sort by mouse and keyboard with `aria-sort`, and sort surviving a reload.
+    - Search on name and on email, and the live count.
+    - Every filter, from the URL and by click, an unknown id, and Clear filters.
+    - The error state, paging with Back, and an out-of-range page.
+    - The profile matching the list, group links, and members on the group page linking back.
+    - The no-groups and no-email states, and an unknown id.
+    - Delete from a row (focus on the card) and from the profile, and Russian plurals.
+    - The empty state after deleting all 60.
+    - 168 layout cases with zero document or table overflow and no raw keys: four languages, light and dark, seven widths from 320 to 1920px, and the list plus two profiles.
+    - No console errors. Groups and Teacher Ratings still render their avatars after the move.
+  - **Known limit:** in Russian at 375px, the profile's four-level breadcrumb (Dashboard › Users › Students › Student) truncates every crumb. This is the shell's existing truncation, and the page title shows the name.
+  - The new Russian, Tajik, and Uzbek text needs a native speaker's check.
+  - **Slice 2 is done** (2026-12-09):
+    - `users/students/new` and `users/students/:id/edit` are full-page forms with two cards:
+      - **Details:** Name (required) and Email (optional, unique).
+      - **Groups:** **Add to groups** and the chosen groups, each with its level and teacher. Remove takes effect on Save.
+    - A duplicate email (ignoring case) shows its error on the Email field. A cleared email saves as "No email".
+    - **Group picker:** a modal with name search, up to 20 results, and the "Showing 20 of *N*" line. Ticked groups stay ticked across searches, and groups already in the form are left out. `Esc` or Cancel with a selection asks "Discard changes?".
+    - **Entry points:** Add student is in the header and the empty state, Edit is on each row and on the profile, and the profile's "Not in any group" state offers **Add to groups**. `admin.actions.addStudent` is back in all four languages.
+    - `StudentsService` gained `create`, `update`, and `searchGroups`. Saving sets the student's memberships in the Students mock only (D5). A rejected email doesn't use up an id.
+  - **Bundle:** initial unchanged at 505.87 kB. `students-routes` is 51.08 kB (12.09 kB transferred), up from 31.75 kB, mostly `@angular/forms`. No new dependencies, icons, or PrimeNG token modules.
+  - **Checked** in headless Chrome against the production build, 58 slice 2 checks, plus the 59 slice 1 checks again:
+    - Required name and invalid email errors with focus on the first invalid field, a duplicate email in another case, and the busy state.
+    - Create with groups and without email or groups. Saving goes to the profile with a toast, and the list and group filter reflect it.
+    - The picker: search, selections kept across searches, groups already added left out, `Esc` asking only with a selection, Keep editing, and its error and no-results states.
+    - Edit: prefilled, keeping its own email, changing the name, removing a group with focus moving on, adding a group, and the levels following. Clearing the email saves.
+    - "Discard changes?" on Cancel and Back after a group-only change; Keep editing and Discard; a clean form leaving without asking.
+    - Row Edit, an unknown id, and Groups still asking after the shared guard.
+    - The form and the open picker in all four languages, light and dark, at 320, 768, and 1280px, with no overflow and no raw keys. Russian plurals, and no console errors.
+    - Screenshots of the form and the picker at 1440px (light and dark) and 375px (Russian).
+  - **Not checked:** the picker's "Showing 20 of *N*" line, because the mock has only 14 groups.
+  - **Stale-id fix** (2026-12-11, approved by the user): the theme, group, and student view pages and their three forms read their id once, so moving straight from one item to another of the same kind kept showing the first. No link in the app does this today; a script's in-app navigation found it.
+    - All six pages now take the id as a signal from `paramMap`, reload when it changes, and ignore replies to an older request. The form's Back and Cancel links follow the current id.
+    - **Bundle:** initial unchanged at 505.87 kB. `students-routes` 51.46 kB, `groups-routes` 47.34 kB, `themes-routes` 36.23 kB.
+    - **Checked** in headless Chrome with 37 checks across Themes, Groups, and Students:
+      - view → view, view → unknown id → view, and Back between two items;
+      - edit → edit, with Cancel following the new id;
+      - a dirty edit → edit asking "Discard changes?" and then loading the other item clean;
+      - saving after the switch updating only the item shown.
+    - The slice 1 (59) and slice 2 (58) suites pass again. Two slice 2 checks were timing races in the script, not app bugs; they now wait for loading to finish.
+  - The new Russian, Tajik, and Uzbek text needs a native speaker's check.
 - **Next:** review the Library and Levels, confirm the Levels data model, then commit. The open questions in [05-library.md](./features/05-library.md#dependencies) still have interim answers.
 
 The design-system Part B changes are approved. Everything is uncommitted.
@@ -310,6 +369,14 @@ New, from the AI Dashboard spec ([10-ai-dashboard.md → Dependencies](./feature
 | Whether generators may pick any model, or only some | The Model select in generation forms | Any of the four |
 | Usage and token statistics (§B.11): here later, separate, or dropped | Scope | Out of scope |
 | The backend contract, including where the model list comes from | `AiDashboardService` is the only integration point | In-memory mock |
+
+New, from the Students spec ([11-students.md → Dependencies](./features/11-students.md#dependencies)). D1–D6 were decided on 2026-12-09. Still open:
+
+| Question | Why it matters | Interim |
+|---|---|---|
+| Roles, a teacher-only view, field-level edit rights, and permission keys for students | Action visibility | Mock user sees everything |
+| What happens to a deleted student's ratings and attendance (backend) | Delete behavior | Always succeeds; memberships only |
+| The backend contract, and whether students share one `User` model | `StudentsService` is the only integration point | In-memory mock from Groups' seed |
 
 Shell assumptions to confirm:
 - Sidebar sections, order, labels, and route paths are as in the shell spec.

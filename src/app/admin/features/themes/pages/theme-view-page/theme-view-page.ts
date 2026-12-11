@@ -1,6 +1,8 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { map } from 'rxjs';
 
 import { formatDate, formatDateTime } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
@@ -33,7 +35,15 @@ export class ThemeViewPage {
   private readonly dialogs = inject(ConfirmDialog);
   private readonly toasts = inject(Toasts);
 
-  protected readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id')!;
+  /**
+   * Follows the URL. The router reuses this component when only the id changes, so a snapshot
+   * would keep showing the previous theme.
+   */
+  private readonly id = toSignal(
+    inject(ActivatedRoute).paramMap.pipe(map((params) => params.get('id')!)),
+    { requireSync: true }
+  );
+  private requestId = 0;
   protected readonly categoryLabels = categoryLabels;
   protected readonly loadState = signal<LoadState>('loading');
   protected readonly theme = signal<Theme | null>(null);
@@ -48,16 +58,27 @@ export class ThemeViewPage {
   });
 
   constructor() {
-    void this.load();
+    effect(() => {
+      const id = this.id();
+      untracked(() => void this.load(id));
+    });
   }
 
-  protected async load(): Promise<void> {
+  protected async load(id = this.id()): Promise<void> {
+    const request = ++this.requestId;
     this.loadState.set('loading');
+    this.theme.set(null);
     try {
-      this.theme.set(await this.themes.get(this.id));
-      this.loadState.set('ready');
+      const theme = await this.themes.get(id);
+      // A reply for an id the page has since left is dropped.
+      if (request === this.requestId) {
+        this.theme.set(theme);
+        this.loadState.set('ready');
+      }
     } catch (error) {
-      this.loadState.set(error instanceof ThemeNotFoundError ? 'notFound' : 'failed');
+      if (request === this.requestId) {
+        this.loadState.set(error instanceof ThemeNotFoundError ? 'notFound' : 'failed');
+      }
     }
   }
 

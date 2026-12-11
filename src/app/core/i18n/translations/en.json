@@ -543,6 +543,126 @@
       "resultCountOther": "{{count}} students found"
     }
   },
+  "students": {
+    "columns": {
+      "student": "Student",
+      "levels": "Levels",
+      "groups": "Groups",
+      "teachers": "Teachers",
+      "added": "Added",
+      "actions": "Actions"
+    },
+    "fields": {
+      "name": "Name",
+      "groups": "Groups",
+      "levels": "Levels",
+      "teachers": "Teachers",
+      "teacher": "Teacher",
+      "email": "Email"
+    },
+    "toolbar": {
+      "search": "Search students",
+      "searchPlaceholder": "Search by name or email",
+      "group": "Group",
+      "allGroups": "All groups",
+      "noGroup": "Not in a group",
+      "level": "Level",
+      "allLevels": "All levels",
+      "teacher": "Teacher",
+      "allTeachers": "All teachers"
+    },
+    "actions": {
+      "delete": "Delete",
+      "deleteFor": "Delete {{name}}",
+      "edit": "Edit",
+      "editFor": "Edit {{name}}"
+    },
+    "crumbs": {
+      "student": "Student",
+      "add": "Add",
+      "edit": "Edit"
+    },
+    "table": {
+      "noGroup": "Not in a group",
+      "moreTeachers": "+{{count}}"
+    },
+    "view": {
+      "summary": "Student summary",
+      "details": "Details",
+      "groups": "Groups",
+      "noEmail": "No email",
+      "noLevels": "No levels",
+      "added": "Added {{date}}",
+      "updated": "Updated {{date}}",
+      "groupCountOne": "{{count}} group",
+      "groupCountFew": "{{count}} groups",
+      "groupCountMany": "{{count}} groups",
+      "groupCountOther": "{{count}} groups",
+      "noGroupsTitle": "Not in any group",
+      "noGroupsMessage": "Groups this student joins will be listed here."
+    },
+    "delete": {
+      "title": "Delete “{{name}}”?",
+      "message": "The student will be removed permanently.",
+      "messageWithGroupsOne": "The student will be removed permanently, and taken out of {{count}} group.",
+      "messageWithGroupsFew": "The student will be removed permanently, and taken out of {{count}} groups.",
+      "messageWithGroupsMany": "The student will be removed permanently, and taken out of {{count}} groups.",
+      "messageWithGroupsOther": "The student will be removed permanently, and taken out of {{count}} groups.",
+      "success": "Student “{{name}}” deleted"
+    },
+    "states": {
+      "emptyTitle": "No students yet",
+      "emptyMessage": "Students you add will be listed here.",
+      "noResultsTitle": "No students match your filters",
+      "noResultsMessage": "Try a different name, email, group, level, or teacher.",
+      "errorTitle": "Couldn’t load students",
+      "errorMessage": "Check your connection and try again.",
+      "loadErrorTitle": "Couldn’t load the student",
+      "notFoundTitle": "Student not found",
+      "notFoundMessage": "The student may have been deleted, or the link may be wrong.",
+      "formErrorTitle": "Couldn’t load the form"
+    },
+    "backToList": "Back to students",
+    "resultCountOne": "{{count}} student",
+    "resultCountFew": "{{count}} students",
+    "resultCountMany": "{{count}} students",
+    "resultCountOther": "{{count}} students",
+    "form": {
+      "editTitle": "Edit student",
+      "create": "Add",
+      "emailHelp": "Optional. Each student needs a different email.",
+      "addGroups": "Add to groups",
+      "noGroups": "Not in any group yet.",
+      "removeGroup": "Remove from {{name}}"
+    },
+    "errors": {
+      "emailTaken": "A student with this email already exists"
+    },
+    "create": {
+      "success": "Student “{{name}}” added"
+    },
+    "edit": {
+      "success": "Student “{{name}}” saved"
+    },
+    "picker": {
+      "title": "Add to groups",
+      "search": "Search groups",
+      "searchPlaceholder": "Search by group name",
+      "add": "Add",
+      "limited": "Showing {{shown}} of {{total}}. Refine your search.",
+      "errorTitle": "Couldn’t load groups",
+      "noResultsTitle": "No groups match",
+      "noResultsMessage": "Try a different name. Groups the student is already in aren’t listed.",
+      "selectedOne": "{{count}} selected",
+      "selectedFew": "{{count}} selected",
+      "selectedMany": "{{count}} selected",
+      "selectedOther": "{{count}} selected",
+      "resultCountOne": "{{count}} group found",
+      "resultCountFew": "{{count}} groups found",
+      "resultCountMany": "{{count}} groups found",
+      "resultCountOther": "{{count}} groups found"
+    }
+  },
   "aiDashboard": {
     "states": {
       "loadErrorTitle": "Couldn’t load the AI settings",
