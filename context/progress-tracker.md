@@ -281,6 +281,53 @@
       - saving after the switch updating only the item shown.
     - The slice 1 (59) and slice 2 (58) suites pass again. Two slice 2 checks were timing races in the script, not app bugs; they now wait for loading to finish.
   - The new Russian, Tajik, and Uzbek text needs a native speaker's check.
+- **Teachers** (2026-12-11): wrote [12-teachers.md](./features/12-teachers.md) on branch `admin-teachers`. The user accepted every recommendation (D1–D8) and both slices the same day. The decisions are recorded in `product-overview.md` §B.3:
+  - A teacher has a required name and a required, unique email.
+  - Delete is permanent, with no status, and blocked while the teacher leads a group.
+  - Levels and students come only through groups. No specializations.
+  - Assigning a group in the teacher form moves it from its current teacher.
+  - The list and profile show the rating summary and link to Teacher Ratings.
+  - The mock reads Groups' and Teacher Ratings' seeds.
+  - **Slice 1 is done** (2026-12-11):
+    - `/users/teachers` lists teachers with search on name and email, a level filter, and an All / Without groups select button. Teacher, Groups, Students, Rating (unrated last both ways), and Added sort from the headers. It has a paginator and URL state, and columns appear by breakpoint (B8).
+    - `users/teachers/:id` is the read-only profile: four summary tiles (Groups, Students, Levels, Rating with **View feedback**), details, and the teacher's groups linking to their group pages. The tiles sit in one, two, or four columns, with the rules drawn by a 1px grid gap.
+    - Delete works from the row and the profile. A teacher who leads groups gets an alert through `ConfirmDialog.alert()` instead, with plurals, and the service refuses it too.
+    - `TeachersService` is an in-memory mock built from Groups' `createMockData()` and Teacher Ratings' `createMockData()`: 15 teachers, two with no groups and no ratings (Felix Turner, Nora Sullivan).
+    - Add teacher, Edit, and Assign groups come with slice 2. `admin.actions.addTeacher` and the `users/teachers` page action were removed until then, as Groups and Students did. The translations are in the spec.
+  - **Bundle:** initial unchanged at 505.87 kB. `teachers-routes` is a lazy 32.85 kB. No new dependencies, icons, or PrimeNG token modules.
+  - **Checked** in headless Chrome against the production build, 66/66:
+    - Header sort by mouse and keyboard with `aria-sort`, sort surviving a reload, and unrated teachers last in both Rating sorts.
+    - Search on name and on email, and the live count.
+    - Both filters from the URL and by click, an unknown level id, and Clear filters.
+    - The error state, paging with Back, and an out-of-range page.
+    - The profile matching the list, the rating matching Teacher Ratings, View feedback and the group links, the no-groups and no-ratings states, and an unknown id.
+    - The delete-blocked alert from a row and the profile, with nothing deleted; delete from a row (focus on the card) and from the profile.
+    - Russian plurals.
+    - 168 layout cases with zero document or table overflow and no raw keys: four languages, light and dark, seven widths from 320 to 1920px, the list plus two profiles.
+    - No console errors. Screenshots at 1440px (light and dark) and 375px (Russian).
+  - **Not checked:** the empty list state. Only the two teachers without groups can be deleted, so the mock can't reach it.
+  - The new Russian, Tajik, and Uzbek text needs a native speaker's check.
+  - **Slice 2 is done** (2026-12-11):
+    - `users/teachers/new` and `users/teachers/:id/edit` are full-page forms with two cards:
+      - **Details:** Name and Email, both required. A duplicate email (ignoring case) shows its error on the Email field.
+      - **Groups:** **Assign groups** and the teacher's groups, each with its level and student count. A group assigned in this form shows "Moves from *teacher*" and a **Don't assign** button. Groups the teacher already leads have no remove button, because a group can't be left without a teacher.
+    - **Save** asks "Reassign *N* groups?" (**Reassign and save**) when groups would move from other teachers. Cancel keeps the form.
+    - **Group picker:** a modal with name search, up to 20 results with each group's current teacher, and the "Showing 20 of *N*" line. Ticked groups stay ticked across searches, and groups already in the form are left out. `Esc` or Cancel with a selection asks "Discard changes?".
+    - **Entry points:** Add teacher in the header and the empty state, Edit on each row and on the profile, and **Assign groups** in the profile's no-groups state. `admin.actions.addTeacher` is back in all four languages.
+    - `TeachersService` gained `create`, `update`, and `searchGroups`. Saving moves the listed groups to the teacher and never takes a group away from them. A rejected email doesn't use up an id. Changes stay in the Teachers mock (D6).
+  - **Bundle:** initial unchanged at 505.87 kB. `teachers-routes` is 54.03 kB (12.73 kB transferred), up from 32.85 kB, mostly `@angular/forms`. No new dependencies, icons, or PrimeNG token modules.
+  - **Checked** in headless Chrome against the production build, 56 slice 2 checks, plus the 66 slice 1 checks again (four of them updated for the new Add teacher, Edit, and Assign groups buttons):
+    - Required errors with focus on Name, an invalid email, a duplicate email in another case, and the busy state.
+    - Create without groups: no reassign question, the profile, and a toast.
+    - The picker: every group with its teacher, search, selections kept across searches, groups already added left out, no results, the error state, `Esc` asking only with a selection, Keep editing, and Discard.
+    - Don't assign with focus moving on; the reassign question with its count and the teacher's name; Cancel keeping the form; saving; the profile and list reflecting the move (Amelia Hart down to one group).
+    - A held group with no remove button; a clean form leaving without asking; "Discard changes?" on Cancel and Back, and after a group-only change.
+    - An unknown id, the no-groups Assign groups action, and edit → edit loading the other teacher.
+    - Russian plurals in the picker and the reassign question.
+    - The form and the open picker in all four languages, light and dark, at 320, 768, and 1280px: 48 cases with no overflow and no raw keys. No console errors.
+    - Screenshots of the form and picker at 1440px (light and dark) and 375px (Russian).
+  - **Not checked:** the picker's "Showing 20 of *N*" line, because the mock has only 14 groups.
+  - The new Russian, Tajik, and Uzbek text needs a native speaker's check.
 - **Next:** review the Library and Levels, confirm the Levels data model, then commit. The open questions in [05-library.md](./features/05-library.md#dependencies) still have interim answers.
 
 The design-system Part B changes are approved. Everything is uncommitted.
@@ -377,6 +424,15 @@ New, from the Students spec ([11-students.md → Dependencies](./features/11-stu
 | Roles, a teacher-only view, field-level edit rights, and permission keys for students | Action visibility | Mock user sees everything |
 | What happens to a deleted student's ratings and attendance (backend) | Delete behavior | Always succeeds; memberships only |
 | The backend contract, and whether students share one `User` model | `StudentsService` is the only integration point | In-memory mock from Groups' seed |
+
+New, from the Teachers spec ([12-teachers.md → Dependencies](./features/12-teachers.md#dependencies)). D1–D8 were decided on 2026-12-11. Still open:
+
+| Question | Why it matters | Interim |
+|---|---|---|
+| Roles, field-level edit rights, and permission keys for teachers; ratings hidden from anyone who can't see Teacher Ratings | Action and column visibility | Mock user sees everything |
+| Whether creating a teacher sends an activation email (§A) | The create flow | Record only, no account |
+| What happens to a deleted teacher's ratings (backend) | Delete behavior | Not deleted on the frontend |
+| The backend contract, and whether teachers share one `User` model | `TeachersService` is the only integration point | In-memory mock from Groups' and Teacher Ratings' seeds |
 
 Shell assumptions to confirm:
 - Sidebar sections, order, labels, and route paths are as in the shell spec.

@@ -663,6 +663,146 @@
       "resultCountOther": "Найдено {{count}} группы"
     }
   },
+  "teachers": {
+    "columns": {
+      "teacher": "Преподаватель",
+      "levels": "Уровни",
+      "groups": "Группы",
+      "students": "Студенты",
+      "rating": "Оценка",
+      "added": "Добавлен",
+      "actions": "Действия"
+    },
+    "fields": {
+      "name": "Имя",
+      "groups": "Группы",
+      "students": "Студенты",
+      "levels": "Уровни",
+      "rating": "Оценка",
+      "email": "Эл. почта"
+    },
+    "toolbar": {
+      "search": "Поиск преподавателей",
+      "searchPlaceholder": "Поиск по имени или почте",
+      "level": "Уровень",
+      "allLevels": "Все уровни",
+      "groups": "Группы",
+      "allTeachers": "Все преподаватели",
+      "withoutGroups": "Без групп"
+    },
+    "actions": {
+      "delete": "Удалить",
+      "deleteFor": "Удалить {{name}}",
+      "edit": "Изменить",
+      "editFor": "Изменить {{name}}"
+    },
+    "crumbs": {
+      "teacher": "Преподаватель",
+      "add": "Добавление",
+      "edit": "Изменение"
+    },
+    "table": {
+      "noGroups": "Нет групп"
+    },
+    "outOf": "{{score}} / {{max}}",
+    "noRatings": "Оценок пока нет",
+    "view": {
+      "summary": "Сводка по преподавателю",
+      "details": "Сведения",
+      "groups": "Группы",
+      "noLevels": "Нет уровней",
+      "added": "Добавлен {{date}}",
+      "updated": "Изменён {{date}}",
+      "groupCountOne": "{{count}} группа",
+      "groupCountFew": "{{count}} группы",
+      "groupCountMany": "{{count}} групп",
+      "groupCountOther": "{{count}} группы",
+      "studentCountOne": "{{count}} студент",
+      "studentCountFew": "{{count}} студента",
+      "studentCountMany": "{{count}} студентов",
+      "studentCountOther": "{{count}} студента",
+      "basedOnOne": "На основе {{count}} оценки",
+      "basedOnFew": "На основе {{count}} оценок",
+      "basedOnMany": "На основе {{count}} оценок",
+      "basedOnOther": "На основе {{count}} оценки",
+      "viewFeedback": "Смотреть отзывы",
+      "noGroupsTitle": "Не ведёт ни одной группы",
+      "noGroupsMessage": "Здесь появятся группы, которые ведёт преподаватель."
+    },
+    "delete": {
+      "title": "Удалить «{{name}}»?",
+      "message": "Преподаватель будет удалён безвозвратно.",
+      "success": "Преподаватель «{{name}}» удалён",
+      "blockedTitle": "Нельзя удалить «{{name}}»",
+      "blockedMessageOne": "Преподаватель ведёт {{count}} группу. Сначала передайте её другому преподавателю.",
+      "blockedMessageFew": "Преподаватель ведёт {{count}} группы. Сначала передайте их другому преподавателю.",
+      "blockedMessageMany": "Преподаватель ведёт {{count}} групп. Сначала передайте их другому преподавателю.",
+      "blockedMessageOther": "Преподаватель ведёт {{count}} группы. Сначала передайте их другому преподавателю."
+    },
+    "states": {
+      "emptyTitle": "Преподавателей пока нет",
+      "emptyMessage": "Здесь появятся добавленные преподаватели.",
+      "noResultsTitle": "Нет преподавателей по вашим фильтрам",
+      "noResultsMessage": "Попробуйте другое имя, почту или уровень.",
+      "errorTitle": "Не удалось загрузить преподавателей",
+      "errorMessage": "Проверьте подключение и попробуйте снова.",
+      "loadErrorTitle": "Не удалось загрузить преподавателя",
+      "notFoundTitle": "Преподаватель не найден",
+      "notFoundMessage": "Возможно, он удалён или ссылка неверна.",
+      "formErrorTitle": "Не удалось загрузить форму"
+    },
+    "backToList": "Назад к преподавателям",
+    "resultCountOne": "{{count}} преподаватель",
+    "resultCountFew": "{{count}} преподавателя",
+    "resultCountMany": "{{count}} преподавателей",
+    "resultCountOther": "{{count}} преподавателя",
+    "form": {
+      "editTitle": "Изменить преподавателя",
+      "create": "Добавить",
+      "emailHelp": "У каждого преподавателя должна быть своя почта.",
+      "assignGroups": "Назначить группы",
+      "noGroups": "Группы пока не назначены.",
+      "movesFrom": "Переходит от: {{name}}",
+      "unassign": "Не назначать {{name}}",
+      "reassignTitleOne": "Передать {{count}} группу?",
+      "reassignTitleFew": "Передать {{count}} группы?",
+      "reassignTitleMany": "Передать {{count}} групп?",
+      "reassignTitleOther": "Передать {{count}} группы?",
+      "reassignMessageOne": "Группа перейдёт к преподавателю {{name}} от текущего преподавателя.",
+      "reassignMessageFew": "Группы перейдут к преподавателю {{name}} от текущих преподавателей.",
+      "reassignMessageMany": "Группы перейдут к преподавателю {{name}} от текущих преподавателей.",
+      "reassignMessageOther": "Группы перейдут к преподавателю {{name}} от текущих преподавателей.",
+      "reassignConfirm": "Передать и сохранить"
+    },
+    "errors": {
+      "emailTaken": "Преподаватель с такой почтой уже есть"
+    },
+    "create": {
+      "success": "Преподаватель «{{name}}» добавлен"
+    },
+    "edit": {
+      "success": "Преподаватель «{{name}}» сохранён"
+    },
+    "picker": {
+      "title": "Назначить группы",
+      "search": "Поиск групп",
+      "searchPlaceholder": "Поиск по названию группы",
+      "assign": "Назначить",
+      "currentTeacher": "Преподаватель: {{name}}",
+      "limited": "Показано {{shown}} из {{total}}. Уточните запрос.",
+      "errorTitle": "Не удалось загрузить группы",
+      "noResultsTitle": "Нет подходящих групп",
+      "noResultsMessage": "Попробуйте другое название. Группы, уже добавленные в форму, не показаны.",
+      "selectedOne": "Выбрана {{count}}",
+      "selectedFew": "Выбрано {{count}}",
+      "selectedMany": "Выбрано {{count}}",
+      "selectedOther": "Выбрано {{count}}",
+      "resultCountOne": "Найдена {{count}} группа",
+      "resultCountFew": "Найдено {{count}} группы",
+      "resultCountMany": "Найдено {{count}} групп",
+      "resultCountOther": "Найдено {{count}} группы"
+    }
+  },
   "aiDashboard": {
     "states": {
       "loadErrorTitle": "Не удалось загрузить настройки ИИ",

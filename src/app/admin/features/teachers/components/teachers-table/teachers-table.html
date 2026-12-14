@@ -1,0 +1,94 @@
+<!--
+  Columns appear as the width allows, so the table never scrolls sideways (B8). Below md, the
+  Teacher cell also carries the level badges and the group count.
+-->
+<p-table
+  [value]="rows()"
+  dataKey="id"
+  [rowTrackBy]="trackById"
+  [lazy]="true"
+  [lazyLoadOnInit]="false"
+  [rowHover]="true"
+  [sortField]="sortField()"
+  [sortOrder]="sortOrder()"
+  [scrollable]="true"
+  (onSort)="onSort($event)"
+>
+  <ng-template #header>
+    <tr>
+      <th pSortableColumn="name">
+        {{ 'teachers.columns.teacher' | transloco }} <p-sortIcon field="name" />
+      </th>
+      <th class="d-none d-md-table-cell">{{ 'teachers.columns.levels' | transloco }}</th>
+      <th pSortableColumn="groupCount" class="d-none d-md-table-cell text-end">
+        {{ 'teachers.columns.groups' | transloco }} <p-sortIcon field="groupCount" />
+      </th>
+      <th pSortableColumn="studentCount" class="d-none d-lg-table-cell text-end">
+        {{ 'teachers.columns.students' | transloco }} <p-sortIcon field="studentCount" />
+      </th>
+      <th pSortableColumn="averageScore" class="d-none d-xl-table-cell text-end">
+        {{ 'teachers.columns.rating' | transloco }} <p-sortIcon field="averageScore" />
+      </th>
+      <th pSortableColumn="createdAt" class="d-none d-xxl-table-cell">
+        {{ 'teachers.columns.added' | transloco }} <p-sortIcon field="createdAt" />
+      </th>
+      <th class="table-actions">
+        <span class="visually-hidden">{{ 'teachers.columns.actions' | transloco }}</span>
+      </th>
+    </tr>
+  </ng-template>
+
+  <ng-template #body let-teacher>
+    <tr>
+      <td class="teacher-cell">
+        <div class="d-flex align-items-center gap-3">
+          <span class="avatar avatar-sm flex-shrink-0" [class]="avatarTone(teacher.id)" aria-hidden="true">{{ initials(teacher.name) }}</span>
+          <div class="min-w-0">
+            <a class="teacher-name fw-medium text-body-emphasis" [routerLink]="['/users/teachers', teacher.id]">{{ teacher.name }}</a>
+            <div class="teacher-email small text-body-secondary">{{ teacher.email }}</div>
+            <div class="teacher-meta d-md-none small text-body-secondary">
+              @for (level of teacher.levels; track level.id) {
+                <span class="badge bg-label-primary" [attr.title]="level.name">{{ level.code }}</span>
+              }
+              @let groups = groupCount(teacher);
+              <span>{{ groups.key | transloco: { count: groups.count } }}</span>
+            </div>
+          </div>
+        </div>
+      </td>
+      <td class="d-none d-md-table-cell">
+        @if (teacher.levels.length) {
+          <div class="d-flex flex-wrap gap-1">
+            @for (level of teacher.levels; track level.id) {
+              <span class="badge bg-label-primary" [attr.title]="level.name">{{ level.code }}</span>
+            }
+          </div>
+        } @else {
+          <span class="text-body-secondary" aria-hidden="true">—</span>
+        }
+      </td>
+      <td class="d-none d-md-table-cell text-end text-tabular">
+        @if (teacher.groups.length) {
+          {{ number(teacher.groups.length) }}
+        } @else {
+          <span class="text-body-secondary" aria-hidden="true">—</span>
+          <span class="visually-hidden">{{ 'teachers.table.noGroups' | transloco }}</span>
+        }
+      </td>
+      <td class="d-none d-lg-table-cell text-end text-tabular">{{ number(teacher.studentCount) }}</td>
+      <td class="d-none d-xl-table-cell text-end text-nowrap text-tabular">
+        @if (teacher.rating.averageScore !== null) {
+          <i class="ti ti-star text-warning me-1" aria-hidden="true"></i>
+          {{ 'teachers.outOf' | transloco: average(teacher.rating.averageScore) }}
+        } @else {
+          <span class="text-body-secondary" aria-hidden="true">—</span>
+          <span class="visually-hidden">{{ 'teachers.noRatings' | transloco }}</span>
+        }
+      </td>
+      <td class="d-none d-xxl-table-cell text-nowrap" [attr.title]="dateTime(teacher)">{{ date(teacher) }}</td>
+      <td class="table-actions">
+        <app-teacher-actions [teacher]="teacher" (delete)="delete.emit(teacher)" />
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

@@ -43,6 +43,13 @@ const featureRoutes: Routes = [
       import('./features/students/students.routes').then((m) => m.studentsRoutes)
   },
   {
+    path: 'users/teachers',
+    title: 'admin.nav.teachers',
+    data: { breadcrumb: breadcrumbFor('admin.nav.teachers', 'admin.nav.users') },
+    loadChildren: () =>
+      import('./features/teachers/teachers.routes').then((m) => m.teachersRoutes)
+  },
+  {
     path: 'teacher-ratings',
     title: 'admin.nav.teacherRatings',
     data: { breadcrumb: breadcrumbFor('admin.nav.teacherRatings', 'admin.nav.insights') },

@@ -1,0 +1,27 @@
+@import '../../../../../../styles/tokens/sass-context';
+
+// The groups as bordered rows in two columns from md: name, level, and student count, plus the
+// current teacher and "Don't assign" for a group moving here.
+.teacher-form-groups {
+  display: grid;
+  gap: map-get($spacers, 2);
+
+  @include media-breakpoint-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.teacher-form-group {
+  display: flex;
+  align-items: center;
+  gap: map-get($spacers, 2);
+  padding: map-get($spacers, 2) map-get($spacers, 3);
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  overflow-wrap: anywhere;
+}
+
+// Lets long names wrap inside the flex row.
+.min-w-0 {
+  min-inline-size: 0;
+}

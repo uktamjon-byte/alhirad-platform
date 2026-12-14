@@ -1,0 +1,36 @@
+<p-iconfield class="teachers-search">
+  <p-inputicon class="ti ti-search" />
+  <input
+    pInputText
+    id="teachers-search"
+    type="search"
+    class="w-100"
+    autocomplete="off"
+    [attr.aria-label]="'teachers.toolbar.search' | transloco"
+    [placeholder]="'teachers.toolbar.searchPlaceholder' | transloco"
+    [value]="searchText()"
+    (input)="onSearchInput($any($event.target).value)"
+  />
+</p-iconfield>
+
+<p-select
+  inputId="teachers-level"
+  [options]="levelOptions()"
+  optionLabel="label"
+  optionValue="value"
+  [ngModel]="level()"
+  [showClear]="true"
+  [placeholder]="'teachers.toolbar.allLevels' | transloco"
+  [ariaLabel]="'teachers.toolbar.level' | transloco"
+  (onChange)="levelChange.emit($event.value ?? null)"
+/>
+
+<p-selectbutton
+  [options]="groupsOptions()"
+  optionLabel="label"
+  optionValue="value"
+  [allowEmpty]="false"
+  [ngModel]="groups()"
+  [attr.aria-label]="'teachers.toolbar.groups' | transloco"
+  (onChange)="groupsChange.emit($event.value)"
+/>

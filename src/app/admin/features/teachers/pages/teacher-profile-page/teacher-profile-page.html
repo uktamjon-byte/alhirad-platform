@@ -1,0 +1,166 @@
+<app-admin-page-header [title]="teacher()?.name ?? ('teachers.crumbs.teacher' | transloco)">
+  @if (teacher(); as current) {
+    <div class="d-flex flex-wrap align-items-start gap-2">
+      <button type="button" class="btn btn-label-danger" (click)="delete(current)">
+        <i class="ti ti-trash me-1" aria-hidden="true"></i>{{ 'teachers.actions.delete' | transloco }}
+      </button>
+      <a class="btn btn-primary" [routerLink]="['/users/teachers', current.id, 'edit']">
+        <i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ 'teachers.actions.edit' | transloco }}
+      </a>
+    </div>
+  }
+</app-admin-page-header>
+
+@switch (loadState()) {
+  @case ('loading') {
+    <div class="card">
+      <div class="d-flex justify-content-center py-5" aria-busy="true">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+        </div>
+      </div>
+    </div>
+  }
+  @case ('notFound') {
+    <app-empty-state
+      class="card"
+      icon="ti-users"
+      [title]="'teachers.states.notFoundTitle'"
+      [message]="'teachers.states.notFoundMessage'"
+    >
+      <a class="btn btn-label-secondary" routerLink="/users/teachers">{{ 'teachers.backToList' | transloco }}</a>
+    </app-empty-state>
+  }
+  @case ('failed') {
+    <app-empty-state
+      class="card"
+      variant="error"
+      [title]="'teachers.states.loadErrorTitle'"
+      [message]="'teachers.states.errorMessage'"
+    >
+      <button type="button" class="btn btn-label-secondary" (click)="load()">
+        <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ 'common.tryAgain' | transloco }}
+      </button>
+    </app-empty-state>
+  }
+  @default {
+    @if (teacher(); as current) {
+      <!-- Summary: groups, and the students and levels that come from them (D3), and the rating (D5). -->
+      <section class="card teacher-summary mb-4" [attr.aria-label]="'teachers.view.summary' | transloco">
+        <dl class="teacher-stats mb-0">
+          <div class="teacher-stat">
+            <span class="avatar bg-label-success" aria-hidden="true"><i class="ti ti-users-group"></i></span>
+            <div class="min-w-0">
+              <dt class="small text-body-secondary fw-normal">{{ 'teachers.fields.groups' | transloco }}</dt>
+              <dd class="h6 mb-0 text-tabular">{{ groupTotal() }}</dd>
+            </div>
+          </div>
+          <div class="teacher-stat">
+            <span class="avatar bg-label-info" aria-hidden="true"><i class="ti ti-users"></i></span>
+            <div class="min-w-0">
+              <dt class="small text-body-secondary fw-normal">{{ 'teachers.fields.students' | transloco }}</dt>
+              <dd class="h6 mb-0 text-tabular">{{ studentTotal() }}</dd>
+            </div>
+          </div>
+          <div class="teacher-stat">
+            <span class="avatar bg-label-primary" aria-hidden="true"><i class="ti ti-stairs-up"></i></span>
+            <div class="min-w-0">
+              <dt class="small text-body-secondary fw-normal">{{ 'teachers.fields.levels' | transloco }}</dt>
+              <dd class="d-flex flex-wrap align-items-center gap-1 mb-0">
+                @for (level of current.levels; track level.id) {
+                  <span class="badge bg-label-primary" [attr.title]="level.name">{{ level.code }}</span>
+                } @empty {
+                  <span class="h6 mb-0 text-body-secondary" aria-hidden="true">—</span>
+                  <span class="visually-hidden">{{ 'teachers.view.noLevels' | transloco }}</span>
+                }
+              </dd>
+            </div>
+          </div>
+          <div class="teacher-stat">
+            <span class="avatar bg-label-warning" aria-hidden="true"><i class="ti ti-star"></i></span>
+            <div class="min-w-0">
+              <dt class="small text-body-secondary fw-normal">{{ 'teachers.fields.rating' | transloco }}</dt>
+              @if (rating(); as score) {
+                <dd class="mb-0">
+                  <span class="h6 mb-0 text-tabular">{{ 'teachers.outOf' | transloco: score }}</span>
+                  <span class="d-block small text-body-secondary">{{ score.basedOn | transloco: { count: score.count } }}</span>
+                  <a class="small" [routerLink]="['/teacher-ratings', current.id]">{{ 'teachers.view.viewFeedback' | transloco }}</a>
+                </dd>
+              } @else {
+                <dd class="mb-0 text-body-secondary">{{ 'teachers.noRatings' | transloco }}</dd>
+              }
+            </div>
+          </div>
+        </dl>
+      </section>
+
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <section class="card" aria-labelledby="teacher-details-title">
+            <div class="card-body">
+              <h2 id="teacher-details-title" class="h5 mb-3">{{ 'teachers.view.details' | transloco }}</h2>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="avatar avatar-lg flex-shrink-0" [class]="avatarTone(current.id)" aria-hidden="true">{{ initials(current.name) }}</span>
+                <span class="h6 mb-0 min-w-0 teacher-text">{{ current.name }}</span>
+              </div>
+              <dl class="mb-0">
+                <dt class="small text-body-secondary fw-normal">{{ 'teachers.fields.email' | transloco }}</dt>
+                <dd class="mb-0 teacher-text">
+                  <a [href]="'mailto:' + current.email">{{ current.email }}</a>
+                </dd>
+              </dl>
+            </div>
+            @if (dates(); as when) {
+              <div class="card-footer bg-transparent small text-body-secondary">
+                <div [attr.title]="when.addedFull">{{ 'teachers.view.added' | transloco: { date: when.added } }}</div>
+                <div [attr.title]="when.updatedFull">{{ 'teachers.view.updated' | transloco: { date: when.updated } }}</div>
+              </div>
+            }
+          </section>
+        </div>
+
+        <div class="col-lg-8">
+          <section class="card" aria-labelledby="teacher-groups-title">
+            <div class="card-body pb-0 d-flex align-items-center gap-2">
+              <h2 id="teacher-groups-title" class="h5 mb-0">{{ 'teachers.view.groups' | transloco }}</h2>
+              <span class="badge rounded-pill bg-label-secondary text-tabular">
+                <span aria-hidden="true">{{ groupTotal() }}</span>
+                <span class="visually-hidden">{{ groupCount().key | transloco: { count: groupCount().count } }}</span>
+              </span>
+            </div>
+            @if (current.groups.length === 0) {
+              <app-empty-state
+                icon="ti-users-group"
+                [title]="'teachers.view.noGroupsTitle'"
+                [message]="'teachers.view.noGroupsMessage'"
+              >
+                <a class="btn btn-label-primary" [routerLink]="['/users/teachers', current.id, 'edit']">
+                  <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'teachers.form.assignGroups' | transloco }}
+                </a>
+              </app-empty-state>
+            } @else {
+              <div class="card-body">
+                <ul class="teacher-groups list-unstyled mb-0">
+                  @for (group of current.groups; track group.id) {
+                    <li class="teacher-group">
+                      <a class="teacher-group-name fw-medium text-body-emphasis" [routerLink]="['/groups', group.id]">{{ group.name }}</a>
+                      <div class="d-flex flex-wrap align-items-center gap-2 small">
+                        <span class="badge bg-label-primary">{{ group.level.code }}</span>
+                        <span class="text-body-secondary">{{ group.level.name }}</span>
+                      </div>
+                      @let students = studentCount(group);
+                      <div class="d-flex align-items-center gap-2 small text-body-secondary">
+                        <i class="ti ti-users" aria-hidden="true"></i>
+                        <span>{{ students.key | transloco: { count: students.count } }}</span>
+                      </div>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          </section>
+        </div>
+      </div>
+    }
+  }
+}

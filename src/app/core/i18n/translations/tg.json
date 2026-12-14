@@ -663,6 +663,146 @@
       "resultCountOther": "{{count}} гурӯҳ ёфт шуд"
     }
   },
+  "teachers": {
+    "columns": {
+      "teacher": "Муаллим",
+      "levels": "Сатҳҳо",
+      "groups": "Гурӯҳҳо",
+      "students": "Донишҷӯён",
+      "rating": "Баҳо",
+      "added": "Илова шуд",
+      "actions": "Амалҳо"
+    },
+    "fields": {
+      "name": "Ном",
+      "groups": "Гурӯҳҳо",
+      "students": "Донишҷӯён",
+      "levels": "Сатҳҳо",
+      "rating": "Баҳо",
+      "email": "Почтаи электронӣ"
+    },
+    "toolbar": {
+      "search": "Ҷустуҷӯи муаллимон",
+      "searchPlaceholder": "Ҷустуҷӯ аз рӯи ном ё почта",
+      "level": "Сатҳ",
+      "allLevels": "Ҳамаи сатҳҳо",
+      "groups": "Гурӯҳҳо",
+      "allTeachers": "Ҳамаи муаллимон",
+      "withoutGroups": "Бе гурӯҳ"
+    },
+    "actions": {
+      "delete": "Нест кардан",
+      "deleteFor": "Нест кардани {{name}}",
+      "edit": "Таҳрир",
+      "editFor": "Таҳрири {{name}}"
+    },
+    "crumbs": {
+      "teacher": "Муаллим",
+      "add": "Илова",
+      "edit": "Таҳрир"
+    },
+    "table": {
+      "noGroups": "Гурӯҳ нест"
+    },
+    "outOf": "{{score}} / {{max}}",
+    "noRatings": "Ҳоло баҳо нест",
+    "view": {
+      "summary": "Хулосаи муаллим",
+      "details": "Маълумот",
+      "groups": "Гурӯҳҳо",
+      "noLevels": "Сатҳ нест",
+      "added": "Илова шуд {{date}}",
+      "updated": "Тағйир дода шуд {{date}}",
+      "groupCountOne": "{{count}} гурӯҳ",
+      "groupCountFew": "{{count}} гурӯҳ",
+      "groupCountMany": "{{count}} гурӯҳ",
+      "groupCountOther": "{{count}} гурӯҳ",
+      "studentCountOne": "{{count}} донишҷӯ",
+      "studentCountFew": "{{count}} донишҷӯ",
+      "studentCountMany": "{{count}} донишҷӯ",
+      "studentCountOther": "{{count}} донишҷӯ",
+      "basedOnOne": "Дар асоси {{count}} баҳо",
+      "basedOnFew": "Дар асоси {{count}} баҳо",
+      "basedOnMany": "Дар асоси {{count}} баҳо",
+      "basedOnOther": "Дар асоси {{count}} баҳо",
+      "viewFeedback": "Дидани фикру мулоҳизаҳо",
+      "noGroupsTitle": "Ягон гурӯҳро дарс намедиҳад",
+      "noGroupsMessage": "Гурӯҳҳое, ки муаллим дарс медиҳад, дар ин ҷо пайдо мешаванд."
+    },
+    "delete": {
+      "title": "«{{name}}» нест карда шавад?",
+      "message": "Муаллим пурра нест карда мешавад.",
+      "success": "Муаллим «{{name}}» нест карда шуд",
+      "blockedTitle": "«{{name}}»-ро нест кардан мумкин нест",
+      "blockedMessageOne": "Ӯ {{count}} гурӯҳро дарс медиҳад. Аввал онро ба муаллими дигар супоред.",
+      "blockedMessageFew": "Ӯ {{count}} гурӯҳро дарс медиҳад. Аввал онҳоро ба муаллими дигар супоред.",
+      "blockedMessageMany": "Ӯ {{count}} гурӯҳро дарс медиҳад. Аввал онҳоро ба муаллими дигар супоред.",
+      "blockedMessageOther": "Ӯ {{count}} гурӯҳро дарс медиҳад. Аввал онҳоро ба муаллими дигар супоред."
+    },
+    "states": {
+      "emptyTitle": "Ҳоло муаллимон нестанд",
+      "emptyMessage": "Муаллимоне, ки илова мекунед, дар ин ҷо пайдо мешаванд.",
+      "noResultsTitle": "Муаллиме ба филтрҳои шумо мувофиқ нест",
+      "noResultsMessage": "Ном, почта ё сатҳи дигарро санҷед.",
+      "errorTitle": "Муаллимон бор карда нашуданд",
+      "errorMessage": "Пайвастро санҷед ва дубора кӯшиш кунед.",
+      "loadErrorTitle": "Муаллим бор карда нашуд",
+      "notFoundTitle": "Муаллим ёфт нашуд",
+      "notFoundMessage": "Шояд он нест карда шудааст ё пайванд нодуруст аст.",
+      "formErrorTitle": "Шакл бор карда нашуд"
+    },
+    "backToList": "Бозгашт ба муаллимон",
+    "resultCountOne": "{{count}} муаллим",
+    "resultCountFew": "{{count}} муаллим",
+    "resultCountMany": "{{count}} муаллим",
+    "resultCountOther": "{{count}} муаллим",
+    "form": {
+      "editTitle": "Таҳрири муаллим",
+      "create": "Илова кардан",
+      "emailHelp": "Ҳар муаллим бояд почтаи алоҳида дошта бошад.",
+      "assignGroups": "Таъин кардани гурӯҳҳо",
+      "noGroups": "Ҳоло гурӯҳ таъин нашудааст.",
+      "movesFrom": "Аз {{name}} мегузарад",
+      "unassign": "{{name}}-ро таъин накардан",
+      "reassignTitleOne": "{{count}} гурӯҳ супорида шавад?",
+      "reassignTitleFew": "{{count}} гурӯҳ супорида шавад?",
+      "reassignTitleMany": "{{count}} гурӯҳ супорида шавад?",
+      "reassignTitleOther": "{{count}} гурӯҳ супорида шавад?",
+      "reassignMessageOne": "Гурӯҳ аз муаллими ҳозирааш ба {{name}} мегузарад.",
+      "reassignMessageFew": "Гурӯҳҳо аз муаллимони ҳозираашон ба {{name}} мегузаранд.",
+      "reassignMessageMany": "Гурӯҳҳо аз муаллимони ҳозираашон ба {{name}} мегузаранд.",
+      "reassignMessageOther": "Гурӯҳҳо аз муаллимони ҳозираашон ба {{name}} мегузаранд.",
+      "reassignConfirm": "Супоридан ва нигоҳ доштан"
+    },
+    "errors": {
+      "emailTaken": "Муаллим бо ин почта аллакай ҳаст"
+    },
+    "create": {
+      "success": "Муаллим «{{name}}» илова шуд"
+    },
+    "edit": {
+      "success": "Муаллим «{{name}}» нигоҳ дошта шуд"
+    },
+    "picker": {
+      "title": "Таъин кардани гурӯҳҳо",
+      "search": "Ҷустуҷӯи гурӯҳҳо",
+      "searchPlaceholder": "Ҷустуҷӯ аз рӯи номи гурӯҳ",
+      "assign": "Таъин кардан",
+      "currentTeacher": "Муаллим: {{name}}",
+      "limited": "{{shown}} аз {{total}} нишон дода шуд. Ҷустуҷӯро дақиқ кунед.",
+      "errorTitle": "Гурӯҳҳо бор карда нашуданд",
+      "noResultsTitle": "Гурӯҳи мувофиқ нест",
+      "noResultsMessage": "Номи дигарро санҷед. Гурӯҳҳое, ки аллакай дар шакл ҳастанд, нишон дода намешаванд.",
+      "selectedOne": "{{count}} интихоб шуд",
+      "selectedFew": "{{count}} интихоб шуд",
+      "selectedMany": "{{count}} интихоб шуд",
+      "selectedOther": "{{count}} интихоб шуд",
+      "resultCountOne": "{{count}} гурӯҳ ёфт шуд",
+      "resultCountFew": "{{count}} гурӯҳ ёфт шуд",
+      "resultCountMany": "{{count}} гурӯҳ ёфт шуд",
+      "resultCountOther": "{{count}} гурӯҳ ёфт шуд"
+    }
+  },
   "aiDashboard": {
     "states": {
       "loadErrorTitle": "Танзимоти зеҳни сунъӣ бор карда нашуданд",

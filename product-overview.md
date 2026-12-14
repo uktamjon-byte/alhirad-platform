@@ -71,6 +71,13 @@ See [product-scope.md](./product-scope.md) for the current-phase vs. future-phas
   - Group membership can be edited from both the group form and the student form.
   - Deleting a student removes their group memberships. What happens to their ratings (§12) and attendance (§13) is for the backend to decide.
 
+- Teachers, decided 2026-12-11 (user; see [12-teachers.md](./context/features/12-teachers.md)):
+  - A teacher record has a required name and a required email, unique. Other fields, including teaching specializations, wait for a decision.
+  - Teachers are deleted permanently, with no status or deactivation. A teacher who leads a group can't be deleted until the group has another teacher (§6).
+  - A teacher's levels and students come only from their groups. A teacher has no level of their own.
+  - Groups can be assigned from the teacher form. Assigning a group moves it from its current teacher.
+  - The Teachers pages show each teacher's average rating and count, and link to Teacher Ratings (§12) for the detail.
+
 **Partially defined**
 - Whether Users/Agents, Teachers, and Students share one underlying `User` model at the data level has not been finalized (noted for awareness; does not block the three separate management pages at the UI level).
 

@@ -663,6 +663,146 @@
       "resultCountOther": "{{count}} та гуруҳ топилди"
     }
   },
+  "teachers": {
+    "columns": {
+      "teacher": "Ўқитувчи",
+      "levels": "Даражалар",
+      "groups": "Гуруҳлар",
+      "students": "Ўқувчилар",
+      "rating": "Баҳо",
+      "added": "Қўшилган",
+      "actions": "Амаллар"
+    },
+    "fields": {
+      "name": "Исм",
+      "groups": "Гуруҳлар",
+      "students": "Ўқувчилар",
+      "levels": "Даражалар",
+      "rating": "Баҳо",
+      "email": "Электрон почта"
+    },
+    "toolbar": {
+      "search": "Ўқитувчиларни қидириш",
+      "searchPlaceholder": "Исм ёки почта бўйича қидириш",
+      "level": "Даража",
+      "allLevels": "Барча даражалар",
+      "groups": "Гуруҳлар",
+      "allTeachers": "Барча ўқитувчилар",
+      "withoutGroups": "Гуруҳсиз"
+    },
+    "actions": {
+      "delete": "Ўчириш",
+      "deleteFor": "{{name}} ни ўчириш",
+      "edit": "Таҳрирлаш",
+      "editFor": "{{name}} ни таҳрирлаш"
+    },
+    "crumbs": {
+      "teacher": "Ўқитувчи",
+      "add": "Қўшиш",
+      "edit": "Таҳрирлаш"
+    },
+    "table": {
+      "noGroups": "Гуруҳ йўқ"
+    },
+    "outOf": "{{score}} / {{max}}",
+    "noRatings": "Ҳали баҳо йўқ",
+    "view": {
+      "summary": "Ўқитувчи хулосаси",
+      "details": "Маълумотлар",
+      "groups": "Гуруҳлар",
+      "noLevels": "Даража йўқ",
+      "added": "Қўшилган: {{date}}",
+      "updated": "Ўзгартирилган: {{date}}",
+      "groupCountOne": "{{count}} та гуруҳ",
+      "groupCountFew": "{{count}} та гуруҳ",
+      "groupCountMany": "{{count}} та гуруҳ",
+      "groupCountOther": "{{count}} та гуруҳ",
+      "studentCountOne": "{{count}} та ўқувчи",
+      "studentCountFew": "{{count}} та ўқувчи",
+      "studentCountMany": "{{count}} та ўқувчи",
+      "studentCountOther": "{{count}} та ўқувчи",
+      "basedOnOne": "{{count}} та баҳо асосида",
+      "basedOnFew": "{{count}} та баҳо асосида",
+      "basedOnMany": "{{count}} та баҳо асосида",
+      "basedOnOther": "{{count}} та баҳо асосида",
+      "viewFeedback": "Фикрларни кўриш",
+      "noGroupsTitle": "Ҳеч қайси гуруҳга дарс бермайди",
+      "noGroupsMessage": "Ўқитувчи дарс берадиган гуруҳлар шу ерда кўринади."
+    },
+    "delete": {
+      "title": "«{{name}}» ўчирилсинми?",
+      "message": "Ўқитувчи бутунлай ўчирилади.",
+      "success": "«{{name}}» ўқитувчиси ўчирилди",
+      "blockedTitle": "«{{name}}» ни ўчириб бўлмайди",
+      "blockedMessageOne": "У {{count}} та гуруҳга дарс беради. Аввал уни бошқа ўқитувчига беринг.",
+      "blockedMessageFew": "У {{count}} та гуруҳга дарс беради. Аввал уларни бошқа ўқитувчига беринг.",
+      "blockedMessageMany": "У {{count}} та гуруҳга дарс беради. Аввал уларни бошқа ўқитувчига беринг.",
+      "blockedMessageOther": "У {{count}} та гуруҳга дарс беради. Аввал уларни бошқа ўқитувчига беринг."
+    },
+    "states": {
+      "emptyTitle": "Ҳали ўқитувчилар йўқ",
+      "emptyMessage": "Сиз қўшган ўқитувчилар шу ерда кўринади.",
+      "noResultsTitle": "Филтрларингизга мос ўқитувчи йўқ",
+      "noResultsMessage": "Бошқа исм, почта ёки даражани синаб кўринг.",
+      "errorTitle": "Ўқитувчиларни юклаб бўлмади",
+      "errorMessage": "Уланишни текширинг ва қайта уриниб кўринг.",
+      "loadErrorTitle": "Ўқитувчини юклаб бўлмади",
+      "notFoundTitle": "Ўқитувчи топилмади",
+      "notFoundMessage": "Эҳтимол, у ўчирилган ёки ҳавола нотўғри.",
+      "formErrorTitle": "Шаклни юклаб бўлмади"
+    },
+    "backToList": "Ўқитувчиларга қайтиш",
+    "resultCountOne": "{{count}} та ўқитувчи",
+    "resultCountFew": "{{count}} та ўқитувчи",
+    "resultCountMany": "{{count}} та ўқитувчи",
+    "resultCountOther": "{{count}} та ўқитувчи",
+    "form": {
+      "editTitle": "Ўқитувчини таҳрирлаш",
+      "create": "Қўшиш",
+      "emailHelp": "Ҳар бир ўқитувчининг почтаси алоҳида бўлиши керак.",
+      "assignGroups": "Гуруҳларни бириктириш",
+      "noGroups": "Ҳали гуруҳ бириктирилмаган.",
+      "movesFrom": "{{name}} дан ўтади",
+      "unassign": "{{name}} ни бириктирмаслик",
+      "reassignTitleOne": "{{count}} та гуруҳ берилсинми?",
+      "reassignTitleFew": "{{count}} та гуруҳ берилсинми?",
+      "reassignTitleMany": "{{count}} та гуруҳ берилсинми?",
+      "reassignTitleOther": "{{count}} та гуруҳ берилсинми?",
+      "reassignMessageOne": "Гуруҳ ҳозирги ўқитувчисидан {{name}} га ўтади.",
+      "reassignMessageFew": "Гуруҳлар ҳозирги ўқитувчиларидан {{name}} га ўтади.",
+      "reassignMessageMany": "Гуруҳлар ҳозирги ўқитувчиларидан {{name}} га ўтади.",
+      "reassignMessageOther": "Гуруҳлар ҳозирги ўқитувчиларидан {{name}} га ўтади.",
+      "reassignConfirm": "Бериш ва сақлаш"
+    },
+    "errors": {
+      "emailTaken": "Бу почтали ўқитувчи аллақачон мавжуд"
+    },
+    "create": {
+      "success": "«{{name}}» ўқитувчиси қўшилди"
+    },
+    "edit": {
+      "success": "«{{name}}» ўқитувчиси сақланди"
+    },
+    "picker": {
+      "title": "Гуруҳларни бириктириш",
+      "search": "Гуруҳларни қидириш",
+      "searchPlaceholder": "Гуруҳ номи бўйича қидириш",
+      "assign": "Бириктириш",
+      "currentTeacher": "Ўқитувчи: {{name}}",
+      "limited": "{{total}} тадан {{shown}} таси кўрсатилди. Қидирувни аниқлаштиринг.",
+      "errorTitle": "Гуруҳларни юклаб бўлмади",
+      "noResultsTitle": "Мос гуруҳ йўқ",
+      "noResultsMessage": "Бошқа номни синаб кўринг. Шаклга қўшилган гуруҳлар кўрсатилмайди.",
+      "selectedOne": "{{count}} та танланди",
+      "selectedFew": "{{count}} та танланди",
+      "selectedMany": "{{count}} та танланди",
+      "selectedOther": "{{count}} та танланди",
+      "resultCountOne": "{{count}} та гуруҳ топилди",
+      "resultCountFew": "{{count}} та гуруҳ топилди",
+      "resultCountMany": "{{count}} та гуруҳ топилди",
+      "resultCountOther": "{{count}} та гуруҳ топилди"
+    }
+  },
   "aiDashboard": {
     "states": {
       "loadErrorTitle": "Сунъий интеллект созламаларини юклаб бўлмади",

@@ -1,0 +1,72 @@
+@import '../../../../../../styles/tokens/sass-context';
+
+// Four stat tiles, as on the group and student pages: an icon circle beside a label and a value.
+// One column, then two from sm, then four from xl. Four tiles always fill each row, so the 1px gap
+// over the border color draws the rules between them in every layout.
+.teacher-summary {
+  overflow: hidden;
+}
+
+.teacher-stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--bs-border-width);
+  background-color: var(--bs-border-color);
+
+  @include media-breakpoint-up(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include media-breakpoint-up(xl) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.teacher-stat {
+  display: flex;
+  align-items: center;
+  gap: map-get($spacers, 3);
+  padding: map-get($spacers, 4);
+  background-color: var(--bs-card-bg);
+
+  dt {
+    margin-block-end: map-get($spacers, 1);
+  }
+}
+
+// Lets long names truncate inside a flex row.
+.min-w-0 {
+  min-inline-size: 0;
+}
+
+// Emails and names wrap rather than widen the card.
+.teacher-text {
+  overflow-wrap: anywhere;
+}
+
+// The teacher's groups as bordered tiles, in as many columns as fit.
+.teacher-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: map-get($spacers, 3);
+}
+
+.teacher-group {
+  display: flex;
+  flex-direction: column;
+  gap: map-get($spacers, 2);
+  min-inline-size: 0;
+  padding: map-get($spacers, 3);
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+}
+
+.teacher-group-name {
+  overflow-wrap: anywhere;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}

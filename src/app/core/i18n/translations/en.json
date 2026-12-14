@@ -663,6 +663,146 @@
       "resultCountOther": "{{count}} groups found"
     }
   },
+  "teachers": {
+    "columns": {
+      "teacher": "Teacher",
+      "levels": "Levels",
+      "groups": "Groups",
+      "students": "Students",
+      "rating": "Rating",
+      "added": "Added",
+      "actions": "Actions"
+    },
+    "fields": {
+      "name": "Name",
+      "groups": "Groups",
+      "students": "Students",
+      "levels": "Levels",
+      "rating": "Rating",
+      "email": "Email"
+    },
+    "toolbar": {
+      "search": "Search teachers",
+      "searchPlaceholder": "Search by name or email",
+      "level": "Level",
+      "allLevels": "All levels",
+      "groups": "Groups",
+      "allTeachers": "All teachers",
+      "withoutGroups": "Without groups"
+    },
+    "actions": {
+      "delete": "Delete",
+      "deleteFor": "Delete {{name}}",
+      "edit": "Edit",
+      "editFor": "Edit {{name}}"
+    },
+    "crumbs": {
+      "teacher": "Teacher",
+      "add": "Add",
+      "edit": "Edit"
+    },
+    "table": {
+      "noGroups": "No groups"
+    },
+    "outOf": "{{score}} / {{max}}",
+    "noRatings": "No ratings yet",
+    "view": {
+      "summary": "Teacher summary",
+      "details": "Details",
+      "groups": "Groups",
+      "noLevels": "No levels",
+      "added": "Added {{date}}",
+      "updated": "Updated {{date}}",
+      "groupCountOne": "{{count}} group",
+      "groupCountFew": "{{count}} groups",
+      "groupCountMany": "{{count}} groups",
+      "groupCountOther": "{{count}} groups",
+      "studentCountOne": "{{count}} student",
+      "studentCountFew": "{{count}} students",
+      "studentCountMany": "{{count}} students",
+      "studentCountOther": "{{count}} students",
+      "basedOnOne": "Based on {{count}} rating",
+      "basedOnFew": "Based on {{count}} ratings",
+      "basedOnMany": "Based on {{count}} ratings",
+      "basedOnOther": "Based on {{count}} ratings",
+      "viewFeedback": "View feedback",
+      "noGroupsTitle": "Not teaching any group",
+      "noGroupsMessage": "Groups this teacher leads will be listed here."
+    },
+    "delete": {
+      "title": "Delete “{{name}}”?",
+      "message": "The teacher will be removed permanently.",
+      "success": "Teacher “{{name}}” deleted",
+      "blockedTitle": "Can’t delete “{{name}}”",
+      "blockedMessageOne": "They teach {{count}} group. Assign it to another teacher first.",
+      "blockedMessageFew": "They teach {{count}} groups. Assign those groups to another teacher first.",
+      "blockedMessageMany": "They teach {{count}} groups. Assign those groups to another teacher first.",
+      "blockedMessageOther": "They teach {{count}} groups. Assign those groups to another teacher first."
+    },
+    "states": {
+      "emptyTitle": "No teachers yet",
+      "emptyMessage": "Teachers you add will be listed here.",
+      "noResultsTitle": "No teachers match your filters",
+      "noResultsMessage": "Try a different name, email, or level.",
+      "errorTitle": "Couldn’t load teachers",
+      "errorMessage": "Check your connection and try again.",
+      "loadErrorTitle": "Couldn’t load the teacher",
+      "notFoundTitle": "Teacher not found",
+      "notFoundMessage": "The teacher may have been deleted, or the link may be wrong.",
+      "formErrorTitle": "Couldn’t load the form"
+    },
+    "backToList": "Back to teachers",
+    "resultCountOne": "{{count}} teacher",
+    "resultCountFew": "{{count}} teachers",
+    "resultCountMany": "{{count}} teachers",
+    "resultCountOther": "{{count}} teachers",
+    "form": {
+      "editTitle": "Edit teacher",
+      "create": "Add",
+      "emailHelp": "Each teacher needs a different email.",
+      "assignGroups": "Assign groups",
+      "noGroups": "No groups assigned yet.",
+      "movesFrom": "Moves from {{name}}",
+      "unassign": "Don’t assign {{name}}",
+      "reassignTitleOne": "Reassign {{count}} group?",
+      "reassignTitleFew": "Reassign {{count}} groups?",
+      "reassignTitleMany": "Reassign {{count}} groups?",
+      "reassignTitleOther": "Reassign {{count}} groups?",
+      "reassignMessageOne": "It will move to {{name}} from its current teacher.",
+      "reassignMessageFew": "They will move to {{name}} from their current teachers.",
+      "reassignMessageMany": "They will move to {{name}} from their current teachers.",
+      "reassignMessageOther": "They will move to {{name}} from their current teachers.",
+      "reassignConfirm": "Reassign and save"
+    },
+    "errors": {
+      "emailTaken": "A teacher with this email already exists"
+    },
+    "create": {
+      "success": "Teacher “{{name}}” added"
+    },
+    "edit": {
+      "success": "Teacher “{{name}}” saved"
+    },
+    "picker": {
+      "title": "Assign groups",
+      "search": "Search groups",
+      "searchPlaceholder": "Search by group name",
+      "assign": "Assign",
+      "currentTeacher": "Teacher: {{name}}",
+      "limited": "Showing {{shown}} of {{total}}. Refine your search.",
+      "errorTitle": "Couldn’t load groups",
+      "noResultsTitle": "No groups match",
+      "noResultsMessage": "Try a different name. Groups already in the form aren’t listed.",
+      "selectedOne": "{{count}} selected",
+      "selectedFew": "{{count}} selected",
+      "selectedMany": "{{count}} selected",
+      "selectedOther": "{{count}} selected",
+      "resultCountOne": "{{count}} group found",
+      "resultCountFew": "{{count}} groups found",
+      "resultCountMany": "{{count}} groups found",
+      "resultCountOther": "{{count}} groups found"
+    }
+  },
   "aiDashboard": {
     "states": {
       "loadErrorTitle": "Couldn’t load the AI settings",
