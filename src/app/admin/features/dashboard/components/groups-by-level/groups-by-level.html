@@ -1,0 +1,74 @@
+<section
+  class="card h-100"
+  aria-labelledby="dashboard-levels-title"
+  [attr.aria-busy]="state() === 'loading' || refreshing() || null"
+>
+  <div class="card-body flex-grow-0 d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3">
+    <h2 id="dashboard-levels-title" class="h6 mb-0">{{ 'dashboard.levels.title' | transloco }}</h2>
+    @if (state() === 'ready' && rows().length > 0) {
+      <a class="small" routerLink="/groups" [attr.aria-label]="'dashboard.levels.viewAllLabel' | transloco">{{
+        'dashboard.viewAll' | transloco
+      }}</a>
+    }
+  </div>
+
+  @switch (state()) {
+    @case ('loading') {
+      <div class="d-flex justify-content-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+        </div>
+      </div>
+    }
+    @case ('failed') {
+      <app-empty-state
+        variant="error"
+        [title]="'dashboard.levels.loadError'"
+        [message]="'dashboard.states.errorMessage'"
+      >
+        <button type="button" class="btn btn-label-secondary" (click)="load()">
+          <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ 'common.tryAgain' | transloco }}
+        </button>
+      </app-empty-state>
+    }
+    @default {
+      @if (rows().length === 0) {
+        <app-empty-state
+          icon="ti-users-group"
+          [title]="'dashboard.levels.emptyTitle'"
+          [message]="'dashboard.levels.emptyMessage'"
+        >
+          <a class="btn btn-primary" routerLink="/groups/new">
+            <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createGroup' | transloco }}
+          </a>
+        </app-empty-state>
+      } @else {
+        <ul class="list-group list-group-flush" [class.opacity-50]="refreshing()">
+          @for (row of rows(); track row.id) {
+            <li class="list-group-item p-0">
+              <a
+                class="list-group-item-action d-block px-4 py-3 text-reset text-decoration-none"
+                routerLink="/groups"
+                [queryParams]="{ level: row.id }"
+              >
+                <span class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                  <span class="d-flex align-items-center gap-2">
+                    <span class="badge" [class]="row.tone.badge">{{ row.code }}</span>
+                    <span class="fw-medium">{{ row.name }}</span>
+                  </span>
+                  <span class="small text-body-secondary text-tabular">
+                    {{ row.groups.key | transloco: { count: row.groups.count } }} ·
+                    {{ row.students.key | transloco: { count: row.students.count } }}
+                  </span>
+                </span>
+                <span class="progress" aria-hidden="true">
+                  <span class="progress-bar" [class]="row.tone.bar" [style.width]="row.width"></span>
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    }
+  }
+</section>

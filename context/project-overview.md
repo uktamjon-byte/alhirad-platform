@@ -32,7 +32,7 @@ The problem it solves: give a learning center a single system to manage staff an
 | Category | Status | Detail |
 |---|---|---|
 | Authorization & Authentication | Partially defined | `product-overview.md` §A |
-| Dashboard | Partially defined (content TODO) | §B.1 |
+| Dashboard | Partially defined (widgets decided 2026-12-14; role matrix TODO) | §B.1 |
 | Roles & Permissions | Confirmed (enforcement) / Future (editing UI) | §B.2 |
 | User Management (Users/Agents, Teachers, Students) | Confirmed | §B.3 |
 | Library | Confirmed | §B.4 |

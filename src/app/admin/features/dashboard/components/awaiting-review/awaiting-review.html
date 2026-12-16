@@ -1,0 +1,77 @@
+<section
+  class="card h-100"
+  aria-labelledby="dashboard-review-title"
+  [attr.aria-busy]="state() === 'loading' || refreshing() || null"
+>
+  <div class="card-body flex-grow-0 d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3">
+    <h2 id="dashboard-review-title" class="h6 mb-0 d-flex align-items-center gap-2">
+      {{ 'dashboard.review.title' | transloco }}
+      @if (state() === 'ready' && total() > 0) {
+        <span class="badge rounded-pill bg-label-warning text-tabular">{{ formattedTotal() }}</span>
+      }
+    </h2>
+    @if (state() === 'ready' && total() > 0) {
+      <a
+        class="small"
+        routerLink="/themes"
+        [queryParams]="{ status: 'pending' }"
+        [attr.aria-label]="'dashboard.review.viewAllLabel' | transloco"
+        >{{ 'dashboard.viewAll' | transloco }}</a
+      >
+    }
+  </div>
+
+  @switch (state()) {
+    @case ('loading') {
+      <div class="d-flex justify-content-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+        </div>
+      </div>
+    }
+    @case ('failed') {
+      <app-empty-state
+        variant="error"
+        [title]="'dashboard.review.loadError'"
+        [message]="'dashboard.states.errorMessage'"
+      >
+        <button type="button" class="btn btn-label-secondary" (click)="load()">
+          <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ 'common.tryAgain' | transloco }}
+        </button>
+      </app-empty-state>
+    }
+    @default {
+      @if (rows().length === 0) {
+        <app-empty-state
+          icon="ti-circle-check"
+          [title]="'dashboard.review.emptyTitle'"
+          [message]="'dashboard.review.emptyMessage'"
+        />
+      } @else {
+        <ul class="list-group list-group-flush" [class.opacity-50]="refreshing()">
+          @for (row of rows(); track row.id) {
+            <li class="list-group-item d-flex align-items-center gap-3 px-4 py-3">
+              <span class="avatar d-none d-sm-inline-flex" [class]="row.tone" aria-hidden="true">
+                <i class="ti fs-5" [class]="row.icon"></i>
+              </span>
+              <div class="flex-grow-1 overflow-hidden">
+                <a class="d-block text-truncate fw-medium" [routerLink]="['/themes', row.id]" [title]="row.title">{{
+                  row.title
+                }}</a>
+                <span class="small text-body-secondary">
+                  {{ row.category | transloco }} ·
+                  <span [title]="row.dateTime">{{
+                    'dashboard.review.waitingSince' | transloco: { date: row.date }
+                  }}</span>
+                </span>
+              </div>
+              <span class="badge bg-label-warning text-tabular flex-shrink-0">{{
+                row.waited.key | transloco: { count: row.waited.count }
+              }}</span>
+            </li>
+          }
+        </ul>
+      }
+    }
+  }
+</section>

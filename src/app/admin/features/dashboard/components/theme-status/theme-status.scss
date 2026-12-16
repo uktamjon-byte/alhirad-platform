@@ -1,0 +1,59 @@
+@import '../../../../../../styles/tokens/sass-context';
+
+.ring {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: $app-ring-size;
+  block-size: $app-ring-size;
+
+  // Starts at the top and goes clockwise.
+  svg {
+    display: block;
+    rotate: -90deg;
+  }
+
+  circle {
+    fill: none;
+    stroke-width: $app-ring-stroke;
+  }
+}
+
+.ring-track {
+  stroke: var(--bs-secondary-bg-subtle);
+}
+
+// The color comes from a text-* class. Each segment draws itself once.
+.ring-segment {
+  stroke: currentcolor;
+  animation: app-ring-draw $app-transition-slow $app-transition-easing both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-segment {
+    animation: none;
+  }
+}
+
+@keyframes app-ring-draw {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ring-dot {
+  flex-shrink: 0;
+  inline-size: $spacer * 0.5;
+  block-size: $spacer * 0.5;
+  border-radius: $border-radius-pill;
+  background: currentcolor;
+}

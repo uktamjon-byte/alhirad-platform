@@ -846,5 +846,104 @@
         "saved": "Генерация тем теперь по умолчанию использует {{model}}."
       }
     }
+  },
+  "dashboard": {
+    "refresh": "Обновить",
+    "updated": "Панель обновлена",
+    "viewAll": "Все",
+    "states": {
+      "errorMessage": "Проверьте подключение и попробуйте снова."
+    },
+    "highlights": {
+      "label": "Главное",
+      "previous": "Предыдущий слайд",
+      "next": "Следующий слайд",
+      "pause": "Остановить показ слайдов",
+      "play": "Запустить показ слайдов",
+      "reviewTitle": "Темы на проверке",
+      "reviewText": "Самая давняя ожидает с {{date}}",
+      "reviewAction": "Проверить темы",
+      "studentsTitle": "Студенты без группы",
+      "studentsAction": "Показать студентов",
+      "teachersTitle": "Преподаватели без групп",
+      "teachersText": "Преподаватели без групп: {{count}}",
+      "teachersAction": "Показать преподавателей",
+      "ratingTitle": "Средняя оценка от студентов из 5",
+      "ratingText": "Всего оценок: {{count}}",
+      "ratingAction": "Показать оценки",
+      "clearTitle": "Всё в порядке",
+      "clearText": "Здесь появятся темы на проверку, а также студенты и преподаватели без группы.",
+      "loadError": "Не удалось загрузить главное"
+    },
+    "overview": {
+      "loadError": "Не удалось загрузить сводку",
+      "awaitingReview": "Ждут проверки",
+      "studentsWithoutGroup": "Без группы: {{count}}",
+      "allStudentsGrouped": "Все студенты в группах",
+      "teachersWithoutGroups": "Без групп: {{count}}",
+      "allTeachersHaveGroups": "У каждого преподавателя есть группа",
+      "levelsInUse": "Уровней с группами: {{count}}",
+      "themesTotal": "Всего тем: {{count}}"
+    },
+    "review": {
+      "title": "Ждут проверки",
+      "viewAllLabel": "Все темы, ожидающие проверки",
+      "waitingSince": "Ожидает с {{date}}",
+      "emptyTitle": "Нет тем на проверке",
+      "emptyMessage": "Новые и изменённые темы появляются здесь, пока их не проверят.",
+      "loadError": "Не удалось загрузить темы на проверке",
+      "daysOne": "{{count}} день",
+      "daysFew": "{{count}} дня",
+      "daysMany": "{{count}} дней",
+      "daysOther": "{{count}} дня",
+      "today": "Сегодня"
+    },
+    "quickActions": {
+      "title": "Быстрые действия",
+      "openLibrary": "Открыть библиотеку"
+    },
+    "levels": {
+      "title": "Группы по уровням",
+      "viewAllLabel": "Все группы",
+      "loadError": "Не удалось загрузить группы по уровням",
+      "emptyTitle": "Групп пока нет",
+      "emptyMessage": "Группы появятся здесь по уровням после создания.",
+      "groupCountOne": "{{count}} группа",
+      "groupCountFew": "{{count}} группы",
+      "groupCountMany": "{{count}} групп",
+      "groupCountOther": "{{count}} группы",
+      "studentCountOne": "{{count}} студент",
+      "studentCountFew": "{{count}} студента",
+      "studentCountMany": "{{count}} студентов",
+      "studentCountOther": "{{count}} студента"
+    },
+    "ai": {
+      "title": "Генерация ИИ",
+      "manage": "Управление моделями",
+      "defaultModel": "Модель по умолчанию: {{model}}",
+      "loadError": "Не удалось загрузить настройки ИИ",
+      "emptyTitle": "Функций ИИ пока нет",
+      "emptyMessage": "Функции ИИ появятся здесь после настройки."
+    },
+    "feedback": {
+      "title": "Отзывы студентов",
+      "viewAllLabel": "Все оценки преподавателей",
+      "outOf": "{{score}} / {{max}}",
+      "emptyTitle": "Отзывов пока нет",
+      "emptyMessage": "Здесь появляются оценки уроков от студентов.",
+      "loadError": "Не удалось загрузить отзывы студентов",
+      "average": "Средняя оценка из 5",
+      "perWeek": "Оценки по неделям",
+      "week": "Неделя с {{date}}. Оценок: {{count}}",
+      "thisWeek": "Эта неделя"
+    },
+    "themeStatus": {
+      "title": "Статус тем",
+      "viewAllLabel": "Все темы",
+      "loadError": "Не удалось загрузить статус тем",
+      "emptyTitle": "Тем пока нет",
+      "emptyMessage": "Темы появятся здесь по статусам после создания.",
+      "approved": "Одобрено"
+    }
   }
 }

@@ -1,0 +1,120 @@
+@import '../../../../../../styles/tokens/sass-context';
+
+.highlights {
+  overflow: hidden;
+  border-color: transparent;
+  background: $app-highlight-bg;
+  color: $white;
+}
+
+// Every slide shares one grid cell, so the card keeps the height of the tallest one.
+.highlight-slides {
+  display: grid;
+}
+
+.highlight {
+  display: flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacer * 1.5;
+  // The bottom leaves room for the controls.
+  padding: $card-spacer-y $card-spacer-x ($spacer * 3.5);
+  visibility: hidden;
+  opacity: 0;
+  translate: $spacer 0;
+  @include transition(
+    opacity $app-transition-slow $app-transition-easing,
+    translate $app-transition-slow $app-transition-easing,
+    visibility $app-transition-slow
+  );
+
+  &.active {
+    visibility: visible;
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+.highlight-text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.highlight-art {
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: $app-highlight-art-size;
+  block-size: $app-highlight-art-size;
+  margin-inline-end: $spacer * 1.5;
+  border-radius: $border-radius-pill;
+  background: $app-highlight-ring;
+  box-shadow:
+    0 0 0 ($spacer * 1.5) $app-highlight-ring,
+    0 0 0 ($spacer * 4) $app-highlight-ring;
+  font-size: $app-highlight-icon-size;
+}
+
+// Plays once each time a slide arrives.
+.highlight.active .highlight-art i {
+  animation: app-highlight-pop $app-transition-slow $app-transition-easing both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlight.active .highlight-art i {
+    animation: none;
+  }
+}
+
+@keyframes app-highlight-pop {
+  from {
+    scale: 0.8;
+    rotate: -12deg;
+  }
+}
+
+.highlight-controls {
+  position: absolute;
+  inset-block-end: $spacer * 0.5;
+  inset-inline: $spacer;
+
+  button {
+    color: $white;
+
+    &:hover {
+      background-color: $app-highlight-ring;
+    }
+
+    &:focus-visible {
+      outline: ($border-width * 2) solid $white;
+      box-shadow: none;
+    }
+  }
+}
+
+// The button is a comfortable target; only its center is drawn.
+.highlight-dot {
+  display: inline-grid;
+  place-items: center;
+  inline-size: $app-icon-button-size-sm;
+  block-size: $app-icon-button-size-sm;
+  padding: 0;
+  border: 0;
+  border-radius: $border-radius;
+  background: none;
+
+  &::before {
+    content: '';
+    inline-size: $spacer * 0.5;
+    block-size: $spacer * 0.5;
+    border: $border-width solid currentcolor;
+    border-radius: $border-radius-pill;
+    @include transition(inline-size $app-transition-base $app-transition-easing);
+  }
+
+  &.active::before {
+    inline-size: $spacer * 1.25;
+    background: currentcolor;
+  }
+}

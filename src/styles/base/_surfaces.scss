@@ -2,3 +2,16 @@
 .card {
   box-shadow: var(--bs-box-shadow-sm);
 }
+
+// A surface that is one link: it rises a little on hover.
+.card-lift {
+  @include transition(
+    translate $app-transition-fast $app-transition-easing,
+    box-shadow $app-transition-fast $app-transition-easing
+  );
+
+  &:hover {
+    translate: 0 (-$app-lift);
+    box-shadow: var(--bs-box-shadow-lg);
+  }
+}

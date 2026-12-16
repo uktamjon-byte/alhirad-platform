@@ -32,6 +32,8 @@ ti-menu-2
 ti-moon
 ti-moon-stars
 ti-pencil
+ti-player-pause
+ti-player-play
 ti-plus
 ti-refresh
 ti-search

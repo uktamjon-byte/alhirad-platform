@@ -1,0 +1,63 @@
+@switch (state()) {
+  @case ('loading') {
+    <div class="card h-100">
+      <div class="d-flex justify-content-center my-auto py-5" aria-busy="true">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+        </div>
+      </div>
+    </div>
+  }
+  @case ('failed') {
+    <app-empty-state
+      class="card h-100 justify-content-center"
+      variant="error"
+      [title]="'dashboard.overview.loadError'"
+      [message]="'dashboard.states.errorMessage'"
+    >
+      <button type="button" class="btn btn-label-secondary" (click)="load()">
+        <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ 'common.tryAgain' | transloco }}
+      </button>
+    </app-empty-state>
+  }
+  @default {
+    <ul
+      class="row g-4 list-unstyled mb-0 h-100"
+      [class.opacity-50]="refreshing()"
+      [attr.aria-busy]="refreshing() || null"
+    >
+      @for (tile of tiles(); track tile.key) {
+        <li class="col-sm-6 col-lg-3 col-xl-6">
+          <div class="card card-lift h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                <p class="h2 mb-0 text-tabular">
+                  <span aria-hidden="true">{{ shown(tile.value) }}</span>
+                  <span class="visually-hidden">{{ format(tile.value) }}</span>
+                </p>
+                <span class="avatar avatar-lg" [class]="tile.tone" aria-hidden="true">
+                  <i class="ti" [class]="tile.icon"></i>
+                </span>
+              </div>
+              <a class="fw-medium stretched-link" [routerLink]="tile.route" [queryParams]="tile.queryParams">{{
+                tile.label | transloco
+              }}</a>
+              <p class="small text-body-secondary mt-1 mb-0">
+                @if (tile.line.route) {
+                  <a
+                    class="position-relative z-2 text-body-secondary"
+                    [routerLink]="tile.line.route"
+                    [queryParams]="tile.line.queryParams"
+                    >{{ tile.line.text | transloco: { count: tile.line.count } }}</a
+                  >
+                } @else {
+                  {{ tile.line.text | transloco: { count: tile.line.count } }}
+                }
+              </p>
+            </div>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+}

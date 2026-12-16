@@ -1,0 +1,23 @@
+@import '../../../../../../styles/tokens/sass-context';
+
+.progress {
+  --bs-progress-height: #{$app-progress-height-sm};
+}
+
+// Fills once, when the rows first show. A refresh uses Bootstrap's width transition.
+.progress-bar {
+  transform-origin: left;
+  animation: app-level-fill $app-transition-slow $app-transition-easing both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-bar {
+    animation: none;
+  }
+}
+
+@keyframes app-level-fill {
+  from {
+    scale: 0 1;
+  }
+}

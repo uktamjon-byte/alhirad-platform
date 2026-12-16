@@ -1,0 +1,20 @@
+<nav class="card" aria-labelledby="dashboard-actions-title">
+  <div class="card-body">
+    <h2 id="dashboard-actions-title" class="h6 mb-3">{{ 'dashboard.quickActions.title' | transloco }}</h2>
+    <div class="row g-3">
+      @for (action of actions; track action.route) {
+        <div class="col-md" [class]="$last ? 'col-12' : 'col-6'">
+          <a
+            class="card-lift d-flex flex-column align-items-center gap-2 h-100 p-3 border rounded small fw-medium text-center text-break text-body"
+            [routerLink]="action.route"
+          >
+            <span class="avatar" [class]="action.tone" aria-hidden="true">
+              <i class="ti fs-4" [class]="action.icon"></i>
+            </span>
+            {{ action.label | transloco }}
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</nav>

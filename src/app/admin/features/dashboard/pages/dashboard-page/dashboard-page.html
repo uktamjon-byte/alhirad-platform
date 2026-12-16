@@ -1,0 +1,47 @@
+<app-admin-page-header [title]="'admin.nav.dashboard' | transloco">
+  <button
+    type="button"
+    class="btn btn-label-secondary"
+    [disabled]="refreshing()"
+    [attr.aria-busy]="refreshing() || null"
+    (click)="refresh()"
+  >
+    @if (refreshing()) {
+      <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+    } @else {
+      <i class="ti ti-refresh me-1" aria-hidden="true"></i>
+    }
+    {{ 'dashboard.refresh' | transloco }}
+  </button>
+</app-admin-page-header>
+
+<p class="visually-hidden" aria-live="polite">
+  @if (announced()) {
+    {{ 'dashboard.updated' | transloco }}
+  }
+</p>
+
+<div class="row g-4">
+  <div class="col-xl-6">
+    <app-dashboard-highlights class="h-100" />
+  </div>
+  <div class="col-xl-6">
+    <app-dashboard-overview-tiles class="h-100" />
+  </div>
+  <div class="col-12">
+    <app-dashboard-quick-actions />
+  </div>
+  <div class="col-lg-7">
+    <app-dashboard-groups-by-level class="h-100" />
+  </div>
+  <div class="col-lg-5 d-flex flex-column gap-4">
+    <app-dashboard-theme-status class="flex-grow-1" />
+    <app-dashboard-ai-generation />
+  </div>
+  <div class="col-lg-7">
+    <app-dashboard-awaiting-review class="h-100" />
+  </div>
+  <div class="col-lg-5">
+    <app-dashboard-student-feedback class="h-100" />
+  </div>
+</div>

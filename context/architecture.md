@@ -94,7 +94,7 @@ Decided 2026-11-04 and implemented 2026-11-05, except PrimeNG configuration. Tri
 
 **`$localize` polyfill**
 
-`polyfills: ["@angular/localize/init"]` is set on `build`. The `ng-bootstrap` templates for alert, carousel, datepicker, pagination, progressbar, timepicker, and toast carry `i18n` markers. It adds under 1 kB.
+`polyfills: ["@angular/localize/init"]` is set on `build`. The `ng-bootstrap` templates for alert, carousel, datepicker, pagination, progressbar, timepicker, and toast carry `i18n` markers. It adds under 1 kB. Using one of those components is different: the markers pull Angular's i18n runtime, 19 kB, into the initial bundle (measured with `NgbCarousel`, 2026-12-16), so check the budget first.
 
 **Initial bundle**
 

@@ -185,6 +185,23 @@ $app-greeting-scenes: (
 );
 $app-transition-easing: ease-in-out;
 
+// Cards that lift on hover
+$app-lift: 0.125rem;
+
+// Highlight card: the gradient only darkens away from $primary, so white text keeps 4.5:1.
+$app-highlight-bg: linear-gradient(135deg, $primary, #41379f);
+$app-highlight-ring: rgba(#fff, 0.08);
+$app-highlight-art-size: 7rem;
+$app-highlight-icon-size: 3.5rem;
+
+// Small drawings: progress bars in lists, the status ring, and bar charts. The stroke is in the
+// ring's own units, 100 across.
+$app-progress-height-sm: 0.375rem;
+$app-ring-size: 8.5rem;
+$app-ring-stroke: 10;
+$app-chart-height: 5rem;
+$app-chart-min-width: 14rem;
+
 // Dropdowns
 $app-dropdown-shift: 0.25rem;
 $dropdown-spacer: 0.375rem;

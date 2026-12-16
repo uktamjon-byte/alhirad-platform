@@ -42,7 +42,18 @@ See [product-scope.md](./product-scope.md) for the current-phase vs. future-phas
 ## B. Admin Panel Functionality
 
 ### 1. Dashboard
-**Partially defined** — A dashboard page exists for authorized staff users. Its widgets, statistics, and charts are **TODO** (not yet defined).
+**Partially defined** — A dashboard page exists for authorized staff users.
+- Decided 2026-12-14 (user), see [13-dashboard.md](./context/features/13-dashboard.md):
+  - The dashboard shows only data that built modules hold: overview tiles (students, teachers, groups, themes awaiting review), the themes awaiting review (oldest first), quick actions, groups by level, the AI default models, and the latest teacher feedback.
+  - A widget appears only to users who may open the module it summarizes. There are no dashboard-specific permissions.
+  - Latest feedback shows no student names and is never shown to teachers (§12).
+  - No recent-uploads widget, no activity feed, and no charts or chart library.
+  - Data loads on each visit and on a manual Refresh, with no auto-refresh.
+- Decided 2026-12-16 (user), a visual refresh: a highlights carousel with a pause button, a theme status ring, and a chart of ratings per week for the last 8 weeks. These two drawings are the exception to "no charts" above; there is still no chart library. Latest feedback shows three comments under the chart.
+
+**TODO**
+- Which widgets each role sees, once roles and permission keys exist (including teachers and top management).
+- The backend shape: one summary endpoint or each module's own endpoints.
 
 ### 2. Roles and Permissions
 **Confirmed**

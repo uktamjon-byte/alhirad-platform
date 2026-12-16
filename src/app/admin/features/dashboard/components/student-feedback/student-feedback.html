@@ -1,0 +1,103 @@
+<section
+  class="card h-100"
+  aria-labelledby="dashboard-feedback-title"
+  [attr.aria-busy]="state() === 'loading' || refreshing() || null"
+>
+  <div class="card-body flex-grow-0 d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3">
+    <h2 id="dashboard-feedback-title" class="h6 mb-0">{{ 'dashboard.feedback.title' | transloco }}</h2>
+    @if (state() === 'ready' && view()) {
+      <a
+        class="small"
+        routerLink="/teacher-ratings"
+        [attr.aria-label]="'dashboard.feedback.viewAllLabel' | transloco"
+        >{{ 'dashboard.viewAll' | transloco }}</a
+      >
+    }
+  </div>
+
+  @switch (state()) {
+    @case ('loading') {
+      <div class="d-flex justify-content-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+        </div>
+      </div>
+    }
+    @case ('failed') {
+      <app-empty-state
+        variant="error"
+        [title]="'dashboard.feedback.loadError'"
+        [message]="'dashboard.states.errorMessage'"
+      >
+        <button type="button" class="btn btn-label-secondary" (click)="load()">
+          <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ 'common.tryAgain' | transloco }}
+        </button>
+      </app-empty-state>
+    }
+    @default {
+      @if (view(); as feedback) {
+        <div class="rounded-bottom overflow-hidden" [class.opacity-50]="refreshing()">
+          <div class="d-flex flex-wrap align-items-end gap-4 px-4 pb-4">
+            <div>
+              <p class="h2 mb-0 text-tabular">{{ feedback.average }}</p>
+              <p class="small mb-0">{{ 'dashboard.feedback.average' | transloco }}</p>
+              <p class="small text-body-secondary mb-0">
+                {{ 'dashboard.highlights.ratingText' | transloco: { count: feedback.total } }}
+              </p>
+            </div>
+
+            <figure class="weeks flex-grow-1 mb-0">
+              <figcaption class="small text-body-secondary mb-2">
+                {{ 'dashboard.feedback.perWeek' | transloco }}
+              </figcaption>
+              <ol class="weeks-bars list-unstyled mb-0">
+                @for (week of feedback.weeks; track week.date) {
+                  <li
+                    class="week"
+                    [class.week-current]="$last"
+                    [title]="'dashboard.feedback.week' | transloco: { date: week.date, count: week.count }"
+                  >
+                    <span class="visually-hidden">{{
+                      'dashboard.feedback.week' | transloco: { date: week.date, count: week.count }
+                    }}</span>
+                    <span class="week-count small text-tabular" aria-hidden="true">{{ week.count }}</span>
+                    <span class="week-track" aria-hidden="true">
+                      <span class="week-bar" [style.height]="week.height"></span>
+                    </span>
+                  </li>
+                }
+              </ol>
+              <div class="d-flex justify-content-between gap-2 mt-1 small text-body-secondary" aria-hidden="true">
+                <span>{{ feedback.weeks[0].date }}</span>
+                <span class="text-end">{{ 'dashboard.feedback.thisWeek' | transloco }}</span>
+              </div>
+            </figure>
+          </div>
+
+          @if (feedback.items.length > 0) {
+            <ul class="list-group list-group-flush border-top">
+              @for (item of feedback.items; track item.id) {
+                <li class="list-group-item px-4 py-3">
+                  <div class="d-flex flex-wrap align-items-center column-gap-2 row-gap-1">
+                    <a class="fw-medium" [routerLink]="['/teacher-ratings', item.teacherId]">{{ item.teacherName }}</a>
+                    <span class="badge text-tabular" [class]="item.tone">
+                      {{ 'dashboard.feedback.outOf' | transloco: item.score }}
+                    </span>
+                    <span class="small text-body-secondary ms-auto">{{ item.date }}</span>
+                  </div>
+                  <p class="small mb-0 mt-1 text-truncate" [title]="item.comment">{{ item.comment }}</p>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      } @else {
+        <app-empty-state
+          icon="ti-inbox"
+          [title]="'dashboard.feedback.emptyTitle'"
+          [message]="'dashboard.feedback.emptyMessage'"
+        />
+      }
+    }
+  }
+</section>

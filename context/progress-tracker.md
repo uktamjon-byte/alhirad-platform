@@ -328,6 +328,63 @@
     - Screenshots of the form and picker at 1440px (light and dark) and 375px (Russian).
   - **Not checked:** the picker's "Showing 20 of *N*" line, because the mock has only 14 groups.
   - The new Russian, Tajik, and Uzbek text needs a native speaker's check.
+- **Dashboard** (2026-12-14), on branch `admin-dashboard`: wrote [13-dashboard.md](./features/13-dashboard.md). The user accepted every recommendation (D1–D8) and the three slices the same day; recorded in `product-overview.md` §B.1.
+  - **Decisions:** widgets follow module access, with no dashboard permissions; the needs-attention list is themes in Pending review, oldest first; no Recent uploads; Latest feedback without student names, never for teachers; load on each visit plus manual Refresh; five quick actions, the library one only opening `/library`; no charts.
+  - **Slice 1 is done** (2026-12-14):
+    - `/dashboard` replaces its placeholder, with a **Refresh** action in the header.
+    - **Overview tiles:** Students, Teachers, Groups, and Awaiting review, each label linking to its page and each secondary line to the page filtered (`?group=none`, `?groups=none`, `/themes`).
+    - **Awaiting review:** up to five Pending review themes, oldest first, with the total, View all, and links to each theme.
+    - **Quick actions:** Create group, Add student, Add teacher, Create theme, and Open the library.
+    - Each data widget loads, fails, and retries on its own; Refresh dims and reloads both and announces "Dashboard updated".
+    - `DashboardService` is an in-memory mock reading Groups' `createMockData()` and `createMockThemes()`, with review-only switches `?mock=fail`, `?mock=fail-overview`, `?mock=fail-review`, and `?mock=empty`.
+  - **Bundle:** initial unchanged at 505.87 kB. `dashboard-routes` is a lazy 13.20 kB (3.70 kB transferred). No new dependencies or icons.
+  - **Checked** in headless Chrome against the production build, 40/40:
+    - Every tile figure matches its module page's own count (60 students, 4 in no group, 15 teachers, 2 without groups, 14 groups, 6 awaiting review, 21 themes), and the review list matches Themes sorted oldest first.
+    - Every link by href, and four by click, with no placeholder reached.
+    - Refresh: busy button, dimmed content, the announcement, and restoring.
+    - Each widget's error alone, Try again reloading only that widget, both failing, and the empty state with zero lines unlinked.
+    - 48 layout cases: four languages, light and dark, at 320, 375, 768, 1024, 1280, and 1600px, with no overflow and no raw keys. No console errors.
+  - **Found and fixed:** the card headers stretched in `h-100` cards and pushed the lists down, from Bootstrap's `.card-body { flex: 1 1 auto }`.
+  - The new Russian, Tajik, and Uzbek text needs a native speaker's check.
+  - **Slice 2 is done** (2026-12-14):
+    - **Groups by level:** one row per level with groups, in level order, with "3 groups · 27 students" (plural keys) and a Bootstrap progress bar for the level's share of students in groups. Each row opens `/groups?level=<id>`. The empty state offers Create group.
+    - **AI generation:** each AI feature with "Default model: …", read-only, and Manage models to `/ai-dashboard`.
+    - Both load, fail, and retry on their own, and Refresh reloads all four data widgets. New switches `?mock=fail-levels` and `?mock=fail-ai`.
+    - The mock also reads the AI Dashboard's `createMockFeatures()` and `mockModels`.
+    - No `text-heading` utility or progress-height token exists, so the level name is plain `fw-medium` and the bar keeps Bootstrap's default height. No new design values.
+  - **Bundle:** initial unchanged at 505.87 kB. `dashboard-routes` is 21.61 kB (4.89 kB transferred), up from 13.20 kB. The AI Dashboard's mock now sits in a chunk both features share, so `ai-dashboard-routes` went down from 9.17 to 7.91 kB. No new dependencies or icons.
+  - **Checked** in headless Chrome against the production build, 58/58 (slice 1's 40 again, plus 18):
+    - Six level rows in level order, matching "Levels in use", with group counts adding up to the Groups tile.
+    - A1, A2, and B1 match the Groups list's level filter (groups) and the Students list's level filter (students): 3/27, 3/21, 3/35.
+    - A row click opens Groups filtered; View all.
+    - Both AI rows match the selects on `/ai-dashboard`; Manage models.
+    - Each new widget failing alone, all four failing together, both empty states, and Refresh dimming and announcing after all four.
+    - 48 layout cases in four languages, light and dark, from 320 to 1600px, with no overflow, no raw keys, and no console errors. Screenshots in English, Russian (plurals such as "21 студент"), and Tajik at 375px.
+  - **Check-script fixes, not app bugs:** text read with `textContent` joined two stacked spans, and a slice 1 check counted error states before slice 2 added two more widgets.
+  - The new Russian, Tajik, and Uzbek text needs a native speaker's check. The plural wording is copied from the Teachers profile keys.
+  - **Slice 3 is done** (2026-12-14):
+    - **Latest feedback:** the five newest ratings: the teacher's name linking to `/teacher-ratings/:teacherId`, the score badge (Teacher Ratings' `scoreTone`), a one-line comment ("No comment" when empty), and the date. In Teacher Ratings' Newest order.
+    - **No student names:** the mock drops the student, and `FeedbackItem` has no student field. Hiding the widget from teachers waits on roles and permission keys (D1).
+    - The mock also reads Teacher Ratings' `createMockData()`. New switch `?mock=fail-feedback`.
+    - **Bundle:** initial unchanged at 505.87 kB, `dashboard-routes` 26.10 kB. **Checked** in headless Chrome, 77/77, with every row matching its teacher's page.
+  - **Visual refresh, slice A is done** (2026-12-16). The user found the page understyled and static, and approved a plan in two slices (D9–D12 in the spec):
+    - **Highlights carousel:** up to three slides on a primary gradient card (themes awaiting review, people without a group, average student rating), changing every 7 seconds. It holds on hover, on keyboard focus, and with Pause, and starts paused under `prefers-reduced-motion`. New switch `?mock=fail-highlights`.
+    - **Tiles:** 2×2 beside the carousel from `xl`, larger icons and numbers, a count-up on the first load, and the whole tile clickable.
+    - **Quick actions:** a full-width strip of five icon links. Awaiting review now sits beside Latest feedback.
+    - **New design values:** `$app-highlight-*`, `$app-lift`, and the `.card-lift` primitive, in [ui-context.md](./ui-context.md). White on the gradient is 4.57:1 at its lightest. Two new icons, `ti-player-pause` and `ti-player-play`.
+    - **`NgbCarousel` was tried and dropped:** the `i18n` markers in its template took the initial bundle to 525.54 kB, over budget. The carousel is our own: one signal, a timer, and CSS.
+    - **Bundle:** initial 506.18 kB (+0.31 kB), `dashboard-routes` 36.38 kB (7.76 kB transferred). No new dependencies.
+    - **Checked** in headless Chrome against the production build, 94/94: all earlier checks, the carousel's timing, controls, and holds, reduced motion, the states, and 48 layout cases. Screenshots in all four languages, light and dark.
+    - The new Russian, Tajik, and Uzbek text needs a native speaker's check.
+  - **Visual refresh, slice B is done** (2026-12-16), so the refresh is complete:
+    - **Theme status:** a new SVG ring (57% approved) with linked counts, above AI generation, which fills the blank space there.
+    - **Student feedback** replaces Latest feedback: the average, ratings per calendar week for eight weeks, and the three newest ratings with a comment. `latest-feedback/` is now `student-feedback/`.
+    - **Groups by level:** slim bars in one color per level, filling once. **Awaiting review:** category icons and a "6 days" badge.
+    - New switch `?mock=fail-themes`. New tokens `$app-progress-height-sm`, `$app-ring-*`, and `$app-chart-*`. No new icons or dependencies.
+    - **Bundle:** initial 506.25 kB, `dashboard-routes` 46.96 kB (9.81 kB transferred).
+    - **Checked** in headless Chrome against the production build, 102/102. The ring matches the Themes filters, and the weekly counts match all 293 ratings on the 15 teachers' pages.
+    - The new Russian, Tajik, and Uzbek text needs a native speaker's check.
+  - **Next:** a review of the whole Dashboard, then commit. Still open: the role matrix (D1) and the backend shape (D8).
 - **Next:** review the Library and Levels, confirm the Levels data model, then commit. The open questions in [05-library.md](./features/05-library.md#dependencies) still have interim answers.
 
 The design-system Part B changes are approved. Everything is uncommitted.
@@ -433,6 +490,13 @@ New, from the Teachers spec ([12-teachers.md → Dependencies](./features/12-tea
 | Whether creating a teacher sends an activation email (§A) | The create flow | Record only, no account |
 | What happens to a deleted teacher's ratings (backend) | Delete behavior | Not deleted on the frontend |
 | The backend contract, and whether teachers share one `User` model | `TeachersService` is the only integration point | In-memory mock from Groups' and Teacher Ratings' seeds |
+
+New, from the Dashboard spec ([13-dashboard.md → Dependencies](./features/13-dashboard.md#dependencies)). D1–D8 were decided on 2026-12-14. Still open:
+
+| Question | Why it matters | Interim |
+|---|---|---|
+| Which widgets each role sees, including teachers and top management (the D1 matrix) | Widget visibility; reuses module permissions | Mock user sees every widget |
+| One summary endpoint or each module's own endpoints (D8) | `DashboardService` is the only integration point | In-memory mock from each module's seed |
 
 Shell assumptions to confirm:
 - Sidebar sections, order, labels, and route paths are as in the shell spec.

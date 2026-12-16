@@ -11,6 +11,13 @@ import { AdminPlaceholderPage } from './admin-placeholder-page/admin-placeholder
 // Library below is the example to follow.
 const featureRoutes: Routes = [
   {
+    path: 'dashboard',
+    title: 'admin.nav.dashboard',
+    data: { breadcrumb: breadcrumbFor('admin.nav.dashboard') },
+    loadChildren: () =>
+      import('./features/dashboard/dashboard.routes').then((m) => m.dashboardRoutes)
+  },
+  {
     path: 'library',
     title: 'admin.nav.library',
     data: { breadcrumb: breadcrumbFor('admin.nav.library') },

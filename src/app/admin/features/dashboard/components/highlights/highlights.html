@@ -1,0 +1,98 @@
+<section
+  class="card h-100"
+  [class.highlights]="state() === 'ready'"
+  [attr.aria-label]="'dashboard.highlights.label' | transloco"
+  [attr.aria-busy]="state() === 'loading' || refreshing() || null"
+  (mouseenter)="hovered.set(true)"
+  (mouseleave)="hovered.set(false)"
+  (focusin)="onFocusIn($event)"
+  (focusout)="focused.set(false)"
+>
+  @switch (state()) {
+    @case ('loading') {
+      <div class="d-flex justify-content-center my-auto py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+        </div>
+      </div>
+    }
+    @case ('failed') {
+      <app-empty-state
+        class="my-auto"
+        variant="error"
+        [title]="'dashboard.highlights.loadError'"
+        [message]="'dashboard.states.errorMessage'"
+      >
+        <button type="button" class="btn btn-label-secondary" (click)="load()">
+          <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ 'common.tryAgain' | transloco }}
+        </button>
+      </app-empty-state>
+    }
+    @default {
+      <div class="highlight-slides flex-grow-1" [class.opacity-50]="refreshing()">
+        @for (slide of slides(); track slide.id) {
+          <div class="highlight" [class.active]="$index === active()">
+            <div class="highlight-text">
+              @if (slide.value) {
+                <p class="display-4 fw-medium text-tabular mb-1">{{ slide.value }}</p>
+              }
+              <h2 class="h5 text-reset mb-1">{{ slide.title | transloco }}</h2>
+              <p class="mb-3">{{ slide.text | transloco: slide.params }}</p>
+              @if (slide.action; as action) {
+                <a class="btn btn-light" [routerLink]="action.route" [queryParams]="action.queryParams">{{
+                  action.label | transloco
+                }}</a>
+              }
+            </div>
+            <span class="highlight-art d-none d-sm-inline-flex" aria-hidden="true">
+              <i class="ti" [class]="slide.icon"></i>
+            </span>
+          </div>
+        }
+      </div>
+
+      @if (slides().length > 1) {
+        <div class="highlight-controls d-flex align-items-center">
+          <div class="d-flex me-auto">
+            @for (slide of slides(); track slide.id) {
+              <button
+                type="button"
+                class="highlight-dot"
+                [class.active]="$index === active()"
+                [attr.aria-label]="slide.title | transloco"
+                [attr.aria-current]="$index === active() || null"
+                (click)="show($index)"
+              ></button>
+            }
+          </div>
+          <button
+            type="button"
+            class="btn btn-icon btn-icon-sm"
+            [attr.aria-label]="'dashboard.highlights.previous' | transloco"
+            (click)="show(active() - 1)"
+          >
+            <i class="ti ti-chevron-left" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            class="btn btn-icon btn-icon-sm"
+            [attr.aria-label]="
+              (paused() ? 'dashboard.highlights.play' : 'dashboard.highlights.pause') | transloco
+            "
+            (click)="paused.set(!paused())"
+          >
+            <i class="ti" [class]="paused() ? 'ti-player-play' : 'ti-player-pause'" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            class="btn btn-icon btn-icon-sm"
+            [attr.aria-label]="'dashboard.highlights.next' | transloco"
+            (click)="show(active() + 1)"
+          >
+            <i class="ti ti-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      }
+    }
+  }
+</section>

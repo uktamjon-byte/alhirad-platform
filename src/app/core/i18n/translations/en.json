@@ -846,5 +846,104 @@
         "saved": "Theme generation now uses {{model}} by default."
       }
     }
+  },
+  "dashboard": {
+    "refresh": "Refresh",
+    "updated": "Dashboard updated",
+    "viewAll": "View all",
+    "states": {
+      "errorMessage": "Check your connection and try again."
+    },
+    "highlights": {
+      "label": "Highlights",
+      "previous": "Previous slide",
+      "next": "Next slide",
+      "pause": "Pause slides",
+      "play": "Play slides",
+      "reviewTitle": "Themes awaiting review",
+      "reviewText": "The oldest has been waiting since {{date}}",
+      "reviewAction": "Review themes",
+      "studentsTitle": "Students not in a group",
+      "studentsAction": "View students",
+      "teachersTitle": "Teachers without groups",
+      "teachersText": "Teachers without groups: {{count}}",
+      "teachersAction": "View teachers",
+      "ratingTitle": "Average student rating out of 5",
+      "ratingText": "Ratings in total: {{count}}",
+      "ratingAction": "View ratings",
+      "clearTitle": "Everything is up to date",
+      "clearText": "Themes to review and people without a group will appear here.",
+      "loadError": "Couldn’t load the highlights"
+    },
+    "overview": {
+      "loadError": "Couldn’t load the overview",
+      "awaitingReview": "Awaiting review",
+      "studentsWithoutGroup": "Not in a group: {{count}}",
+      "allStudentsGrouped": "Every student is in a group",
+      "teachersWithoutGroups": "Without groups: {{count}}",
+      "allTeachersHaveGroups": "Every teacher has a group",
+      "levelsInUse": "Levels in use: {{count}}",
+      "themesTotal": "Themes in total: {{count}}"
+    },
+    "review": {
+      "title": "Awaiting review",
+      "viewAllLabel": "View all themes awaiting review",
+      "waitingSince": "Waiting since {{date}}",
+      "emptyTitle": "Nothing waiting for review",
+      "emptyMessage": "New and edited themes appear here until they’re reviewed.",
+      "loadError": "Couldn’t load the themes awaiting review",
+      "daysOne": "{{count}} day",
+      "daysFew": "{{count}} days",
+      "daysMany": "{{count}} days",
+      "daysOther": "{{count}} days",
+      "today": "Today"
+    },
+    "quickActions": {
+      "title": "Quick actions",
+      "openLibrary": "Open the library"
+    },
+    "levels": {
+      "title": "Groups by level",
+      "viewAllLabel": "View all groups",
+      "loadError": "Couldn’t load the groups by level",
+      "emptyTitle": "No groups yet",
+      "emptyMessage": "Groups appear here by level once they’re created.",
+      "groupCountOne": "{{count}} group",
+      "groupCountFew": "{{count}} groups",
+      "groupCountMany": "{{count}} groups",
+      "groupCountOther": "{{count}} groups",
+      "studentCountOne": "{{count}} student",
+      "studentCountFew": "{{count}} students",
+      "studentCountMany": "{{count}} students",
+      "studentCountOther": "{{count}} students"
+    },
+    "ai": {
+      "title": "AI generation",
+      "manage": "Manage models",
+      "defaultModel": "Default model: {{model}}",
+      "loadError": "Couldn’t load the AI settings",
+      "emptyTitle": "No AI features yet",
+      "emptyMessage": "AI features appear here once they’re set up."
+    },
+    "feedback": {
+      "title": "Student feedback",
+      "viewAllLabel": "View all teacher ratings",
+      "outOf": "{{score}} / {{max}}",
+      "emptyTitle": "No feedback yet",
+      "emptyMessage": "Student ratings of lessons appear here.",
+      "loadError": "Couldn’t load the student feedback",
+      "average": "Average out of 5",
+      "perWeek": "Ratings per week",
+      "week": "Week of {{date}}. Ratings: {{count}}",
+      "thisWeek": "This week"
+    },
+    "themeStatus": {
+      "title": "Theme status",
+      "viewAllLabel": "View all themes",
+      "loadError": "Couldn’t load the theme status",
+      "emptyTitle": "No themes yet",
+      "emptyMessage": "Themes appear here by status once they’re created.",
+      "approved": "Approved"
+    }
   }
 }

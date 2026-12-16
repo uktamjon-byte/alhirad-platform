@@ -1,0 +1,56 @@
+@import '../../../../../../styles/tokens/sass-context';
+
+// Wraps under the average when the card is narrow.
+.weeks {
+  flex-basis: $app-chart-min-width;
+  min-inline-size: 0;
+}
+
+.weeks-bars {
+  display: flex;
+  gap: $spacer * 0.5;
+}
+
+.week {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  text-align: center;
+}
+
+.week-track {
+  display: flex;
+  align-items: flex-end;
+  block-size: $app-chart-height;
+}
+
+// A week without ratings keeps a thin line, so the bar isn't simply missing.
+.week-bar {
+  flex: 1;
+  min-block-size: $border-width * 2;
+  border-radius: $border-radius-sm;
+  background: var(--bs-primary-border-subtle);
+  transform-origin: bottom;
+  animation: app-week-grow $app-transition-slow $app-transition-easing both;
+}
+
+.week-current {
+  .week-bar {
+    background: var(--bs-primary);
+  }
+
+  .week-count {
+    font-weight: $font-weight-medium;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .week-bar {
+    animation: none;
+  }
+}
+
+@keyframes app-week-grow {
+  from {
+    scale: 1 0;
+  }
+}

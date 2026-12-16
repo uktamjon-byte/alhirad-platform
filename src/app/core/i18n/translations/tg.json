@@ -846,5 +846,104 @@
         "saved": "Акнун тавлиди мавзӯъҳо бо пешфарз {{model}}-ро истифода мебарад."
       }
     }
+  },
+  "dashboard": {
+    "refresh": "Навсозӣ",
+    "updated": "Лавҳа навсозӣ шуд",
+    "viewAll": "Ҳама",
+    "states": {
+      "errorMessage": "Пайвастро санҷед ва дубора кӯшиш кунед."
+    },
+    "highlights": {
+      "label": "Муҳимтаринҳо",
+      "previous": "Слайди қаблӣ",
+      "next": "Слайди навбатӣ",
+      "pause": "Боздоштани слайдҳо",
+      "play": "Оғози слайдҳо",
+      "reviewTitle": "Мавзӯъҳо дар интизори баррасӣ",
+      "reviewText": "Қадимтаринаш аз {{date}} интизор аст",
+      "reviewAction": "Баррасии мавзӯъҳо",
+      "studentsTitle": "Донишҷӯёни бе гурӯҳ",
+      "studentsAction": "Дидани донишҷӯён",
+      "teachersTitle": "Муаллимони бе гурӯҳ",
+      "teachersText": "Муаллимони бе гурӯҳ: {{count}}",
+      "teachersAction": "Дидани муаллимон",
+      "ratingTitle": "Баҳои миёнаи донишҷӯён аз 5",
+      "ratingText": "Ҳамагӣ баҳоҳо: {{count}}",
+      "ratingAction": "Дидани баҳоҳо",
+      "clearTitle": "Ҳамааш дар тартиб аст",
+      "clearText": "Мавзӯъҳо барои баррасӣ ва донишҷӯёну муаллимони бе гурӯҳ дар ин ҷо пайдо мешаванд.",
+      "loadError": "Муҳимтаринҳо бор карда нашуданд"
+    },
+    "overview": {
+      "loadError": "Хулоса бор карда нашуд",
+      "awaitingReview": "Дар интизори баррасӣ",
+      "studentsWithoutGroup": "Бе гурӯҳ: {{count}}",
+      "allStudentsGrouped": "Ҳамаи донишҷӯён дар гурӯҳҳо ҳастанд",
+      "teachersWithoutGroups": "Бе гурӯҳ: {{count}}",
+      "allTeachersHaveGroups": "Ҳар муаллим гурӯҳ дорад",
+      "levelsInUse": "Сатҳҳои истифодашаванда: {{count}}",
+      "themesTotal": "Ҳамагӣ мавзӯъҳо: {{count}}"
+    },
+    "review": {
+      "title": "Дар интизори баррасӣ",
+      "viewAllLabel": "Ҳамаи мавзӯъҳои интизори баррасӣ",
+      "waitingSince": "Аз {{date}} интизор аст",
+      "emptyTitle": "Чизе барои баррасӣ нест",
+      "emptyMessage": "Мавзӯъҳои нав ва тағйирёфта то баррасӣ дар ин ҷо пайдо мешаванд.",
+      "loadError": "Мавзӯъҳои интизори баррасӣ бор карда нашуданд",
+      "daysOne": "{{count}} рӯз",
+      "daysFew": "{{count}} рӯз",
+      "daysMany": "{{count}} рӯз",
+      "daysOther": "{{count}} рӯз",
+      "today": "Имрӯз"
+    },
+    "quickActions": {
+      "title": "Амалҳои зуд",
+      "openLibrary": "Кушодани китобхона"
+    },
+    "levels": {
+      "title": "Гурӯҳҳо аз рӯи сатҳ",
+      "viewAllLabel": "Ҳамаи гурӯҳҳо",
+      "loadError": "Гурӯҳҳо аз рӯи сатҳ бор карда нашуданд",
+      "emptyTitle": "Ҳоло гурӯҳҳо нестанд",
+      "emptyMessage": "Гурӯҳҳо пас аз эҷод аз рӯи сатҳ дар ин ҷо пайдо мешаванд.",
+      "groupCountOne": "{{count}} гурӯҳ",
+      "groupCountFew": "{{count}} гурӯҳ",
+      "groupCountMany": "{{count}} гурӯҳ",
+      "groupCountOther": "{{count}} гурӯҳ",
+      "studentCountOne": "{{count}} донишҷӯ",
+      "studentCountFew": "{{count}} донишҷӯ",
+      "studentCountMany": "{{count}} донишҷӯ",
+      "studentCountOther": "{{count}} донишҷӯ"
+    },
+    "ai": {
+      "title": "Тавлиди зеҳни сунъӣ",
+      "manage": "Идоракунии моделҳо",
+      "defaultModel": "Модели пешфарз: {{model}}",
+      "loadError": "Танзимоти зеҳни сунъӣ бор карда нашуданд",
+      "emptyTitle": "Ҳоло функсияҳои зеҳни сунъӣ нестанд",
+      "emptyMessage": "Функсияҳои зеҳни сунъӣ пас аз танзим дар ин ҷо пайдо мешаванд."
+    },
+    "feedback": {
+      "title": "Фикрҳои донишҷӯён",
+      "viewAllLabel": "Ҳамаи баҳоҳои муаллимон",
+      "outOf": "{{score}} / {{max}}",
+      "emptyTitle": "Ҳоло фикре нест",
+      "emptyMessage": "Баҳоҳои донишҷӯён ба дарсҳо дар ин ҷо пайдо мешаванд.",
+      "loadError": "Фикрҳои донишҷӯён бор карда нашуданд",
+      "average": "Баҳои миёна аз 5",
+      "perWeek": "Баҳоҳо аз рӯи ҳафта",
+      "week": "Ҳафта аз {{date}}. Баҳоҳо: {{count}}",
+      "thisWeek": "Ҳамин ҳафта"
+    },
+    "themeStatus": {
+      "title": "Ҳолати мавзӯъҳо",
+      "viewAllLabel": "Ҳамаи мавзӯъҳо",
+      "loadError": "Ҳолати мавзӯъҳо бор карда нашуд",
+      "emptyTitle": "Ҳоло мавзӯъҳо нестанд",
+      "emptyMessage": "Мавзӯъҳо пас аз эҷод аз рӯи ҳолат дар ин ҷо пайдо мешаванд.",
+      "approved": "Тасдиқшуда"
+    }
   }
 }
