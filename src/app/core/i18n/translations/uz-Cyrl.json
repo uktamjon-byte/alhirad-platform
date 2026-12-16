@@ -7,6 +7,7 @@
       "usersAgents": "Фойдаланувчилар / Агентлар",
       "teachers": "Ўқитувчилар",
       "students": "Ўқувчилар",
+      "roles": "Роллар",
       "groups": "Гуруҳлар",
       "attendance": "Давомат",
       "education": "Таълим",
@@ -46,7 +47,8 @@
       "createTask": "Топшириқ яратиш",
       "generateWithAi": "Сунъий интеллект билан яратиш",
       "uploadFile": "Файл юклаш",
-      "createGroup": "Гуруҳ яратиш"
+      "createGroup": "Гуруҳ яратиш",
+      "createRole": "Рол яратиш"
     }
   },
   "status": {
@@ -55,7 +57,11 @@
     "goHome": "Бош саҳифага ўтиш"
   },
   "roles": {
-    "administrator": "Администратор"
+    "admin": "Админ",
+    "mainAdmin": "Бош админ",
+    "administrator": "Администратор",
+    "teacher": "Ўқитувчи",
+    "student": "Ўқувчи"
   },
   "common": {
     "cancel": "Бекор қилиш",
@@ -945,5 +951,88 @@
       "emptyMessage": "Мавзулар яратилгандан кейин шу ерда ҳолати бўйича кўринади.",
       "approved": "Тасдиқланган"
     }
+  },
+  "rolesPage": {
+    "crumbs": {
+      "role": "Рол"
+    },
+    "columns": {
+      "role": "Рол",
+      "actions": "Амаллар"
+    },
+    "fields": {
+      "name": "Номи",
+      "description": "Тавсиф",
+      "type": "Тури",
+      "users": "Фойдаланувчилар",
+      "updated": "Ўзгартирилган"
+    },
+    "types": {
+      "system": "Тизимли",
+      "custom": "Қўшимча"
+    },
+    "toolbar": {
+      "search": "Ролларни қидириш",
+      "searchPlaceholder": "Ном бўйича қидириш",
+      "allTypes": "Барча турлар",
+      "system": "Тизимли",
+      "custom": "Қўшимча"
+    },
+    "actions": {
+      "edit": "Таҳрирлаш",
+      "editFor": "{{name}} ни таҳрирлаш",
+      "delete": "Ўчириш",
+      "deleteFor": "{{name}} ни ўчириш"
+    },
+    "dialog": {
+      "editTitle": "Ролни таҳрирлаш",
+      "create": "Яратиш"
+    },
+    "errors": {
+      "nameTaken": "Бу номли рол аллақачон мавжуд."
+    },
+    "create": {
+      "success": "«{{name}}» роли яратилди"
+    },
+    "edit": {
+      "success": "«{{name}}» роли сақланди"
+    },
+    "delete": {
+      "title": "«{{name}}» ўчирилсинми?",
+      "message": "Бу рол бутунлай ўчирилади.",
+      "success": "«{{name}}» роли ўчирилди",
+      "blockedTitle": "«{{name}}» ни ўчириб бўлмайди",
+      "blockedMessageOne": "{{count}} та фойдаланувчида бу рол бор. Аввал бошқа рол тайинланг.",
+      "blockedMessageFew": "{{count}} та фойдаланувчида бу рол бор. Аввал бошқа рол тайинланг.",
+      "blockedMessageMany": "{{count}} та фойдаланувчида бу рол бор. Аввал бошқа рол тайинланг.",
+      "blockedMessageOther": "{{count}} та фойдаланувчида бу рол бор. Аввал бошқа рол тайинланг."
+    },
+    "view": {
+      "summary": "Рол хулосаси",
+      "about": "Рол ҳақида",
+      "systemNote": "Бу тизимга ўрнатилган рол. Уни таҳрирлаб ёки ўчириб бўлмайди."
+    },
+    "noDescription": "Тавсиф йўқ",
+    "backToList": "Роллар рўйхатига",
+    "states": {
+      "emptyTitle": "Ҳали роллар йўқ",
+      "noCustomTitle": "Ҳали қўшимча роллар йўқ",
+      "emptyMessage": "Сиз яратган роллар шу ерда кўринади.",
+      "noResultsTitle": "Филтрларингизга мос рол йўқ",
+      "noResultsMessage": "Бошқа ном ёки турни синаб кўринг.",
+      "errorTitle": "Ролларни юклаб бўлмади",
+      "errorMessage": "Уланишни текширинг ва қайта уриниб кўринг.",
+      "loadErrorTitle": "Ролни юклаб бўлмади",
+      "notFoundTitle": "Рол топилмади",
+      "notFoundMessage": "Эҳтимол, у ўчирилган ёки ҳавола нотўғри."
+    },
+    "userCountOne": "{{count}} та фойдаланувчи",
+    "userCountFew": "{{count}} та фойдаланувчи",
+    "userCountMany": "{{count}} та фойдаланувчи",
+    "userCountOther": "{{count}} та фойдаланувчи",
+    "resultCountOne": "{{count}} та рол",
+    "resultCountFew": "{{count}} та рол",
+    "resultCountMany": "{{count}} та рол",
+    "resultCountOther": "{{count}} та рол"
   }
 }

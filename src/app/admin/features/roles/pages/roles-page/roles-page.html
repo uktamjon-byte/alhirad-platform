@@ -1,0 +1,75 @@
+<app-admin-page-header [title]="'admin.nav.roles' | transloco">
+  <div class="d-flex flex-wrap align-items-start gap-2">
+    <button type="button" class="btn btn-primary" (click)="openDialog()">
+      <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createRole' | transloco }}
+    </button>
+  </div>
+</app-admin-page-header>
+
+<section #results class="card" tabindex="-1" [attr.aria-label]="'admin.nav.roles' | transloco">
+  <app-roles-toolbar
+    class="card-body"
+    [search]="state().search"
+    [type]="state().type"
+    (searchChange)="update({ search: $event })"
+    (typeChange)="update({ type: $event })"
+  />
+
+  <p class="visually-hidden" aria-live="polite">
+    @if (rows() && !loading() && !failed()) {
+      {{ resultCount().key | transloco: { count: resultCount().count } }}
+    }
+  </p>
+
+  @if (failed()) {
+    <app-empty-state
+      class="border-top"
+      variant="error"
+      [title]="'rolesPage.states.errorTitle'"
+      [message]="'rolesPage.states.errorMessage'"
+    >
+      <button type="button" class="btn btn-label-secondary" [disabled]="loading()" (click)="load()">
+        @if (loading()) {
+          <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+        } @else {
+          <i class="ti ti-refresh me-1" aria-hidden="true"></i>
+        }
+        {{ 'common.tryAgain' | transloco }}
+      </button>
+    </app-empty-state>
+  } @else if (rows(); as list) {
+    @if (list.length > 0) {
+      <div [class.opacity-50]="loading()" [attr.aria-busy]="loading()">
+        <app-roles-table [items]="list" (action)="onAction($event)" />
+      </div>
+    } @else if (empty()) {
+      <app-empty-state
+        class="border-top"
+        icon="ti-shield-lock"
+        [title]="state().type === 'custom' ? 'rolesPage.states.noCustomTitle' : 'rolesPage.states.emptyTitle'"
+        [message]="'rolesPage.states.emptyMessage'"
+      >
+        <button type="button" class="btn btn-primary" (click)="openDialog()">
+          <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createRole' | transloco }}
+        </button>
+      </app-empty-state>
+    } @else {
+      <app-empty-state
+        class="border-top"
+        icon="ti-search"
+        [title]="'rolesPage.states.noResultsTitle'"
+        [message]="'rolesPage.states.noResultsMessage'"
+      >
+        <button type="button" class="btn btn-link" (click)="clearFilters()">
+          {{ 'common.clearFilters' | transloco }}
+        </button>
+      </app-empty-state>
+    }
+  } @else {
+    <div class="d-flex justify-content-center border-top py-5" aria-busy="true">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+      </div>
+    </div>
+  }
+</section>

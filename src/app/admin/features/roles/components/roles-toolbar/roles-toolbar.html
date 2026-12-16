@@ -1,0 +1,26 @@
+<p-iconfield class="roles-search">
+  <p-inputicon class="ti ti-search" />
+  <input
+    pInputText
+    id="roles-search"
+    type="search"
+    class="w-100"
+    autocomplete="off"
+    [attr.aria-label]="'rolesPage.toolbar.search' | transloco"
+    [placeholder]="'rolesPage.toolbar.searchPlaceholder' | transloco"
+    [value]="searchText()"
+    (input)="onSearchInput($any($event.target).value)"
+  />
+</p-iconfield>
+
+<p-select
+  inputId="roles-type"
+  [options]="typeOptions()"
+  optionLabel="label"
+  optionValue="value"
+  [ngModel]="type() === 'all' ? null : type()"
+  [showClear]="true"
+  [placeholder]="'rolesPage.toolbar.allTypes' | transloco"
+  [ariaLabel]="'rolesPage.fields.type' | transloco"
+  (onChange)="typeChange.emit($event.value ?? 'all')"
+/>

@@ -1,0 +1,64 @@
+<!--
+  Columns appear as the width allows, so the table never scrolls sideways (B8). Below md, the Role
+  cell also carries the type badge and the user count.
+-->
+<p-table
+  [value]="rows()"
+  dataKey="role.id"
+  [rowTrackBy]="trackById"
+  [rowHover]="true"
+  [scrollable]="true"
+>
+  <ng-template #header>
+    <tr>
+      <th>{{ 'rolesPage.columns.role' | transloco }}</th>
+      <th class="d-none d-md-table-cell">{{ 'rolesPage.fields.type' | transloco }}</th>
+      <th class="d-none d-lg-table-cell">{{ 'rolesPage.fields.description' | transloco }}</th>
+      <th class="d-none d-md-table-cell text-end">{{ 'rolesPage.fields.users' | transloco }}</th>
+      <th class="d-none d-xl-table-cell">{{ 'rolesPage.fields.updated' | transloco }}</th>
+      <th class="table-actions">
+        <span class="visually-hidden">{{ 'rolesPage.columns.actions' | transloco }}</span>
+      </th>
+    </tr>
+  </ng-template>
+
+  <ng-template #body let-row>
+    @let role = row.role;
+    <tr>
+      <td>
+        <a class="role-name fw-medium text-body-emphasis" [routerLink]="['/roles', role.id]">{{ row.name }}</a>
+        <div class="role-meta d-md-none small text-body-secondary">
+          <ng-container [ngTemplateOutlet]="typeBadge" [ngTemplateOutletContext]="{ $implicit: role }" />
+          @let users = userCount(role);
+          <span>{{ users.key | transloco: { count: users.count } }}</span>
+        </div>
+      </td>
+      <td class="d-none d-md-table-cell">
+        <ng-container [ngTemplateOutlet]="typeBadge" [ngTemplateOutletContext]="{ $implicit: role }" />
+      </td>
+      <td class="d-none d-lg-table-cell">
+        @if (role.description) {
+          <div class="role-description text-body-secondary" [attr.title]="role.description">{{ role.description }}</div>
+        } @else {
+          <span class="text-body-secondary" aria-hidden="true">—</span>
+          <span class="visually-hidden">{{ 'rolesPage.noDescription' | transloco }}</span>
+        }
+      </td>
+      <td class="d-none d-md-table-cell text-end text-tabular">{{ number(role.userCount) }}</td>
+      <td class="d-none d-xl-table-cell text-nowrap" [attr.title]="dateTime(role)">{{ date(role) }}</td>
+      <td class="table-actions">
+        @if (!role.systemKey) {
+          <app-role-actions [name]="row.name" (action)="action.emit({ role, action: $event })" />
+        }
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<ng-template #typeBadge let-role>
+  @if (role.systemKey) {
+    <span class="badge bg-label-primary">{{ 'rolesPage.types.system' | transloco }}</span>
+  } @else {
+    <span class="badge bg-label-secondary">{{ 'rolesPage.types.custom' | transloco }}</span>
+  }
+</ng-template>

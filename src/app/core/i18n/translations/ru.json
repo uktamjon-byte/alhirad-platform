@@ -7,6 +7,7 @@
       "usersAgents": "Пользователи / Агенты",
       "teachers": "Преподаватели",
       "students": "Студенты",
+      "roles": "Роли",
       "groups": "Группы",
       "attendance": "Посещаемость",
       "education": "Обучение",
@@ -46,7 +47,8 @@
       "createTask": "Создать задание",
       "generateWithAi": "Сгенерировать с помощью ИИ",
       "uploadFile": "Загрузить файл",
-      "createGroup": "Создать группу"
+      "createGroup": "Создать группу",
+      "createRole": "Создать роль"
     }
   },
   "status": {
@@ -55,7 +57,11 @@
     "goHome": "Перейти на главную"
   },
   "roles": {
-    "administrator": "Администратор"
+    "admin": "Админ",
+    "mainAdmin": "Главный админ",
+    "administrator": "Администратор",
+    "teacher": "Преподаватель",
+    "student": "Студент"
   },
   "common": {
     "cancel": "Отмена",
@@ -945,5 +951,88 @@
       "emptyMessage": "Темы появятся здесь по статусам после создания.",
       "approved": "Одобрено"
     }
+  },
+  "rolesPage": {
+    "crumbs": {
+      "role": "Роль"
+    },
+    "columns": {
+      "role": "Роль",
+      "actions": "Действия"
+    },
+    "fields": {
+      "name": "Название",
+      "description": "Описание",
+      "type": "Тип",
+      "users": "Пользователи",
+      "updated": "Изменена"
+    },
+    "types": {
+      "system": "Системная",
+      "custom": "Собственная"
+    },
+    "toolbar": {
+      "search": "Поиск ролей",
+      "searchPlaceholder": "Поиск по названию",
+      "allTypes": "Все типы",
+      "system": "Системные",
+      "custom": "Собственные"
+    },
+    "actions": {
+      "edit": "Изменить",
+      "editFor": "Изменить {{name}}",
+      "delete": "Удалить",
+      "deleteFor": "Удалить {{name}}"
+    },
+    "dialog": {
+      "editTitle": "Изменение роли",
+      "create": "Создать"
+    },
+    "errors": {
+      "nameTaken": "Роль с таким названием уже существует."
+    },
+    "create": {
+      "success": "Роль «{{name}}» создана"
+    },
+    "edit": {
+      "success": "Роль «{{name}}» сохранена"
+    },
+    "delete": {
+      "title": "Удалить «{{name}}»?",
+      "message": "Роль будет удалена безвозвратно.",
+      "success": "Роль «{{name}}» удалена",
+      "blockedTitle": "Нельзя удалить «{{name}}»",
+      "blockedMessageOne": "Эта роль есть у {{count}} пользователя. Сначала назначьте ему другую роль.",
+      "blockedMessageFew": "Эта роль есть у {{count}} пользователей. Сначала назначьте им другую роль.",
+      "blockedMessageMany": "Эта роль есть у {{count}} пользователей. Сначала назначьте им другую роль.",
+      "blockedMessageOther": "Эта роль есть у {{count}} пользователей. Сначала назначьте им другую роль."
+    },
+    "view": {
+      "summary": "Сводка по роли",
+      "about": "О роли",
+      "systemNote": "Это встроенная роль. Её нельзя изменить или удалить."
+    },
+    "noDescription": "Нет описания",
+    "backToList": "К списку ролей",
+    "states": {
+      "emptyTitle": "Ролей пока нет",
+      "noCustomTitle": "Собственных ролей пока нет",
+      "emptyMessage": "Здесь появятся созданные роли.",
+      "noResultsTitle": "Нет ролей по вашим фильтрам",
+      "noResultsMessage": "Попробуйте другое название или тип.",
+      "errorTitle": "Не удалось загрузить роли",
+      "errorMessage": "Проверьте подключение и попробуйте снова.",
+      "loadErrorTitle": "Не удалось загрузить роль",
+      "notFoundTitle": "Роль не найдена",
+      "notFoundMessage": "Возможно, она удалена или ссылка неверна."
+    },
+    "userCountOne": "{{count}} пользователь",
+    "userCountFew": "{{count}} пользователя",
+    "userCountMany": "{{count}} пользователей",
+    "userCountOther": "{{count}} пользователя",
+    "resultCountOne": "{{count}} роль",
+    "resultCountFew": "{{count}} роли",
+    "resultCountMany": "{{count}} ролей",
+    "resultCountOther": "{{count}} роли"
   }
 }

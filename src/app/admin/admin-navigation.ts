@@ -51,6 +51,7 @@ export const navigation: readonly NavSection[] = [
           { label: 'admin.nav.students', route: '/users/students' }
         ]
       },
+      { label: 'admin.nav.roles', icon: 'ti-shield-lock', route: '/roles' },
       { label: 'admin.nav.groups', icon: 'ti-users-group', route: '/groups' },
       { label: 'admin.nav.attendance', icon: 'ti-calendar-check', route: '/attendance' }
     ]

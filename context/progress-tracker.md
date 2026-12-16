@@ -389,6 +389,15 @@
 
 The design-system Part B changes are approved. Everything is uncommitted.
 
+[14-roles.md](./features/14-roles.md), written, approved (D1–D8), and built in one slice on 2026-12-16.
+
+- **Built:** the Roles menu entry, `/roles` (list, search, type filter), `/roles/:id`, the create and edit dialog, and delete with its in-use block. No permissions and no role assignment. §B.2 and `product-scope.md` now put roles management in the current phase.
+- **Bundle:** initial 506.30 kB, with `roles-routes` a lazy 28.07 kB.
+- **Checked** in headless Chrome against the production build: every flow and state, focus, URL state and Back, and no overflow or console errors in four languages, light and dark, at 320, 768, and 1280px. The check found the type filter too wide at 320px as three buttons, so it became a select.
+- **Restyled** the details page the same day, after the user found it poorly styled: stat tiles and an About card, as on the group page.
+- **Not checked:** the menu entry in the rail and off-canvas sidebars, and the "outdated count" delete refusal, which the mock can't produce.
+- **Next:** the user's review, then commit. Tajik and Uzbek text needs a native speaker.
+
 ## Next steps
 
 1. Write `05-library.md`, the first consumer of the Part B standards, and build it, including the shared `Intl` number and plural helper.
@@ -402,7 +411,7 @@ Carried from `product-overview.md` (not re-resolved here, just indexed):
 - Student authentication method; student self-registration vs. admin-created.
 - Password reset flow for all user types.
 - Activation-code workflow/expiration rules.
-- Whether role/permission deletion is supported.
+- Whether permission deletion is supported (roles decided 2026-12-16).
 - Whether Users/Agents, Teachers, Students share one underlying `User` model.
 - Theme/task approval workflow and responsible roles; task-uniqueness definition.
 - Preference (language/theme) account-vs-device scoping. Interim: saved per browser.
@@ -424,7 +433,6 @@ New, from the admin dashboard shell. An interim keeps the build moving and isn't
 | Do list pages keep actions in the page header, or in the table toolbar as Vuexy does? | Decides the pattern for every list page. | Page header |
 | Which roles see which menu items and actions, and what are the permission keys? | Only the §B.3, §B.6, §B.9, and §B.12 constraints are defined. | Mock user sees everything |
 | Should Lessons have a menu entry? | Attendance (§B.13) happens "after a lesson starts", but Lessons is blocked on the missing PDF. | No Lessons entry; Attendance is a placeholder |
-| Should Roles & Permissions have a read-only page this phase? | Only enforcement is current-phase. | No menu item |
 | Do we want a footer, and what goes in it? | Vuexy's holds only vendor links; ours has no defined content. | No footer |
 | What are "top management" in the role model, and how do Admin, Main admin, and Administrator differ? | §A, §B.3, and §B.12 use the term, but the §B.2 role list doesn't. Role labels and menu filtering depend on it. | Mock role "Administrator" |
 | Should sidebar collapse persist across reloads? | It isn't listed under Preferences. Vuexy saves it to `localStorage`, on desktop only. | Not persisted |
@@ -497,6 +505,14 @@ New, from the Dashboard spec ([13-dashboard.md → Dependencies](./features/13-d
 |---|---|---|
 | Which widgets each role sees, including teachers and top management (the D1 matrix) | Widget visibility; reuses module permissions | Mock user sees every widget |
 | One summary endpoint or each module's own endpoints (D8) | `DashboardService` is the only integration point | In-memory mock from each module's seed |
+
+New, from the Roles spec ([14-roles.md → Dependencies](./features/14-roles.md#dependencies)). D1–D8 were decided on 2026-12-16. Still open:
+
+| Question | Why it matters | Interim |
+|---|---|---|
+| Who may manage roles, and the permission keys | Route access and action visibility | Mock user sees everything |
+| Whether a user whose role changes must sign in again (§A) | When a new role takes effect | Not built |
+| The backend contract, including how it identifies system roles | `RolesService` is the only integration point | In-memory mock |
 
 Shell assumptions to confirm:
 - Sidebar sections, order, labels, and route paths are as in the shell spec.

@@ -1,0 +1,31 @@
+// No fixed widths on names: they wrap, so the table never scrolls sideways (B8). Which columns show
+// is set in the template.
+.role-name {
+  overflow-wrap: anywhere;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
+
+// What the hidden columns would show, under the name.
+.role-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-block-start: 0.25rem;
+}
+
+// Long descriptions stay two lines in the list, with the full text in the tooltip.
+.role-description {
+  min-inline-size: 9rem;
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}

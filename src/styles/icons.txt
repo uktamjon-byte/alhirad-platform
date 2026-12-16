@@ -38,6 +38,7 @@ ti-plus
 ti-refresh
 ti-search
 ti-selector
+ti-shield-lock
 ti-smart-home
 ti-sparkles
 ti-stairs-up

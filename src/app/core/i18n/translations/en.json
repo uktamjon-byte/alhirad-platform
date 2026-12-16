@@ -7,6 +7,7 @@
       "usersAgents": "Users / Agents",
       "teachers": "Teachers",
       "students": "Students",
+      "roles": "Roles",
       "groups": "Groups",
       "attendance": "Attendance",
       "education": "Education",
@@ -46,7 +47,8 @@
       "createTask": "Create task",
       "generateWithAi": "Generate with AI",
       "uploadFile": "Upload file",
-      "createGroup": "Create group"
+      "createGroup": "Create group",
+      "createRole": "Create role"
     }
   },
   "status": {
@@ -55,7 +57,11 @@
     "goHome": "Go to home page"
   },
   "roles": {
-    "administrator": "Administrator"
+    "admin": "Admin",
+    "mainAdmin": "Main admin",
+    "administrator": "Administrator",
+    "teacher": "Teacher",
+    "student": "Student"
   },
   "common": {
     "cancel": "Cancel",
@@ -945,5 +951,88 @@
       "emptyMessage": "Themes appear here by status once they’re created.",
       "approved": "Approved"
     }
+  },
+  "rolesPage": {
+    "crumbs": {
+      "role": "Role"
+    },
+    "columns": {
+      "role": "Role",
+      "actions": "Actions"
+    },
+    "fields": {
+      "name": "Name",
+      "description": "Description",
+      "type": "Type",
+      "users": "Users",
+      "updated": "Updated"
+    },
+    "types": {
+      "system": "System",
+      "custom": "Custom"
+    },
+    "toolbar": {
+      "search": "Search roles",
+      "searchPlaceholder": "Search by name",
+      "allTypes": "All types",
+      "system": "System",
+      "custom": "Custom"
+    },
+    "actions": {
+      "edit": "Edit",
+      "editFor": "Edit {{name}}",
+      "delete": "Delete",
+      "deleteFor": "Delete {{name}}"
+    },
+    "dialog": {
+      "editTitle": "Edit role",
+      "create": "Create"
+    },
+    "errors": {
+      "nameTaken": "A role with this name already exists."
+    },
+    "create": {
+      "success": "Role “{{name}}” created"
+    },
+    "edit": {
+      "success": "Role “{{name}}” saved"
+    },
+    "delete": {
+      "title": "Delete “{{name}}”?",
+      "message": "This role will be removed permanently.",
+      "success": "Role “{{name}}” deleted",
+      "blockedTitle": "Can’t delete “{{name}}”",
+      "blockedMessageOne": "{{count}} user has this role. Give them another role first.",
+      "blockedMessageFew": "{{count}} users have this role. Give them another role first.",
+      "blockedMessageMany": "{{count}} users have this role. Give them another role first.",
+      "blockedMessageOther": "{{count}} users have this role. Give them another role first."
+    },
+    "view": {
+      "summary": "Role summary",
+      "about": "About",
+      "systemNote": "This is a built-in role. It can’t be edited or deleted."
+    },
+    "noDescription": "No description",
+    "backToList": "Back to roles",
+    "states": {
+      "emptyTitle": "No roles yet",
+      "noCustomTitle": "No custom roles yet",
+      "emptyMessage": "Roles you create will be listed here.",
+      "noResultsTitle": "No roles match your filters",
+      "noResultsMessage": "Try a different name or type.",
+      "errorTitle": "Couldn’t load roles",
+      "errorMessage": "Check your connection and try again.",
+      "loadErrorTitle": "Couldn’t load the role",
+      "notFoundTitle": "Role not found",
+      "notFoundMessage": "The role may have been deleted, or the link may be wrong."
+    },
+    "userCountOne": "{{count}} user",
+    "userCountFew": "{{count}} users",
+    "userCountMany": "{{count}} users",
+    "userCountOther": "{{count}} users",
+    "resultCountOne": "{{count}} role",
+    "resultCountFew": "{{count}} roles",
+    "resultCountMany": "{{count}} roles",
+    "resultCountOther": "{{count}} roles"
   }
 }

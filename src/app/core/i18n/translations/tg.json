@@ -7,6 +7,7 @@
       "usersAgents": "Корбарон / Агентҳо",
       "teachers": "Муаллимон",
       "students": "Донишҷӯён",
+      "roles": "Нақшҳо",
       "groups": "Гурӯҳҳо",
       "attendance": "Ҳозиршавӣ",
       "education": "Таълим",
@@ -46,7 +47,8 @@
       "createTask": "Эҷоди вазифа",
       "generateWithAi": "Тавлид бо зеҳни сунъӣ",
       "uploadFile": "Боргузории файл",
-      "createGroup": "Эҷоди гурӯҳ"
+      "createGroup": "Эҷоди гурӯҳ",
+      "createRole": "Эҷоди нақш"
     }
   },
   "status": {
@@ -55,7 +57,11 @@
     "goHome": "Ба саҳифаи асосӣ гузаштан"
   },
   "roles": {
-    "administrator": "Маъмур"
+    "admin": "Админ",
+    "mainAdmin": "Админи асосӣ",
+    "administrator": "Маъмур",
+    "teacher": "Муаллим",
+    "student": "Донишҷӯ"
   },
   "common": {
     "cancel": "Бекор кардан",
@@ -945,5 +951,88 @@
       "emptyMessage": "Мавзӯъҳо пас аз эҷод аз рӯи ҳолат дар ин ҷо пайдо мешаванд.",
       "approved": "Тасдиқшуда"
     }
+  },
+  "rolesPage": {
+    "crumbs": {
+      "role": "Нақш"
+    },
+    "columns": {
+      "role": "Нақш",
+      "actions": "Амалҳо"
+    },
+    "fields": {
+      "name": "Ном",
+      "description": "Тавсиф",
+      "type": "Навъ",
+      "users": "Корбарон",
+      "updated": "Тағйир дода шуд"
+    },
+    "types": {
+      "system": "Системавӣ",
+      "custom": "Иловагӣ"
+    },
+    "toolbar": {
+      "search": "Ҷустуҷӯи нақшҳо",
+      "searchPlaceholder": "Ҷустуҷӯ аз рӯи ном",
+      "allTypes": "Ҳамаи навъҳо",
+      "system": "Системавӣ",
+      "custom": "Иловагӣ"
+    },
+    "actions": {
+      "edit": "Таҳрир",
+      "editFor": "Таҳрири {{name}}",
+      "delete": "Нест кардан",
+      "deleteFor": "Нест кардани {{name}}"
+    },
+    "dialog": {
+      "editTitle": "Таҳрири нақш",
+      "create": "Эҷод кардан"
+    },
+    "errors": {
+      "nameTaken": "Нақш бо ин ном аллакай вуҷуд дорад."
+    },
+    "create": {
+      "success": "Нақши «{{name}}» эҷод шуд"
+    },
+    "edit": {
+      "success": "Нақши «{{name}}» нигоҳ дошта шуд"
+    },
+    "delete": {
+      "title": "«{{name}}» нест карда шавад?",
+      "message": "Ин нақш пурра нест карда мешавад.",
+      "success": "Нақши «{{name}}» нест карда шуд",
+      "blockedTitle": "«{{name}}»-ро нест кардан мумкин нест",
+      "blockedMessageOne": "{{count}} корбар ин нақшро дорад. Аввал нақши дигар таъин кунед.",
+      "blockedMessageFew": "{{count}} корбар ин нақшро дорад. Аввал нақши дигар таъин кунед.",
+      "blockedMessageMany": "{{count}} корбар ин нақшро дорад. Аввал нақши дигар таъин кунед.",
+      "blockedMessageOther": "{{count}} корбар ин нақшро дорад. Аввал нақши дигар таъин кунед."
+    },
+    "view": {
+      "summary": "Хулосаи нақш",
+      "about": "Дар бораи нақш",
+      "systemNote": "Ин нақши дарунсохт аст. Онро таҳрир ё нест кардан мумкин нест."
+    },
+    "noDescription": "Тавсиф нест",
+    "backToList": "Ба рӯйхати нақшҳо",
+    "states": {
+      "emptyTitle": "Ҳоло нақшҳо нестанд",
+      "noCustomTitle": "Ҳоло нақшҳои иловагӣ нестанд",
+      "emptyMessage": "Нақшҳое, ки эҷод мекунед, дар ин ҷо пайдо мешаванд.",
+      "noResultsTitle": "Нақше ба филтрҳои шумо мувофиқ нест",
+      "noResultsMessage": "Ном ё навъи дигарро санҷед.",
+      "errorTitle": "Нақшҳо бор карда нашуданд",
+      "errorMessage": "Пайвастро санҷед ва дубора кӯшиш кунед.",
+      "loadErrorTitle": "Нақш бор карда нашуд",
+      "notFoundTitle": "Нақш ёфт нашуд",
+      "notFoundMessage": "Шояд он нест карда шудааст ё пайванд нодуруст аст."
+    },
+    "userCountOne": "{{count}} корбар",
+    "userCountFew": "{{count}} корбар",
+    "userCountMany": "{{count}} корбар",
+    "userCountOther": "{{count}} корбар",
+    "resultCountOne": "{{count}} нақш",
+    "resultCountFew": "{{count}} нақш",
+    "resultCountMany": "{{count}} нақш",
+    "resultCountOther": "{{count}} нақш"
   }
 }

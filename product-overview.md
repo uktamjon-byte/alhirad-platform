@@ -61,12 +61,21 @@ See [product-scope.md](./product-scope.md) for the current-phase vs. future-phas
 - Role-based **and** permission-based access control.
 - Initial roles and permissions are predefined and seeded during deployment; the backend maintains a static default definition (backend seed implementation itself is out of scope for this documentation — only frontend requirements/behavior are documented here).
 
+- Roles Management, decided 2026-12-16 (user; see [14-roles.md](./context/features/14-roles.md)):
+  - Viewing, creating, and editing roles is in the current phase. Permissions are not.
+  - The five roles above are **system roles**: view only, never edited or deleted on the Roles page. Roles created by staff are **custom roles**.
+  - A role has a required, unique name and an optional description. Custom names and descriptions are not translated.
+  - Custom roles are deleted permanently, and only when no user has them.
+  - A user has exactly one role. Custom roles are for staff accounts only.
+  - Roles are assigned to users on the Users/Agents pages (§3), not on the Roles page.
+
 **Future**
-- Adding/updating roles, editing role information.
-- Adding/updating permissions, assigning permissions to roles.
+- Adding/updating permissions, assigning permissions to roles. Until then a custom role grants nothing.
 
 **TODO**
-- Whether deletion of roles and permissions should be supported is unresolved.
+- Whether deletion of permissions should be supported is unresolved.
+- Which roles may manage roles, and the permission keys.
+- How Admin, Main admin, and Administrator differ, and whether "top management" is a role.
 
 ### 3. User Management
 **Confirmed**

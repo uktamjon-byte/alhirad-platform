@@ -65,7 +65,7 @@ Visual and responsive rules are in [ui-context.md](../ui-context.md#layout-patte
 - Login, JWT handling, guards, real logout, and real permission enforcement.
 - Page content: dashboard widgets, tables, and forms.
 - Any backend call.
-- Menu entries for Lessons and Accounting (blocked on the missing PDF), Progress, Parent Communication, and Roles & Permissions. Preferences has no page; Profile lives in the user menu.
+- Menu entries for Lessons and Accounting (blocked on the missing PDF), Progress, Parent Communication, and Permissions. Roles got an entry on 2026-12-16 with [14-roles.md](./14-roles.md). Preferences has no page; Profile lives in the user menu.
 - Theme-level "Generate with AI": §B.5 confirms AI generation of descriptions only, so it belongs in the theme editor.
 - From Vuexy: template menu content, `Export`, Settings, Billing, Pricing, FAQ, online status, shortcuts grid, accordion menu behavior, and swipe gestures.
 

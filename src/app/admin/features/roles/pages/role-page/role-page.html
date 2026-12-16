@@ -1,0 +1,106 @@
+<app-admin-page-header [title]="name() ?? ('rolesPage.crumbs.role' | transloco)">
+  @if (role(); as current) {
+    @if (!current.systemKey) {
+      <div class="d-flex flex-wrap align-items-start gap-2">
+        <button type="button" class="btn btn-label-danger" (click)="delete(current)">
+          <i class="ti ti-trash me-1" aria-hidden="true"></i>{{ 'rolesPage.actions.delete' | transloco }}
+        </button>
+        <button type="button" class="btn btn-primary" (click)="edit(current)">
+          <i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ 'rolesPage.actions.edit' | transloco }}
+        </button>
+      </div>
+    }
+  }
+</app-admin-page-header>
+
+@switch (loadState()) {
+  @case ('loading') {
+    <div class="card">
+      <div class="d-flex justify-content-center py-5" aria-busy="true">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+        </div>
+      </div>
+    </div>
+  }
+  @case ('notFound') {
+    <app-empty-state
+      class="card"
+      icon="ti-shield-lock"
+      [title]="'rolesPage.states.notFoundTitle'"
+      [message]="'rolesPage.states.notFoundMessage'"
+    >
+      <a class="btn btn-label-secondary" routerLink="/roles">{{ 'rolesPage.backToList' | transloco }}</a>
+    </app-empty-state>
+  }
+  @case ('failed') {
+    <app-empty-state
+      class="card"
+      variant="error"
+      [title]="'rolesPage.states.loadErrorTitle'"
+      [message]="'rolesPage.states.errorMessage'"
+    >
+      <button type="button" class="btn btn-label-secondary" (click)="load()">
+        <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ 'common.tryAgain' | transloco }}
+      </button>
+    </app-empty-state>
+  }
+  @default {
+    @if (role(); as current) {
+      <!-- Summary: stat tiles, as on the group page. -->
+      <section class="card mb-4" [attr.aria-label]="'rolesPage.view.summary' | transloco">
+        <dl class="row g-0 mb-0">
+          <div class="role-stat col-md-4">
+            <span class="avatar bg-label-primary" aria-hidden="true"><i class="ti ti-shield-lock"></i></span>
+            <div class="min-w-0">
+              <dt class="small text-body-secondary fw-normal">{{ 'rolesPage.fields.type' | transloco }}</dt>
+              <dd class="mb-0">
+                @if (current.systemKey) {
+                  <span class="badge bg-label-primary">{{ 'rolesPage.types.system' | transloco }}</span>
+                } @else {
+                  <span class="badge bg-label-secondary">{{ 'rolesPage.types.custom' | transloco }}</span>
+                }
+              </dd>
+            </div>
+          </div>
+          <div class="role-stat col-md-4">
+            <span class="avatar bg-label-info" aria-hidden="true"><i class="ti ti-users"></i></span>
+            <div class="min-w-0">
+              <dt class="small text-body-secondary fw-normal">{{ 'rolesPage.fields.users' | transloco }}</dt>
+              <dd class="h6 mb-0 text-tabular">{{ userTotal() }}</dd>
+            </div>
+          </div>
+          @if (updated(); as when) {
+            <div class="role-stat col-md-4">
+              <span class="avatar bg-label-success" aria-hidden="true"><i class="ti ti-calendar-check"></i></span>
+              <div class="min-w-0">
+                <dt class="small text-body-secondary fw-normal">{{ 'rolesPage.fields.updated' | transloco }}</dt>
+                <dd class="h6 mb-0" [attr.title]="when.full">{{ when.date }}</dd>
+              </div>
+            </div>
+          }
+        </dl>
+      </section>
+
+      <section class="card" aria-labelledby="role-about-title">
+        <div class="card-body">
+          <h2 id="role-about-title" class="h5 mb-3">{{ 'rolesPage.view.about' | transloco }}</h2>
+          @if (current.description) {
+            <p class="role-text mb-0">{{ current.description }}</p>
+          } @else {
+            <p class="text-body-secondary mb-0">{{ 'rolesPage.noDescription' | transloco }}</p>
+          }
+        </div>
+        @if (current.systemKey) {
+          <div
+            class="card-footer bg-transparent d-flex align-items-start gap-2 small text-body-secondary"
+            role="note"
+          >
+            <i class="ti ti-info-circle fs-5 lh-1" aria-hidden="true"></i>
+            {{ 'rolesPage.view.systemNote' | transloco }}
+          </div>
+        }
+      </section>
+    }
+  }
+}

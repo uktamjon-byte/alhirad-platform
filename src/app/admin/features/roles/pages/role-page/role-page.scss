@@ -1,0 +1,36 @@
+@import '../../../../../../styles/tokens/sass-context';
+
+// Stat tiles, as on the group page: an icon circle beside a label and a value. Stacked with a rule
+// between them on small screens, side by side with a vertical rule from md.
+.role-stat {
+  display: flex;
+  align-items: center;
+  gap: map-get($spacers, 3);
+  padding: map-get($spacers, 4);
+
+  & + & {
+    border-block-start: var(--bs-border-width) solid var(--bs-border-color);
+  }
+
+  @include media-breakpoint-up(md) {
+    & + & {
+      border-block-start: 0;
+      border-inline-start: var(--bs-border-width) solid var(--bs-border-color);
+    }
+  }
+
+  dt {
+    margin-block-end: map-get($spacers, 1);
+  }
+}
+
+// Lets long values wrap inside the flex row.
+.min-w-0 {
+  min-inline-size: 0;
+}
+
+// The description is plain multi-line text: keep its line breaks, and wrap long words.
+.role-text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

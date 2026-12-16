@@ -6,7 +6,7 @@
   font-weight: 400;
   font-display: block;
   src: url('../../../node_modules/@tabler/icons-webfont/dist/fonts/tabler-icons.core.woff2') format('woff2');
-  unicode-range: U+EA05, U+EA06, U+EA39, U+EFF2, U+F824, U+F1F6, U+EA5E, U+F074, U+EA60, U+EA61, U+EA67, U+EA75, U+EA94, U+EA96, U+EA99, U+FB10, U+FB1B, U+EAC5, U+EBBE, U+EDBA, U+F004, U+F005, U+EB6B, U+EBA8, U+EC42, U+EAF8, U+EB04, U+ED45, U+ED46, U+EB0B, U+EB13, U+EB1C, U+EB1D, U+ECDE, U+F6D7, U+EB2E, U+EB30, U+F236, U+EB41, U+EB47, U+EB4D, U+EBF2, U+FA21, U+EB55;
+  unicode-range: U+EA05, U+EA06, U+EA39, U+EFF2, U+F824, U+F1F6, U+EA5E, U+F074, U+EA60, U+EA61, U+EA67, U+EA75, U+EA94, U+EA96, U+EA99, U+FB10, U+FB1B, U+EAC5, U+EBBE, U+EDBA, U+F004, U+F005, U+EB6B, U+EBA8, U+EC42, U+EAF8, U+EB04, U+ED45, U+ED46, U+EB0B, U+EB13, U+EB1C, U+EB1D, U+ED58, U+ECDE, U+F6D7, U+EB2E, U+EB30, U+F236, U+EB41, U+EB47, U+EB4D, U+EBF2, U+FA21, U+EB55;
 }
 
 @font-face {
@@ -224,6 +224,10 @@
 
 .ti-selector:before {
   content: '\eb1d';
+}
+
+.ti-shield-lock:before {
+  content: '\ed58';
 }
 
 .ti-smart-home:before {
