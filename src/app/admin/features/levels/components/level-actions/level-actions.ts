@@ -1,7 +1,8 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 
+import { Access } from '../../../../access/access';
 import { Level, levelLabel } from '../../data/levels.models';
 
 export type LevelAction = 'edit' | 'delete';
@@ -20,6 +21,7 @@ export interface LevelActionEvent {
   host: { class: 'd-inline-flex align-items-center gap-1' }
 })
 export class LevelActions {
+  protected readonly access = inject(Access);
   readonly level = input.required<Level>();
   readonly action = output<LevelAction>();
 

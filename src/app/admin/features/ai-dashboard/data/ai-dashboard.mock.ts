@@ -38,7 +38,12 @@ export function createMockFeatures(): AiFeature[] {
       selectLabel: 'aiDashboard.features.themeContent.selectLabel',
       defaultBadge: 'aiDashboard.features.themeContent.defaultBadge',
       savedMessage: 'aiDashboard.features.themeContent.saved',
-      launch: { kind: 'route', route: '/themes/new', label: 'aiDashboard.launch.generateThemeContent' },
+      launch: {
+        kind: 'route',
+        route: '/themes/new',
+        label: 'aiDashboard.launch.generateThemeContent',
+        target: 'themes:create'
+      },
       defaultModelId: 'claude-opus-5-5'
     }
   ];

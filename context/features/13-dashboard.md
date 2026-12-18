@@ -85,7 +85,7 @@ No role or permission pattern exists in code yet ([architecture.md](../architect
 
 - **A widget appears only when the user may open the module it summarizes.** The dashboard reuses each module's permission and adds no keys of its own. A quick action appears only when the user may perform that action.
 - **Teachers never see Student feedback** or any rating figure (§B.12).
-- *Interim:* the mock user (Administrator) sees every widget, as on every other page.
+- **Built** with [15-permissions.md](./15-permissions.md) slice 4 (2026-12-17): widgets, Highlights slides, overview tiles, and quick actions follow the mock user's permissions, and hidden widgets don't load. The per-role matrix below is still open.
 
 The per-role matrix stays open until roles and permission keys exist. A check means "if the role may open that module":
 

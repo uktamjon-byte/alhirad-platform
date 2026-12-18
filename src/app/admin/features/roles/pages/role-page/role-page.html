@@ -1,13 +1,32 @@
 <app-admin-page-header [title]="name() ?? ('rolesPage.crumbs.role' | transloco)">
   @if (role(); as current) {
-    @if (!current.systemKey) {
+    @let permissions = canEditPermissions(current);
+    @if (!current.systemKey || permissions) {
       <div class="d-flex flex-wrap align-items-start gap-2">
-        <button type="button" class="btn btn-label-danger" (click)="delete(current)">
-          <i class="ti ti-trash me-1" aria-hidden="true"></i>{{ 'rolesPage.actions.delete' | transloco }}
-        </button>
-        <button type="button" class="btn btn-primary" (click)="edit(current)">
-          <i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ 'rolesPage.actions.edit' | transloco }}
-        </button>
+        @if (!current.systemKey) {
+          @if (access.can('roles:delete')) {
+            <button type="button" class="btn btn-label-danger" (click)="delete(current)">
+              <i class="ti ti-trash me-1" aria-hidden="true"></i>{{ 'rolesPage.actions.delete' | transloco }}
+            </button>
+          }
+        }
+        @if (permissions) {
+          <a
+            class="btn"
+            [class.btn-label-primary]="!current.systemKey"
+            [class.btn-primary]="current.systemKey"
+            [routerLink]="['/roles', current.id, 'permissions']"
+          >
+            <i class="ti ti-key me-1" aria-hidden="true"></i>{{ 'rolesPage.permissions.edit' | transloco }}
+          </a>
+        }
+        @if (!current.systemKey) {
+          @if (access.can('roles:edit')) {
+            <button type="button" class="btn btn-primary" (click)="edit(current)">
+              <i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ 'rolesPage.actions.edit' | transloco }}
+            </button>
+          }
+        }
       </div>
     }
   }
@@ -82,7 +101,7 @@
         </dl>
       </section>
 
-      <section class="card" aria-labelledby="role-about-title">
+      <section class="card mb-4" aria-labelledby="role-about-title">
         <div class="card-body">
           <h2 id="role-about-title" class="h5 mb-3">{{ 'rolesPage.view.about' | transloco }}</h2>
           @if (current.description) {
@@ -101,6 +120,8 @@
           </div>
         }
       </section>
+
+      <app-role-permissions-card [roleId]="current.id" />
     }
   }
 }

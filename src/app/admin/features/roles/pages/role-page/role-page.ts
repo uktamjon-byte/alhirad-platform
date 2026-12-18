@@ -10,18 +10,24 @@ import { Preferences } from '../../../../../core/preferences/preferences';
 import { ConfirmDialog } from '../../../../../shared/ui/confirm-dialog/confirm-dialog';
 import { EmptyState } from '../../../../../shared/ui/empty-state/empty-state';
 import { Toasts } from '../../../../../shared/ui/toasts/toasts';
+import { Access } from '../../../../access/access';
+import { PermissionsService } from '../../../../access/permissions.service';
 import { AdminPageHeader } from '../../../../admin-page-header/admin-page-header';
 import { openRoleDialog } from '../../components/role-dialog/role-dialog';
+import { RolePermissionsCard } from '../../components/role-permissions-card/role-permissions-card';
 import { confirmRoleDelete } from '../../data/confirm-role-delete';
 import { Role, RoleNotFoundError, roleName } from '../../data/roles.models';
 import { RolesService } from '../../data/roles.service';
 
 type LoadState = 'loading' | 'ready' | 'notFound' | 'failed';
 
-/** A role's details at `/roles/:id`. System roles are view only (14-roles.md, D2). */
+/**
+ * A role's details at `/roles/:id`. System roles are view only (14-roles.md, D2), except for their
+ * permissions (15-permissions.md, D6).
+ */
 @Component({
   selector: 'app-role-page',
-  imports: [AdminPageHeader, EmptyState, RouterLink, TranslocoPipe],
+  imports: [AdminPageHeader, EmptyState, RolePermissionsCard, RouterLink, TranslocoPipe],
   templateUrl: './role-page.html',
   styleUrl: './role-page.scss',
   host: { class: 'd-block' }
@@ -35,6 +41,8 @@ export class RolePage {
   private readonly injector = inject(Injector);
   private readonly dialogs = inject(ConfirmDialog);
   private readonly toasts = inject(Toasts);
+  protected readonly access = inject(Access);
+  private readonly permissions = inject(PermissionsService);
 
   /**
    * Follows the URL. The router reuses this component when only the id changes, so a snapshot
@@ -111,5 +119,10 @@ export class RolePage {
     } else if (result === 'outdated') {
       void this.load();
     }
+  }
+
+  /** In the header too, because the card is below the fold. */
+  protected canEditPermissions(role: Role): boolean {
+    return this.access.can('permissions:assign') && this.permissions.canAssign(role);
   }
 }

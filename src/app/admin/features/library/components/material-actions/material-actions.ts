@@ -1,7 +1,8 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { NgbDropdown, NgbDropdownModule, NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 
+import { Access } from '../../../../access/access';
 import { Material } from '../../data/library.models';
 
 export type MaterialAction = 'open' | 'download' | 'edit' | 'delete';
@@ -21,6 +22,11 @@ export interface MaterialActionEvent {
   host: { class: 'd-inline-flex align-items-center gap-1' }
 })
 export class MaterialActions {
+  protected readonly access = inject(Access);
+  protected readonly showMenu = computed(() =>
+    ['library:download', 'library:edit', 'library:delete'].some((target) => this.access.can(target))
+  );
+
   readonly material = input.required<Material>();
   readonly action = output<MaterialAction>();
 

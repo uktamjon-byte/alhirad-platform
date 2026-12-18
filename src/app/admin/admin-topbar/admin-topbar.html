@@ -74,9 +74,11 @@
               <small class="text-body-secondary">{{ user.role | transloco }}</small>
             </div>
           </div>
-          <a ngbDropdownItem routerLink="/profile">
-            <i class="ti ti-user me-2" aria-hidden="true"></i>{{ 'admin.nav.profile' | transloco }}
-          </a>
+          @if (access.can('profile:view')) {
+            <a ngbDropdownItem routerLink="/profile">
+              <i class="ti ti-user me-2" aria-hidden="true"></i>{{ 'admin.nav.profile' | transloco }}
+            </a>
+          }
           <hr class="dropdown-divider" />
           <button type="button" ngbDropdownItem (click)="logOut()">
             <i class="ti ti-logout me-2" aria-hidden="true"></i>{{ 'admin.shell.logOut' | transloco }}

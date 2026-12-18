@@ -30,9 +30,11 @@
       <th pSortableColumn="updatedAt" class="d-none d-xxl-table-cell">
         {{ 'groups.columns.updated' | transloco }} <p-sortIcon field="updatedAt" />
       </th>
-      <th class="table-actions">
-        <span class="visually-hidden">{{ 'groups.columns.actions' | transloco }}</span>
-      </th>
+      @if (showActions()) {
+        <th class="table-actions">
+          <span class="visually-hidden">{{ 'groups.columns.actions' | transloco }}</span>
+        </th>
+      }
     </tr>
   </ng-template>
 
@@ -68,9 +70,11 @@
       </td>
       <td class="d-none d-md-table-cell text-end text-tabular">{{ count(group) }}</td>
       <td class="d-none d-xxl-table-cell text-nowrap" [attr.title]="dateTime(group)">{{ date(group) }}</td>
-      <td class="table-actions">
-        <app-group-actions [group]="group" (delete)="delete.emit(group)" />
-      </td>
+      @if (showActions()) {
+        <td class="table-actions">
+          <app-group-actions [group]="group" (delete)="delete.emit(group)" />
+        </td>
+      }
     </tr>
   </ng-template>
 </p-table>

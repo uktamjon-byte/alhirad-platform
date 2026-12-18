@@ -1,15 +1,4 @@
-import {
-  Component,
-  ElementRef,
-  Injector,
-  afterNextRender,
-  computed,
-  effect,
-  inject,
-  signal,
-  untracked,
-  viewChild
-} from '@angular/core';
+import { Component, ElementRef, Injector, afterNextRender, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -21,6 +10,7 @@ import { Preferences } from '../../../../../core/preferences/preferences';
 import { ConfirmDialog } from '../../../../../shared/ui/confirm-dialog/confirm-dialog';
 import { EmptyState } from '../../../../../shared/ui/empty-state/empty-state';
 import { Toasts } from '../../../../../shared/ui/toasts/toasts';
+import { Access } from '../../../../access/access';
 import { AdminPageHeader } from '../../../../admin-page-header/admin-page-header';
 import { RoleActionEvent } from '../../components/role-actions/role-actions';
 import { openRoleDialog } from '../../components/role-dialog/role-dialog';
@@ -43,6 +33,7 @@ import { RolesService } from '../../data/roles.service';
   host: { class: 'd-block' }
 })
 export class RolesPage {
+  protected readonly access = inject(Access);
   private readonly roles = inject(RolesService);
   private readonly preferences = inject(Preferences);
   private readonly transloco = inject(TranslocoService);

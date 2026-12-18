@@ -10,6 +10,7 @@ import { avatarTone, initials } from '../../../../../shared/ui/avatar/avatar';
 import { ConfirmDialog } from '../../../../../shared/ui/confirm-dialog/confirm-dialog';
 import { EmptyState } from '../../../../../shared/ui/empty-state/empty-state';
 import { Toasts } from '../../../../../shared/ui/toasts/toasts';
+import { Access } from '../../../../access/access';
 import { AdminPageHeader } from '../../../../admin-page-header/admin-page-header';
 import { confirmStudentDelete } from '../../data/confirm-student-delete';
 import { Student, StudentNotFoundError } from '../../data/students.models';
@@ -30,6 +31,7 @@ type LoadState = 'loading' | 'ready' | 'notFound' | 'failed';
   host: { class: 'd-block' }
 })
 export class StudentProfilePage {
+  protected readonly access = inject(Access);
   private readonly students = inject(StudentsService);
   private readonly preferences = inject(Preferences);
   private readonly router = inject(Router);

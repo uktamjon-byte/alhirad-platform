@@ -6,6 +6,7 @@ import { TableModule } from 'primeng/table';
 
 import { formatDate, formatDateTime } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
+import { Access } from '../../../../access/access';
 import { Theme, ThemeSort, categoryLabels } from '../../data/themes.models';
 import { ThemeActions } from '../theme-actions/theme-actions';
 import { ThemeStatusBadge } from '../theme-status-badge/theme-status-badge';
@@ -29,6 +30,12 @@ const sortFields: Readonly<Record<ThemeSort, { field: SortField; order: 1 | -1 }
   styleUrl: './themes-table.scss'
 })
 export class ThemesTable {
+  private readonly access = inject(Access);
+  /** The actions column is left out when the user may do none of its actions. */
+  protected readonly showActions = computed(() =>
+    ['themes:edit', 'themes:delete'].some((target) => this.access.can(target))
+  );
+
   private readonly preferences = inject(Preferences);
 
   readonly items = input.required<readonly Theme[]>();

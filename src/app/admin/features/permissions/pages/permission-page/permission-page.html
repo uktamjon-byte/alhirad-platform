@@ -1,0 +1,160 @@
+<app-admin-page-header [title]="view()?.name ?? ('permissions.crumbs.permission' | transloco)">
+  @if (view(); as current) {
+    @if (!current.permission.system) {
+      <div class="d-flex flex-wrap align-items-start gap-2">
+        @if (access.can('permissions:delete')) {
+          <button type="button" class="btn btn-label-danger" (click)="delete()">
+            <i class="ti ti-trash me-1" aria-hidden="true"></i>{{ 'permissions.actions.delete' | transloco }}
+          </button>
+        }
+        @if (access.can('permissions:edit')) {
+          <a class="btn btn-primary" [routerLink]="['/permissions', current.permission.id, 'edit']">
+            <i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ 'permissions.actions.edit' | transloco }}
+          </a>
+        }
+      </div>
+    }
+  }
+</app-admin-page-header>
+
+@switch (loadState()) {
+  @case ('loading') {
+    <div class="card">
+      <div class="d-flex justify-content-center py-5" aria-busy="true">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+        </div>
+      </div>
+    </div>
+  }
+  @case ('notFound') {
+    <app-empty-state
+      class="card"
+      icon="ti-key"
+      [title]="'permissions.states.notFoundTitle'"
+      [message]="'permissions.states.notFoundMessage'"
+    >
+      <a class="btn btn-label-secondary" routerLink="/permissions">{{ 'permissions.backToList' | transloco }}</a>
+    </app-empty-state>
+  }
+  @case ('failed') {
+    <app-empty-state
+      class="card"
+      variant="error"
+      [title]="'permissions.states.loadErrorTitle'"
+      [message]="'permissions.states.errorMessage'"
+    >
+      <button type="button" class="btn btn-label-secondary" (click)="load()">
+        <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ 'common.tryAgain' | transloco }}
+      </button>
+    </app-empty-state>
+  }
+  @default {
+    @if (view(); as current) {
+      @let target = current.permission.target;
+      <section class="card mb-4" [attr.aria-label]="'permissions.view.summary' | transloco">
+        <div class="card-body">
+          <dl class="row g-4 mb-0">
+            <div class="permission-stat col-sm-6 col-xl-3">
+              <span class="avatar bg-label-primary" aria-hidden="true"><i class="ti ti-key"></i></span>
+              <div class="min-w-0">
+                <dt class="small text-body-secondary fw-normal mb-1">{{ 'permissions.fields.type' | transloco }}</dt>
+                <dd class="mb-0">
+                  @if (target.action === 'view') {
+                    <span class="badge bg-label-info">{{ 'permissions.types.page' | transloco }}</span>
+                  } @else {
+                    <span class="badge bg-label-secondary">{{ 'permissions.types.action' | transloco }}</span>
+                  }
+                </dd>
+              </div>
+            </div>
+            <div class="permission-stat col-sm-6 col-xl-3">
+              <span class="avatar bg-label-info" aria-hidden="true"><i class="ti ti-layout-grid"></i></span>
+              <div class="min-w-0">
+                <dt class="small text-body-secondary fw-normal mb-1">{{ 'permissions.fields.module' | transloco }}</dt>
+                <dd class="h6 mb-0">{{ target.module.label | transloco }}</dd>
+              </div>
+            </div>
+            <div class="permission-stat col-sm-6 col-xl-3">
+              <span class="avatar bg-label-warning" aria-hidden="true"><i class="ti ti-user"></i></span>
+              <div class="min-w-0">
+                <dt class="small text-body-secondary fw-normal mb-1">{{ 'permissions.fields.source' | transloco }}</dt>
+                <dd class="h6 mb-0">
+                  {{ (current.permission.system ? 'permissions.sources.system' : 'permissions.sources.custom') | transloco }}
+                </dd>
+              </div>
+            </div>
+            <div class="permission-stat col-sm-6 col-xl-3">
+              <span class="avatar bg-label-success" aria-hidden="true"><i class="ti ti-calendar-check"></i></span>
+              <div class="min-w-0">
+                <dt class="small text-body-secondary fw-normal mb-1">{{ 'permissions.fields.updated' | transloco }}</dt>
+                <dd class="h6 mb-0" [attr.title]="current.dateTime">{{ current.date }}</dd>
+              </div>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <section class="card h-100" aria-labelledby="permission-about-title">
+            <div class="card-body">
+              <h2 id="permission-about-title" class="h5 mb-3">{{ 'permissions.view.about' | transloco }}</h2>
+              @if (current.permission.description) {
+                <p class="permission-text">{{ current.permission.description }}</p>
+              } @else {
+                <p class="text-body-secondary">{{ 'permissions.noDescription' | transloco }}</p>
+              }
+              <dl class="mb-0">
+                <dt class="small text-body-secondary fw-normal">{{ 'permissions.fields.controls' | transloco }}</dt>
+                <dd>{{ current.target }}</dd>
+                <dt class="small text-body-secondary fw-normal">{{ 'permissions.fields.key' | transloco }}</dt>
+                <dd><code class="text-body-secondary">{{ target.id }}</code></dd>
+                @if (target.action === 'view') {
+                  <dt class="small text-body-secondary fw-normal">{{ 'permissions.fields.sidebarLink' | transloco }}</dt>
+                  <dd class="mb-0 text-break">
+                    @if (current.builtInLink) {
+                      {{ 'permissions.view.builtInLink' | transloco }}
+                    } @else if (current.addedLink) {
+                      {{ 'permissions.view.addedLink' | transloco: { label: current.addedLink } }}
+                    } @else {
+                      {{ 'permissions.view.noLink' | transloco }}
+                    }
+                  </dd>
+                }
+              </dl>
+            </div>
+            @if (current.permission.system) {
+              <div
+                class="card-footer bg-transparent d-flex align-items-start gap-2 small text-body-secondary"
+                role="note"
+              >
+                <i class="ti ti-info-circle fs-5 lh-1" aria-hidden="true"></i>
+                {{ 'permissions.view.systemNote' | transloco }}
+              </div>
+            }
+          </section>
+        </div>
+        <div class="col-lg-5">
+          <section class="card h-100" aria-labelledby="permission-roles-title">
+            <div class="card-body">
+              <h2 id="permission-roles-title" class="h5 mb-3">{{ 'permissions.fields.roles' | transloco }}</h2>
+              @if (current.roles.length > 0) {
+                <ul class="list-unstyled d-grid gap-2 mb-0">
+                  @for (role of current.roles; track role.id) {
+                    <li class="d-flex align-items-center gap-2">
+                      <i class="ti ti-shield-lock text-body-secondary" aria-hidden="true"></i>
+                      @if (access.can('permissions:assign')) {<a class="permission-text min-w-0" [routerLink]="['/roles', role.id, 'permissions']">{{ role.name }}</a>} @else {<span class="permission-text min-w-0">{{ role.name }}</span>}
+                    </li>
+                  }
+                </ul>
+              } @else {
+                <p class="text-body-secondary mb-0">{{ 'permissions.view.noRoles' | transloco }}</p>
+              }
+            </div>
+          </section>
+        </div>
+      </div>
+    }
+  }
+}

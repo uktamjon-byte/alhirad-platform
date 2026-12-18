@@ -18,7 +18,9 @@
       "insights": "Insights",
       "teacherRatings": "Teacher Ratings",
       "aiDashboard": "AI Dashboard",
-      "profile": "My Profile"
+      "profile": "My Profile",
+      "permissions": "Permissions",
+      "rolesPermissions": "Roles & permissions"
     },
     "shell": {
       "skipToContent": "Skip to content",
@@ -48,13 +50,17 @@
       "generateWithAi": "Generate with AI",
       "uploadFile": "Upload file",
       "createGroup": "Create group",
-      "createRole": "Create role"
+      "createRole": "Create role",
+      "createPermission": "Create permission"
     }
   },
   "status": {
     "notFoundTitle": "Page not found",
     "notFoundMessage": "The address you opened doesn’t match any page.",
-    "goHome": "Go to home page"
+    "goHome": "Go to home page",
+    "accessDeniedTitle": "Access denied",
+    "accessDeniedMessage": "You don’t have permission to open this page.",
+    "noAccessMessage": "Your role doesn’t have access to any page yet. Ask an administrator for help."
   },
   "roles": {
     "admin": "Admin",
@@ -954,7 +960,8 @@
   },
   "rolesPage": {
     "crumbs": {
-      "role": "Role"
+      "role": "Role",
+      "permissions": "Role permissions"
     },
     "columns": {
       "role": "Role",
@@ -981,6 +988,7 @@
     "actions": {
       "edit": "Edit",
       "editFor": "Edit {{name}}",
+      "editPermissionsFor": "Edit permissions for {{name}}",
       "delete": "Delete",
       "deleteFor": "Delete {{name}}"
     },
@@ -1010,7 +1018,7 @@
     "view": {
       "summary": "Role summary",
       "about": "About",
-      "systemNote": "This is a built-in role. It can’t be edited or deleted."
+      "systemNote": "This is a built-in role. Its name can’t be changed, and it can’t be deleted."
     },
     "noDescription": "No description",
     "backToList": "Back to roles",
@@ -1033,6 +1041,170 @@
     "resultCountOne": "{{count}} role",
     "resultCountFew": "{{count}} roles",
     "resultCountMany": "{{count}} roles",
-    "resultCountOther": "{{count}} roles"
+    "resultCountOther": "{{count}} roles",
+    "permissions": {
+      "title": "Permissions: {{name}}",
+      "edit": "Edit permissions",
+      "count": "{{count}} of {{total}}",
+      "selected": "Selected: {{count}} of {{total}}",
+      "none": "This role has no permissions yet.",
+      "allLocked": "This role can’t have admin panel permissions.",
+      "help": "Choosing an action also gives access to its page. Removing access to a page removes its actions.",
+      "selectAll": "{{module}}: select all",
+      "pageAdded": "Page access was also selected: {{module}}",
+      "actionsRemoved": "The actions were also removed: {{module}}",
+      "noResultsMessage": "Try a different name or key.",
+      "ownTitle": "Change your own role?",
+      "ownMessage": "You have this role, so you will lose: {{list}}.",
+      "lastManager": "At least one role that users have must be able to open this section and give permissions to roles.",
+      "success": "Permissions for “{{name}}” saved",
+      "backToRole": "Back to the role"
+    }
+  },
+  "permissions": {
+    "targetName": "{{module}}: {{action}}",
+    "actionNames": {
+      "view": "Open page",
+      "create": "Create",
+      "edit": "Edit",
+      "delete": "Delete",
+      "upload": "Upload",
+      "download": "Open and download",
+      "changeDefaults": "Change defaults",
+      "assign": "Give to roles"
+    },
+    "types": {
+      "page": "Page access",
+      "action": "Action"
+    },
+    "sources": {
+      "system": "System",
+      "custom": "Custom"
+    },
+    "crumbs": {
+      "permission": "Permission",
+      "create": "Create",
+      "edit": "Edit"
+    },
+    "fields": {
+      "permission": "Permission",
+      "name": "Name",
+      "description": "Description",
+      "type": "Type",
+      "module": "Module",
+      "action": "Action",
+      "source": "Source",
+      "roles": "Roles",
+      "actions": "Actions",
+      "updated": "Updated",
+      "controls": "What it controls",
+      "key": "Key",
+      "sidebarLink": "Sidebar link",
+      "labelEn": "Label in English",
+      "labelRu": "Label in Russian",
+      "labelTg": "Label in Tajik",
+      "labelUz": "Label in Uzbek",
+      "parent": "Place in the menu",
+      "icon": "Icon"
+    },
+    "icons": {
+      "list": "List",
+      "person": "Person",
+      "book": "Book",
+      "star": "Star",
+      "grid": "Grid",
+      "inbox": "Inbox",
+      "info": "Info"
+    },
+    "toolbar": {
+      "search": "Search permissions",
+      "searchPlaceholder": "Search by name or key",
+      "allModules": "All modules",
+      "allActions": "All actions"
+    },
+    "actions": {
+      "edit": "Edit",
+      "editFor": "Edit {{name}}",
+      "delete": "Delete",
+      "deleteFor": "Delete {{name}}"
+    },
+    "form": {
+      "editTitle": "Edit permission",
+      "create": "Create",
+      "details": "Details",
+      "pageHelp": "Opening a page, together with its sidebar link.",
+      "actionHelp": "A button or action on a page, such as Delete.",
+      "noFreePages": "Every page already has a permission.",
+      "noFreeActions": "Every action already has a permission.",
+      "freeHelp": "Only what has no permission yet is listed.",
+      "targetFixed": "This can’t be changed. To control something else, create another permission.",
+      "chooseModule": "Choose a module",
+      "chooseAction": "Choose an action",
+      "chooseParent": "Choose a place",
+      "builtInLink": "This permission will control the existing link.",
+      "addLink": "Add to the sidebar",
+      "addLinkHelp": "This page isn’t in the sidebar. The link will open {{route}}.",
+      "labelsHelp": "If a label is empty, the English one is shown.",
+      "parentHelp": "The link goes last in that part of the menu.",
+      "menuTop": "Top of the menu",
+      "rolesHelp": "Choose who gets this permission.",
+      "rolesActionHelp": "Choose who gets this permission. These roles also get access to the page.",
+      "roleLocked": "This role can’t have this permission.",
+      "noRolesWarning": "Until a role has this permission, nobody will be able to use “{{target}}”."
+    },
+    "errors": {
+      "targetTaken": "This already has a permission.",
+      "linkTaken": "This page is already in the sidebar."
+    },
+    "create": {
+      "success": "Permission “{{name}}” created"
+    },
+    "edit": {
+      "success": "Permission “{{name}}” saved"
+    },
+    "delete": {
+      "title": "Delete “{{name}}”?",
+      "message": "This permission will be removed permanently. “{{target}}” will be open to everyone in the admin panel again.",
+      "messageWithLink": "This permission and its sidebar link will be removed permanently. “{{target}}” will be open to everyone in the admin panel again.",
+      "success": "Permission “{{name}}” deleted",
+      "blockedTitle": "Can’t delete “{{name}}”",
+      "blockedMessageOne": "{{count}} role has this permission. Remove it from that role first.",
+      "blockedMessageFew": "{{count}} roles have this permission. Remove it from them first.",
+      "blockedMessageMany": "{{count}} roles have this permission. Remove it from them first.",
+      "blockedMessageOther": "{{count}} roles have this permission. Remove it from them first."
+    },
+    "view": {
+      "summary": "Permission summary",
+      "about": "About",
+      "systemNote": "This is a built-in permission. It can’t be edited or deleted.",
+      "builtInLink": "The page’s own link in the menu",
+      "addedLink": "“{{label}}”, added with this permission",
+      "noLink": "This page isn’t in the sidebar",
+      "noRoles": "No role has this permission yet."
+    },
+    "noDescription": "No description",
+    "backToList": "Back to permissions",
+    "backToPermission": "Back to the permission",
+    "states": {
+      "emptyTitle": "No permissions yet",
+      "emptyMessage": "Permissions you create will be listed here.",
+      "noResultsTitle": "No permissions match your filters",
+      "noResultsMessage": "Try a different name, module, or action.",
+      "errorTitle": "Couldn’t load permissions",
+      "errorMessage": "Check your connection and try again.",
+      "loadErrorTitle": "Couldn’t load the permission",
+      "notFoundTitle": "Permission not found",
+      "notFoundMessage": "The permission may have been deleted, or the link may be wrong.",
+      "nothingFreeTitle": "Everything already has a permission",
+      "nothingFreeMessage": "There is no page or action left to control."
+    },
+    "roleCountOne": "{{count}} role",
+    "roleCountFew": "{{count}} roles",
+    "roleCountMany": "{{count}} roles",
+    "roleCountOther": "{{count}} roles",
+    "resultCountOne": "{{count}} permission",
+    "resultCountFew": "{{count}} permissions",
+    "resultCountMany": "{{count}} permissions",
+    "resultCountOther": "{{count}} permissions"
   }
 }

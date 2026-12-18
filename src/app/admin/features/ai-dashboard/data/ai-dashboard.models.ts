@@ -15,7 +15,13 @@ export interface AiModel {
  * `pending` means the consuming page doesn't exist yet, so no button may lead there.
  */
 export type AiFeatureLaunch =
-  | { readonly kind: 'route'; readonly route: string; readonly label: string }
+  | {
+      readonly kind: 'route';
+      readonly route: string;
+      readonly label: string;
+      /** The permission target the route needs (15-permissions.md). */
+      readonly target: string;
+    }
   | { readonly kind: 'pending'; readonly note: string };
 
 /** A platform feature that generates content with AI. Every text field is a translation key. */

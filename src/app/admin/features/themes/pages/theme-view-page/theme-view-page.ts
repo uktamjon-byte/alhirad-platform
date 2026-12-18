@@ -9,6 +9,7 @@ import { Preferences } from '../../../../../core/preferences/preferences';
 import { ConfirmDialog } from '../../../../../shared/ui/confirm-dialog/confirm-dialog';
 import { EmptyState } from '../../../../../shared/ui/empty-state/empty-state';
 import { Toasts } from '../../../../../shared/ui/toasts/toasts';
+import { Access } from '../../../../access/access';
 import { AdminPageHeader } from '../../../../admin-page-header/admin-page-header';
 import { ThemeStatusBadge } from '../../components/theme-status-badge/theme-status-badge';
 import { confirmThemeDelete } from '../../data/confirm-theme-delete';
@@ -29,6 +30,7 @@ type LoadState = 'loading' | 'ready' | 'notFound' | 'failed';
   host: { class: 'd-block' }
 })
 export class ThemeViewPage {
+  protected readonly access = inject(Access);
   private readonly themes = inject(ThemesService);
   private readonly preferences = inject(Preferences);
   private readonly router = inject(Router);

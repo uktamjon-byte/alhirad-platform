@@ -1,12 +1,16 @@
 <app-admin-page-header [title]="theme()?.title ?? ('themes.crumbs.theme' | transloco)">
   @if (theme(); as current) {
     <div class="d-flex flex-wrap align-items-start gap-2">
-      <button type="button" class="btn btn-label-danger" (click)="delete(current)">
-        <i class="ti ti-trash me-1" aria-hidden="true"></i>{{ 'themes.actions.delete' | transloco }}
-      </button>
-      <a class="btn btn-primary" [routerLink]="['/themes', current.id, 'edit']">
-        <i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ 'themes.actions.edit' | transloco }}
-      </a>
+      @if (access.can('themes:delete')) {
+        <button type="button" class="btn btn-label-danger" (click)="delete(current)">
+          <i class="ti ti-trash me-1" aria-hidden="true"></i>{{ 'themes.actions.delete' | transloco }}
+        </button>
+      }
+      @if (access.can('themes:edit')) {
+        <a class="btn btn-primary" [routerLink]="['/themes', current.id, 'edit']">
+          <i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ 'themes.actions.edit' | transloco }}
+        </a>
+      }
     </div>
   }
 </app-admin-page-header>

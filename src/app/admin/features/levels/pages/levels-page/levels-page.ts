@@ -1,15 +1,4 @@
-import {
-  Component,
-  ElementRef,
-  Injector,
-  afterNextRender,
-  computed,
-  effect,
-  inject,
-  signal,
-  untracked,
-  viewChild
-} from '@angular/core';
+import { Component, ElementRef, Injector, afterNextRender, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -19,6 +8,7 @@ import { map } from 'rxjs';
 
 import { formatNumber, pluralKey } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
+import { Access } from '../../../../access/access';
 import { AdminPageHeader } from '../../../../admin-page-header/admin-page-header';
 import { ConfirmDialog } from '../../../../../shared/ui/confirm-dialog/confirm-dialog';
 import { EmptyState } from '../../../../../shared/ui/empty-state/empty-state';
@@ -38,6 +28,7 @@ import { LevelsService } from '../../data/levels.service';
   host: { class: 'd-block' }
 })
 export class LevelsPage {
+  protected readonly access = inject(Access);
   private readonly levels = inject(LevelsService);
   private readonly preferences = inject(Preferences);
   private readonly route = inject(ActivatedRoute);

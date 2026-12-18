@@ -1,0 +1,21 @@
+<main class="container">
+  <div class="row justify-content-center">
+    <div class="col-sm-10 col-md-8 col-lg-6 col-xl-5">
+      <div class="card text-center">
+        <div class="card-body">
+          <div class="d-flex justify-content-center mb-4">
+            <app-logo />
+          </div>
+          <p class="h1 text-primary-emphasis mb-2">403</p>
+          <h1 class="h4 mb-2">{{ 'status.accessDeniedTitle' | transloco }}</h1>
+          <p class="text-body-secondary" [class.mb-4]="!noHome" [class.mb-0]="noHome">
+            {{ (noHome ? 'status.noAccessMessage' : 'status.accessDeniedMessage') | transloco }}
+          </p>
+          @if (!noHome) {
+            <a class="btn btn-primary" routerLink="/">{{ 'status.goHome' | transloco }}</a>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

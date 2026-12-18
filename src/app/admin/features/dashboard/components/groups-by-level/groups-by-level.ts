@@ -5,6 +5,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { formatNumber, pluralKey } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
 import { EmptyState } from '../../../../../shared/ui/empty-state/empty-state';
+import { Access } from '../../../../access/access';
 import { LevelSummary } from '../../data/dashboard.models';
 import { DashboardService } from '../../data/dashboard.service';
 
@@ -32,6 +33,7 @@ const tones: readonly { badge: string; bar: string }[] = [
   host: { class: 'd-block' }
 })
 export class GroupsByLevel {
+  protected readonly access = inject(Access);
   private readonly service = inject(DashboardService);
   private readonly preferences = inject(Preferences);
 

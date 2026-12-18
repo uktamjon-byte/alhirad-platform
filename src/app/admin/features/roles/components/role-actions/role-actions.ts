@@ -1,7 +1,8 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
 
+import { Access } from '../../../../access/access';
 import { Role } from '../../data/roles.models';
 
 export type RoleAction = 'edit' | 'delete';
@@ -17,9 +18,10 @@ export interface RoleActionEvent {
   selector: 'app-role-actions',
   imports: [NgbTooltip, TranslocoPipe],
   templateUrl: './role-actions.html',
-  host: { class: 'd-inline-flex align-items-center gap-1' }
+  host: { class: 'd-inline-flex align-items-center gap-1 ms-1' }
 })
 export class RoleActions {
+  protected readonly access = inject(Access);
   readonly name = input.required<string>();
   readonly action = output<RoleAction>();
 }

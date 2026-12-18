@@ -7,6 +7,7 @@ import { TableModule } from 'primeng/table';
 import { formatDate, formatDateTime, formatNumber, pluralKey } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
 import { avatarTone, initials } from '../../../../../shared/ui/avatar/avatar';
+import { Access } from '../../../../access/access';
 import { Student, StudentSort } from '../../data/students.models';
 import { StudentActions } from '../student-actions/student-actions';
 
@@ -34,6 +35,12 @@ const shownTeachers = 2;
   styleUrl: './students-table.scss'
 })
 export class StudentsTable {
+  private readonly access = inject(Access);
+  /** The actions column is left out when the user may do none of its actions. */
+  protected readonly showActions = computed(() =>
+    ['students:edit', 'students:delete'].some((target) => this.access.can(target))
+  );
+
   private readonly preferences = inject(Preferences);
 
   readonly items = input.required<readonly Student[]>();

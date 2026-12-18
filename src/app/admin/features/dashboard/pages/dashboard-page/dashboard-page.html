@@ -21,27 +21,49 @@
   }
 </p>
 
+<!--
+  A widget shows only when the user may open the module it summarizes (13-dashboard.md, D1), and
+  isn't loaded otherwise. A widget whose partner is hidden takes the whole row.
+-->
 <div class="row g-4">
-  <div class="col-xl-6">
-    <app-dashboard-highlights class="h-100" />
-  </div>
-  <div class="col-xl-6">
-    <app-dashboard-overview-tiles class="h-100" />
-  </div>
-  <div class="col-12">
-    <app-dashboard-quick-actions />
-  </div>
-  <div class="col-lg-7">
-    <app-dashboard-groups-by-level class="h-100" />
-  </div>
-  <div class="col-lg-5 d-flex flex-column gap-4">
-    <app-dashboard-theme-status class="flex-grow-1" />
-    <app-dashboard-ai-generation />
-  </div>
-  <div class="col-lg-7">
-    <app-dashboard-awaiting-review class="h-100" />
-  </div>
-  <div class="col-lg-5">
-    <app-dashboard-student-feedback class="h-100" />
-  </div>
+  @if (show.highlights()) {
+    <div [class]="show.overview() ? 'col-xl-6' : 'col-12'">
+      <app-dashboard-highlights class="h-100" />
+    </div>
+  }
+  @if (show.overview()) {
+    <div [class]="show.highlights() ? 'col-xl-6' : 'col-12'">
+      <app-dashboard-overview-tiles class="h-100" />
+    </div>
+  }
+  @if (show.quickActions()) {
+    <div class="col-12">
+      <app-dashboard-quick-actions />
+    </div>
+  }
+  @if (show.levels()) {
+    <div [class]="show.themeStatus() || show.ai() ? 'col-lg-7' : 'col-12'">
+      <app-dashboard-groups-by-level class="h-100" />
+    </div>
+  }
+  @if (show.themeStatus() || show.ai()) {
+    <div class="d-flex flex-column gap-4" [class]="show.levels() ? 'col-lg-5' : 'col-12'">
+      @if (show.themeStatus()) {
+        <app-dashboard-theme-status class="flex-grow-1" />
+      }
+      @if (show.ai()) {
+        <app-dashboard-ai-generation />
+      }
+    </div>
+  }
+  @if (show.review()) {
+    <div [class]="show.feedback() ? 'col-lg-7' : 'col-12'">
+      <app-dashboard-awaiting-review class="h-100" />
+    </div>
+  }
+  @if (show.feedback()) {
+    <div [class]="show.review() ? 'col-lg-5' : 'col-12'">
+      <app-dashboard-student-feedback class="h-100" />
+    </div>
+  }
 </div>

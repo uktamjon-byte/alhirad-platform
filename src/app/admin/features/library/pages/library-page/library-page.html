@@ -1,8 +1,10 @@
 <app-admin-page-header [title]="'admin.nav.library' | transloco">
   <div class="d-flex flex-wrap align-items-start gap-2">
-    <button type="button" class="btn btn-primary" (click)="openUpload()">
-      <i class="ti ti-upload me-1" aria-hidden="true"></i>{{ 'admin.actions.uploadFile' | transloco }}
-    </button>
+    @if (access.can('library:upload')) {
+      <button type="button" class="btn btn-primary" (click)="openUpload()">
+        <i class="ti ti-upload me-1" aria-hidden="true"></i>{{ 'admin.actions.uploadFile' | transloco }}
+      </button>
+    }
   </div>
 </app-admin-page-header>
 
@@ -71,9 +73,11 @@
           [title]="'library.states.emptyTitle'"
           [message]="'library.states.emptyMessage'"
         >
-          <button type="button" class="btn btn-primary" (click)="openUpload()">
-            <i class="ti ti-upload me-1" aria-hidden="true"></i>{{ 'admin.actions.uploadFile' | transloco }}
-          </button>
+          @if (access.can('library:upload')) {
+            <button type="button" class="btn btn-primary" (click)="openUpload()">
+              <i class="ti ti-upload me-1" aria-hidden="true"></i>{{ 'admin.actions.uploadFile' | transloco }}
+            </button>
+          }
         </app-empty-state>
       }
     } @else {

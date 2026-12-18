@@ -1,0 +1,311 @@
+<app-admin-page-header
+  [title]="(editing ? 'permissions.form.editTitle' : 'admin.actions.createPermission') | transloco"
+/>
+
+<div class="row justify-content-center">
+  <div class="col-xl-8">
+    @switch (loadState()) {
+      @case ('loading') {
+        <div class="card">
+          <div class="d-flex justify-content-center py-5" aria-busy="true">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+            </div>
+          </div>
+        </div>
+      }
+      @case ('nothingFree') {
+        <app-empty-state
+          class="card"
+          icon="ti-key"
+          [title]="'permissions.states.nothingFreeTitle'"
+          [message]="'permissions.states.nothingFreeMessage'"
+        >
+          <a class="btn btn-label-secondary" routerLink="/permissions">{{ 'permissions.backToList' | transloco }}</a>
+        </app-empty-state>
+      }
+      @case ('system') {
+        <app-empty-state class="card" icon="ti-key" [title]="'permissions.view.systemNote'">
+          <a class="btn btn-label-secondary" [routerLink]="backLink()">{{ 'permissions.backToPermission' | transloco }}</a>
+        </app-empty-state>
+      }
+      @case ('notFound') {
+        <app-empty-state
+          class="card"
+          icon="ti-key"
+          [title]="'permissions.states.notFoundTitle'"
+          [message]="'permissions.states.notFoundMessage'"
+        >
+          <a class="btn btn-label-secondary" routerLink="/permissions">{{ 'permissions.backToList' | transloco }}</a>
+        </app-empty-state>
+      }
+      @case ('failed') {
+        <app-empty-state
+          class="card"
+          variant="error"
+          [title]="'permissions.states.loadErrorTitle'"
+          [message]="'permissions.states.errorMessage'"
+        >
+          <button type="button" class="btn btn-label-secondary" (click)="load()">
+            <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ 'common.tryAgain' | transloco }}
+          </button>
+        </app-empty-state>
+      }
+      @default {
+        <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+          @if (failed()) {
+            <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
+              <i class="ti ti-alert-circle fs-5" aria-hidden="true"></i>
+              {{ 'common.errors.saveFailed' | transloco }}
+            </div>
+          }
+
+          <section class="card mb-4" aria-labelledby="permission-target-title">
+            <div class="card-body">
+              <h2 class="h5 card-title mb-4" id="permission-target-title">
+                {{ 'permissions.fields.controls' | transloco }}
+              </h2>
+              @if (editing) {
+                <p class="mb-1">{{ targetText() }}</p>
+                <p class="form-text mt-0 mb-0">{{ 'permissions.form.targetFixed' | transloco }}</p>
+              } @else {
+                <fieldset class="mb-3">
+                  <legend class="form-label fs-6">{{ 'permissions.fields.type' | transloco }}</legend>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      id="permission-kind-page"
+                      formControlName="kind"
+                      value="page"
+                      aria-describedby="permission-kind-page-help"
+                    />
+                    <label class="form-check-label" for="permission-kind-page">{{ 'permissions.types.page' | transloco }}</label>
+                    <div class="form-text mt-0" id="permission-kind-page-help">
+                      {{ (hasFree().page ? 'permissions.form.pageHelp' : 'permissions.form.noFreePages') | transloco }}
+                    </div>
+                  </div>
+                  <div class="form-check mt-2">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      id="permission-kind-action"
+                      formControlName="kind"
+                      value="action"
+                      aria-describedby="permission-kind-action-help"
+                    />
+                    <label class="form-check-label" for="permission-kind-action">{{ 'permissions.types.action' | transloco }}</label>
+                    <div class="form-text mt-0" id="permission-kind-action-help">
+                      {{ (hasFree().action ? 'permissions.form.actionHelp' : 'permissions.form.noFreeActions') | transloco }}
+                    </div>
+                  </div>
+                </fieldset>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <app-form-field
+                      [label]="'permissions.fields.module'"
+                      [help]="'permissions.form.freeHelp'"
+                      [errors]="{ targetTaken: 'permissions.errors.targetTaken' }"
+                    >
+                      <select [id]="ids.module" class="form-select" formControlName="module" required>
+                        <option value="" disabled>{{ 'permissions.form.chooseModule' | transloco }}</option>
+                        @for (module of modules(); track module.id) {
+                          <option [value]="module.id">{{ module.label | transloco }}</option>
+                        }
+                      </select>
+                    </app-form-field>
+                  </div>
+                  @if (value().kind === 'action') {
+                    <div class="col-md-6">
+                      <app-form-field
+                        [label]="'permissions.fields.action'"
+                        [errors]="{ targetTaken: 'permissions.errors.targetTaken' }"
+                      >
+                        <select [id]="ids.action" class="form-select" formControlName="action" required>
+                          <option value="" disabled>{{ 'permissions.form.chooseAction' | transloco }}</option>
+                          @for (action of actions(); track action) {
+                            <option [value]="action">{{ actionLabels[action] | transloco }}</option>
+                          }
+                        </select>
+                      </app-form-field>
+                    </div>
+                  }
+                </div>
+              }
+              @if (target(); as current) {
+                <p class="small text-body-secondary mt-2 mb-0">
+                  {{ 'permissions.fields.key' | transloco }}: <code class="text-body-secondary">{{ current.id }}</code>
+                </p>
+              }
+            </div>
+          </section>
+
+          @if (target(); as current) {
+            @if (current.action === 'view') {
+              <section class="card mb-4" aria-labelledby="permission-link-title">
+                <div class="card-body">
+                  <h2 class="h5 card-title mb-3" id="permission-link-title">
+                    {{ 'permissions.fields.sidebarLink' | transloco }}
+                  </h2>
+                  @if (builtInLink()) {
+                    <p class="text-body-secondary mb-0">{{ 'permissions.form.builtInLink' | transloco }}</p>
+                  } @else {
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="permission-add-link"
+                        formControlName="addLink"
+                        aria-describedby="permission-add-link-help"
+                      />
+                      <label class="form-check-label" for="permission-add-link">{{ 'permissions.form.addLink' | transloco }}</label>
+                      <div class="form-text mt-0" id="permission-add-link-help">
+                        {{ 'permissions.form.addLinkHelp' | transloco: { route: current.module.route } }}
+                      </div>
+                    </div>
+                    @if (value().addLink) {
+                      <div class="row gx-3 mt-3">
+                        <div class="col-md-6">
+                          <app-form-field
+                            [label]="'permissions.fields.labelEn'"
+                            [errors]="{ linkTaken: 'permissions.errors.linkTaken' }"
+                          >
+                            <input [id]="ids.labelEn" class="form-control" formControlName="labelEn" autocomplete="off" lang="en" required />
+                          </app-form-field>
+                        </div>
+                        <div class="col-md-6">
+                          <app-form-field [label]="'permissions.fields.labelRu'">
+                            <input [id]="ids.labelRu" class="form-control" formControlName="labelRu" autocomplete="off" lang="ru" />
+                          </app-form-field>
+                        </div>
+                        <div class="col-md-6">
+                          <app-form-field [label]="'permissions.fields.labelTg'">
+                            <input [id]="ids.labelTg" class="form-control" formControlName="labelTg" autocomplete="off" lang="tg" />
+                          </app-form-field>
+                        </div>
+                        <div class="col-md-6">
+                          <app-form-field [label]="'permissions.fields.labelUz'">
+                            <input [id]="ids.labelUz" class="form-control" formControlName="labelUz" autocomplete="off" lang="uz-Cyrl" />
+                          </app-form-field>
+                        </div>
+                      </div>
+                      <p class="form-text mt-0 mb-3">{{ 'permissions.form.labelsHelp' | transloco }}</p>
+                      <app-form-field [label]="'permissions.fields.parent'" [help]="'permissions.form.parentHelp'">
+                        <select [id]="ids.parent" class="form-select" formControlName="parent" required>
+                          <option value="" disabled>{{ 'permissions.form.chooseParent' | transloco }}</option>
+                          @for (parent of parents; track parent.id) {
+                            <option [value]="parent.id">
+                              {{ parent.section | transloco }}
+                              @if (parent.group) {
+                                › {{ parent.group | transloco }}
+                              }
+                            </option>
+                          }
+                        </select>
+                      </app-form-field>
+                      @if (!inGroup()) {
+                        <fieldset>
+                          <legend class="form-label fs-6">{{ 'permissions.fields.icon' | transloco }}</legend>
+                          <div class="d-flex flex-wrap column-gap-4 row-gap-2">
+                            @for (option of icons; track option.icon) {
+                              <div class="form-check mb-0">
+                                <input
+                                  class="form-check-input"
+                                  type="radio"
+                                  [id]="'permission-icon-' + option.icon"
+                                  formControlName="icon"
+                                  [value]="option.icon"
+                                />
+                                <label class="form-check-label" [for]="'permission-icon-' + option.icon">
+                                  <i [class]="'ti ' + option.icon" aria-hidden="true"></i>
+                                  {{ option.label | transloco }}
+                                </label>
+                              </div>
+                            }
+                          </div>
+                        </fieldset>
+                      }
+                    }
+                  }
+                </div>
+              </section>
+            }
+          }
+
+          <section class="card mb-4" aria-labelledby="permission-details-title">
+            <div class="card-body">
+              <h2 class="h5 card-title mb-4" id="permission-details-title">{{ 'permissions.form.details' | transloco }}</h2>
+              <app-form-field [label]="'permissions.fields.name'">
+                <input [id]="ids.name" class="form-control" formControlName="name" autocomplete="off" required />
+              </app-form-field>
+              <app-form-field [label]="'permissions.fields.description'">
+                <textarea [id]="ids.description" class="form-control" formControlName="description" rows="3"></textarea>
+              </app-form-field>
+            </div>
+          </section>
+
+          @if (!editing) {
+            <section class="card mb-4" aria-labelledby="permission-roles-title">
+              <div class="card-body">
+                <h2 class="h5 card-title mb-1" id="permission-roles-title">{{ 'permissions.fields.roles' | transloco }}</h2>
+                <p class="form-text mt-0 mb-3">
+                  {{ (value().kind === 'action' ? 'permissions.form.rolesActionHelp' : 'permissions.form.rolesHelp') | transloco }}
+                </p>
+                <div role="group" aria-labelledby="permission-roles-title" class="row g-2">
+                  @for (role of roleChoices(); track role.id) {
+                    <div class="col-sm-6">
+                      <div class="form-check mb-0">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          [id]="'permission-' + role.id"
+                          [checked]="role.checked"
+                          [disabled]="role.locked || saving()"
+                          [attr.aria-describedby]="role.locked ? 'permission-locked-' + role.id : null"
+                          (change)="toggleRole(role.id, $any($event.target).checked)"
+                        />
+                        <label class="form-check-label text-break" [for]="'permission-' + role.id">{{ role.name }}</label>
+                        @if (role.locked) {
+                          <div class="form-text mt-0" [id]="'permission-locked-' + role.id">
+                            {{ 'permissions.form.roleLocked' | transloco }}
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+                <div aria-live="polite">
+                  @if (target() && value().roleIds.length === 0) {
+                    <div class="alert alert-warning d-flex align-items-start gap-2 mt-3 mb-0">
+                      <i class="ti ti-alert-triangle fs-5" aria-hidden="true"></i>
+                      {{ 'permissions.form.noRolesWarning' | transloco: { target: targetText() } }}
+                    </div>
+                  }
+                </div>
+              </div>
+            </section>
+          }
+
+          <div class="d-flex flex-wrap justify-content-end gap-2">
+            <a
+              class="btn btn-label-secondary"
+              [routerLink]="backLink()"
+              [class.disabled]="saving()"
+              [attr.aria-disabled]="saving() || null"
+              [attr.tabindex]="saving() ? -1 : null"
+            >
+              {{ 'common.cancel' | transloco }}
+            </a>
+            <button type="submit" class="btn btn-primary" [disabled]="saving()" [attr.aria-busy]="saving() || null">
+              @if (saving()) {
+                <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+              }
+              {{ (editing ? 'common.save' : 'permissions.form.create') | transloco }}
+            </button>
+          </div>
+        </form>
+      }
+    }
+  </div>
+</div>

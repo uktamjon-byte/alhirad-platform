@@ -1,12 +1,16 @@
 <app-admin-page-header [title]="group()?.name ?? ('groups.crumbs.group' | transloco)">
   @if (group(); as current) {
     <div class="d-flex flex-wrap align-items-start gap-2">
-      <button type="button" class="btn btn-label-danger" (click)="delete(current)">
-        <i class="ti ti-trash me-1" aria-hidden="true"></i>{{ 'groups.actions.delete' | transloco }}
-      </button>
-      <a class="btn btn-primary" [routerLink]="['/groups', current.id, 'edit']">
-        <i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ 'groups.actions.edit' | transloco }}
-      </a>
+      @if (access.can('groups:delete')) {
+        <button type="button" class="btn btn-label-danger" (click)="delete(current)">
+          <i class="ti ti-trash me-1" aria-hidden="true"></i>{{ 'groups.actions.delete' | transloco }}
+        </button>
+      }
+      @if (access.can('groups:edit')) {
+        <a class="btn btn-primary" [routerLink]="['/groups', current.id, 'edit']">
+          <i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ 'groups.actions.edit' | transloco }}
+        </a>
+      }
     </div>
   }
 </app-admin-page-header>
@@ -107,9 +111,11 @@
                 [title]="'groups.view.noStudentsTitle'"
                 [message]="'groups.view.noStudentsMessage'"
               >
-                <a class="btn btn-label-primary" [routerLink]="['/groups', current.id, 'edit']">
-                  <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'groups.form.addStudents' | transloco }}
-                </a>
+                @if (access.can('groups:edit')) {
+                  <a class="btn btn-label-primary" [routerLink]="['/groups', current.id, 'edit']">
+                    <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'groups.form.addStudents' | transloco }}
+                  </a>
+                }
               </app-empty-state>
             } @else {
               <div class="card-body">
@@ -117,7 +123,7 @@
                   @for (student of students(); track student.id) {
                     <li class="group-member">
                       <span class="avatar avatar-sm" [class]="avatarTone(student.id)" aria-hidden="true">{{ initials(student.name) }}</span>
-                      <a class="group-member-name text-body-emphasis text-truncate" [routerLink]="['/users/students', student.id]">{{ student.name }}</a>
+                      @if (access.can('students:view')) {<a class="group-member-name text-body-emphasis text-truncate" [routerLink]="['/users/students', student.id]">{{ student.name }}</a>} @else {<span class="group-member-name text-body-emphasis text-truncate">{{ student.name }}</span>}
                     </li>
                   }
                 </ul>

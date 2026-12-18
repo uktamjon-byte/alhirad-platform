@@ -62,19 +62,24 @@ See [product-scope.md](./product-scope.md) for the current-phase vs. future-phas
 - Initial roles and permissions are predefined and seeded during deployment; the backend maintains a static default definition (backend seed implementation itself is out of scope for this documentation — only frontend requirements/behavior are documented here).
 
 - Roles Management, decided 2026-12-16 (user; see [14-roles.md](./context/features/14-roles.md)):
-  - Viewing, creating, and editing roles is in the current phase. Permissions are not.
+  - Viewing, creating, and editing roles is in the current phase.
   - The five roles above are **system roles**: view only, never edited or deleted on the Roles page. Roles created by staff are **custom roles**.
   - A role has a required, unique name and an optional description. Custom names and descriptions are not translated.
   - Custom roles are deleted permanently, and only when no user has them.
   - A user has exactly one role. Custom roles are for staff accounts only.
   - Roles are assigned to users on the Users/Agents pages (§3), not on the Roles page.
 
-**Future**
-- Adding/updating permissions, assigning permissions to roles. Until then a custom role grants nothing.
+- Permissions Management, decided 2026-12-16 (user; see [15-permissions.md](./context/features/15-permissions.md)):
+  - Creating and editing permissions, and assigning them to roles, is in the current phase.
+  - A permission controls exactly one page or action that the app already has, and each has at most one permission. Page access covers both the sidebar link and the page.
+  - A permission may add a sidebar link to an existing page that has none. Its label is required in English and optional in the other languages.
+  - System roles' permissions can be edited, though the roles can't.
+  - Only custom permissions can be deleted, permanently, and only when no role has them.
+  - An action also needs access to its page. A page or action with no permission is open to everyone in the admin panel.
+  - The Teacher role can never get Teacher Ratings (§12), and Student gets no admin permissions.
 
 **TODO**
-- Whether deletion of permissions should be supported is unresolved.
-- Which roles may manage roles, and the permission keys.
+- Which roles may manage roles and permissions, the real role matrix, and the backend's permission keys.
 - How Admin, Main admin, and Administrator differ, and whether "top management" is a role.
 
 ### 3. User Management

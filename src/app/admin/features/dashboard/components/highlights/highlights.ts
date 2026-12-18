@@ -5,6 +5,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { formatDate, formatDecimal, formatNumber } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
 import { EmptyState } from '../../../../../shared/ui/empty-state/empty-state';
+import { Access } from '../../../../access/access';
 import { DashboardHighlights } from '../../data/dashboard.models';
 import { DashboardService } from '../../data/dashboard.service';
 import { prefersReducedMotion } from '../../reduced-motion';
@@ -29,7 +30,7 @@ const slideInterval = 7000;
 
 /**
  * The Highlights carousel (13-dashboard.md, D9): what needs attention, one slide at a time. Slides
- * with nothing to report are left out. The rating slide is never for teachers (§B.12).
+ * with nothing to report, or about a module the user can't open, are left out. The rating slide is never for teachers (§B.12).
  *
  * Not NgbCarousel: its template has `i18n` markers, which add Angular's 19 kB i18n runtime to the
  * initial bundle, and its labels are English only.
@@ -42,6 +43,7 @@ const slideInterval = 7000;
   host: { class: 'd-block' }
 })
 export class Highlights {
+  private readonly access = inject(Access);
   private readonly service = inject(DashboardService);
   private readonly preferences = inject(Preferences);
 
@@ -66,7 +68,9 @@ export class Highlights {
     const language = this.preferences.language();
     const slides: Slide[] = [];
 
-    if (data.themesAwaitingReview > 0 && data.oldestWaitingSince) {
+    const can = (target: string) => this.access.can(target);
+
+    if (data.themesAwaitingReview > 0 && data.oldestWaitingSince && can('themes:view')) {
       slides.push({
         id: 'highlight-review',
         icon: 'ti-checklist',
@@ -83,7 +87,7 @@ export class Highlights {
     }
 
     const teachers = formatNumber(data.teachersWithoutGroups, language);
-    if (data.studentsWithoutGroup > 0) {
+    if (data.studentsWithoutGroup > 0 && can('students:view')) {
       slides.push({
         id: 'highlight-groups',
         icon: 'ti-users-group',
@@ -100,7 +104,7 @@ export class Highlights {
           queryParams: { group: 'none' }
         }
       });
-    } else if (data.teachersWithoutGroups > 0) {
+    } else if (data.teachersWithoutGroups > 0 && can('teachers:view')) {
       slides.push({
         id: 'highlight-groups',
         icon: 'ti-users-group',
@@ -115,7 +119,7 @@ export class Highlights {
       });
     }
 
-    if (data.averageScore !== null) {
+    if (data.averageScore !== null && can('teacherRatings:view')) {
       slides.push({
         id: 'highlight-rating',
         icon: 'ti-star',

@@ -1,12 +1,16 @@
 <app-admin-page-header [title]="teacher()?.name ?? ('teachers.crumbs.teacher' | transloco)">
   @if (teacher(); as current) {
     <div class="d-flex flex-wrap align-items-start gap-2">
-      <button type="button" class="btn btn-label-danger" (click)="delete(current)">
-        <i class="ti ti-trash me-1" aria-hidden="true"></i>{{ 'teachers.actions.delete' | transloco }}
-      </button>
-      <a class="btn btn-primary" [routerLink]="['/users/teachers', current.id, 'edit']">
-        <i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ 'teachers.actions.edit' | transloco }}
-      </a>
+      @if (access.can('teachers:delete')) {
+        <button type="button" class="btn btn-label-danger" (click)="delete(current)">
+          <i class="ti ti-trash me-1" aria-hidden="true"></i>{{ 'teachers.actions.delete' | transloco }}
+        </button>
+      }
+      @if (access.can('teachers:edit')) {
+        <a class="btn btn-primary" [routerLink]="['/users/teachers', current.id, 'edit']">
+          <i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ 'teachers.actions.edit' | transloco }}
+        </a>
+      }
     </div>
   }
 </app-admin-page-header>
@@ -84,7 +88,9 @@
                 <dd class="mb-0">
                   <span class="h6 mb-0 text-tabular">{{ 'teachers.outOf' | transloco: score }}</span>
                   <span class="d-block small text-body-secondary">{{ score.basedOn | transloco: { count: score.count } }}</span>
-                  <a class="small" [routerLink]="['/teacher-ratings', current.id]">{{ 'teachers.view.viewFeedback' | transloco }}</a>
+                  @if (access.can('teacherRatings:view')) {
+                    <a class="small" [routerLink]="['/teacher-ratings', current.id]">{{ 'teachers.view.viewFeedback' | transloco }}</a>
+                  }
                 </dd>
               } @else {
                 <dd class="mb-0 text-body-secondary">{{ 'teachers.noRatings' | transloco }}</dd>
@@ -134,16 +140,18 @@
                 [title]="'teachers.view.noGroupsTitle'"
                 [message]="'teachers.view.noGroupsMessage'"
               >
-                <a class="btn btn-label-primary" [routerLink]="['/users/teachers', current.id, 'edit']">
-                  <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'teachers.form.assignGroups' | transloco }}
-                </a>
+                @if (access.can('teachers:edit')) {
+                  <a class="btn btn-label-primary" [routerLink]="['/users/teachers', current.id, 'edit']">
+                    <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'teachers.form.assignGroups' | transloco }}
+                  </a>
+                }
               </app-empty-state>
             } @else {
               <div class="card-body">
                 <ul class="teacher-groups list-unstyled mb-0">
                   @for (group of current.groups; track group.id) {
                     <li class="teacher-group">
-                      <a class="teacher-group-name fw-medium text-body-emphasis" [routerLink]="['/groups', group.id]">{{ group.name }}</a>
+                      @if (access.can('groups:view')) {<a class="teacher-group-name fw-medium text-body-emphasis" [routerLink]="['/groups', group.id]">{{ group.name }}</a>} @else {<span class="teacher-group-name fw-medium text-body-emphasis">{{ group.name }}</span>}
                       <div class="d-flex flex-wrap align-items-center gap-2 small">
                         <span class="badge bg-label-primary">{{ group.level.code }}</span>
                         <span class="text-body-secondary">{{ group.level.name }}</span>

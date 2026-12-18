@@ -1,10 +1,15 @@
+import { inject } from '@angular/core';
 import { Route, Routes } from '@angular/router';
 
 import { providePrimeNgSetup } from '../shared/primeng/primeng-setup';
 import { ConfirmDialog } from '../shared/ui/confirm-dialog/confirm-dialog';
+import { Access, requireAccess } from './access/access';
+import { permissionModules } from './access/permission-targets';
+import { PermissionsService } from './access/permissions.service';
 import { AdminLayout } from './admin-layout/admin-layout';
 import { Crumb, breadcrumbFor, navPages } from './admin-navigation';
 import { AdminPlaceholderPage } from './admin-placeholder-page/admin-placeholder-page';
+import { RolesService } from './features/roles/data/roles.service';
 
 // Real feature routes, matched before any placeholder. A feature claims its path and everything
 // under it, so no placeholder is generated there. Admin features live in admin/features/; the
@@ -59,8 +64,15 @@ const featureRoutes: Routes = [
   {
     path: 'roles',
     title: 'admin.nav.roles',
-    data: { breadcrumb: breadcrumbFor('admin.nav.roles') },
+    data: { breadcrumb: breadcrumbFor('admin.nav.roles', 'admin.nav.rolesPermissions') },
     loadChildren: () => import('./features/roles/roles.routes').then((m) => m.rolesRoutes)
+  },
+  {
+    path: 'permissions',
+    title: 'admin.nav.permissions',
+    data: { breadcrumb: breadcrumbFor('admin.nav.permissions', 'admin.nav.rolesPermissions') },
+    loadChildren: () =>
+      import('./features/permissions/permissions.routes').then((m) => m.permissionsRoutes)
   },
   {
     path: 'teacher-ratings',
@@ -93,18 +105,34 @@ const placeholderRoutes: Routes = [
   placeholderRoute('profile', 'admin.nav.profile', breadcrumbFor('admin.nav.profile'))
 ].filter((route) => !isClaimed(route.path ?? ''));
 
+// Every page checks access to itself, and so do the pages under it, such as details. Both guards are
+// needed: a placeholder has no children, and moving between a feature's own pages runs only the
+// second. Forms check their action as well, in the feature's routes.
+function guarded(route: Route): Route {
+  const module = permissionModules.find((candidate) => candidate.route === `/${route.path}`);
+  if (!module) {
+    throw new Error(`No permission module for the page /${route.path}`);
+  }
+  const guard = requireAccess(`${module.id}:view`);
+  return { ...route, canActivate: [guard], canActivateChild: [guard] };
+}
+
 // No '**' here: unknown URLs fall through to the shared Not Found page in core/foundation.routes.ts.
 export const adminRoutes: Routes = [
   {
     path: '',
     component: AdminLayout,
     // On the route rather than the root, so dialogs and PrimeNG get this interface's Transloco
-    // instance, and PrimeNG stays out of the initial bundle.
-    providers: [ConfirmDialog, providePrimeNgSetup()],
+    // instance, and PrimeNG stays out of the initial bundle. Roles and permissions are here because
+    // the sidebar and several features share them.
+    providers: [ConfirmDialog, providePrimeNgSetup(), RolesService, PermissionsService, Access],
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
-      ...featureRoutes,
-      ...placeholderRoutes
+      {
+        path: '',
+        pathMatch: 'full',
+        redirectTo: () => inject(Access).landingPage() ?? '/no-access'
+      },
+      ...[...featureRoutes, ...placeholderRoutes].map(guarded)
     ]
   }
 ];

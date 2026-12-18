@@ -159,6 +159,7 @@ Every data view defines all of these. Status is never shown by color alone.
 
 - At most two common actions show as `.btn-icon.btn-icon-sm`, each with a tooltip. Everything else goes in an overflow `ngbDropdown`: the trigger is `ti-dots-vertical` with an `aria-label` that names the row ("Actions for *Name*"), and the menu uses `container="body"` so the table's scroll can't clip it.
 - **Only Edit and Delete:** show both as icon buttons (`ti-pencil`, then `ti-trash` with `.btn-icon-danger`), with no overflow menu and no action repeated in a menu. Decided 2026-12-04 by the user on the Levels table: a row with two actions has room for both.
+- **Exception, Roles:** a row may show three icons, `ti-key` Edit permissions first, then Edit and Delete. Decided 2026-12-17 by the user, because assigning permissions was hard to find behind the role page.
 - Delete is the last menu item, after a divider, in `.text-danger-emphasis`. As an icon button it comes last and is `.btn-icon-danger`. Either way it always goes through `ConfirmDialog`.
 
 **Selection (only when a feature's spec asks for bulk actions; the Library decided against it on 2026-12-02 as overengineered):** a first checkbox column. The header checkbox selects the current page and can show a mixed state. The toolbar then swaps its filters for "*N* selected" and the bulk actions.

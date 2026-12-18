@@ -16,7 +16,7 @@ Staff create tasks and themes by hand or with AI. The AI Dashboard is where staf
 - **Who chooses:** the dashboard sets a **default model per AI feature**. The person generating a task or theme can switch to another model for that one generation, in the generation form (see [Connection to generation](#connection-to-generation)).
 - **No plans.** The dashboard is about models only.
 - **Model info:** the name and a short translated description. **No prices.**
-- **Access:** permissions don't exist yet, so everyone can view the dashboard and change defaults.
+- **Access:** the page needs `aiDashboard:view`, and changing defaults needs `aiDashboard:changeDefaults` ([15-permissions.md](./15-permissions.md)). Without it, each default model shows as text. The mock gives no permission for changing defaults, so everyone can, until one is created.
 - **Text:** feature and description text are frontend translation keys. Model names are product names and aren't translated.
 
 ### Data model (interim)
@@ -91,7 +91,7 @@ The dashboard doesn't generate; each feature owns its generation flow.
 - The per-generation model select in the generation forms. It belongs to Themes slice 2 and Tasks.
 - Prices, usage, token consumption, and statistics (§B.11 "eventually").
 - API keys, provider settings, and model parameters such as effort.
-- Permission guards and hiding actions, until permissions exist.
+- Who may change defaults in the real role matrix. The check itself exists since [15-permissions.md](./15-permissions.md).
 
 ## Acceptance criteria
 

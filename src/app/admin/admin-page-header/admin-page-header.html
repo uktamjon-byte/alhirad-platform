@@ -8,7 +8,7 @@
             <li class="breadcrumb-item text-truncate active" aria-current="page">
               {{ crumb.label | transloco }}
             </li>
-          } @else if (crumb.route) {
+          } @else if (crumb.route && access.canOpen(crumb.route)) {
             <li class="breadcrumb-item text-truncate">
               <a [routerLink]="crumb.route">{{ crumb.label | transloco }}</a>
             </li>

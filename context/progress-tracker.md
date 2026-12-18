@@ -398,6 +398,25 @@ The design-system Part B changes are approved. Everything is uncommitted.
 - **Not checked:** the menu entry in the rail and off-canvas sidebars, and the "outdated count" delete refusal, which the mock can't produce.
 - **Next:** the user's review, then commit. Tajik and Uzbek text needs a native speaker.
 
+[15-permissions.md](./features/15-permissions.md), written and approved (D1–D10) on 2026-12-16. **All four slices are built.**
+
+- **Built:** `/permissions` (list by module, search, module and action filters), details, create, edit, and delete; the catalogue and `PermissionsService` in `admin/access/`; the Roles & permissions menu group; and sidebar links added with a permission.
+- **Moved:** `RolesService` is provided on the admin route, because permissions list roles too.
+- **Bundle:** initial 506.31 kB, with `permissions-routes` a lazy 46 kB.
+- **Checked** in headless Chrome against the production build: every flow above, URL state, focus, the discard prompt, the link's label in each language, and no overflow or console errors in four languages, light and dark, at 320, 768, and 1280px.
+- **Not checked:** the refusals that only another user's change could cause (target, link, or role taken meanwhile).
+- **Slice 2** (2026-12-16): the Permissions card on `/roles/:id` and the editor at `/roles/:id/permissions`, with the page-and-action rule, locked roles, the own-role prompt, and the last-manager refusal. `roles-routes` is a lazy 41.5 kB. Checked the same way, and slice 1's checks still pass.
+- **Not checked in slice 2:** the card's own error state, which the mock can't produce.
+- **Slice 3** (2026-12-16): the `Access` service and `requireAccess()` guard in `admin/access/`; a sidebar that shows only what the mock user's role may open; guards on every admin page and form; `/` leading to the first page the user may open; and the shared Access Denied page. Initial bundle still 506.31 kB. Checked in headless Chrome against the production build, including the rail and off-canvas sidebars, and the slice 1 and 2 checks pass again.
+- **Deferred in slice 3:** loading access before the guards, with its error state. The in-memory mock has nothing to load; it comes with Authentication.
+- **To note:** a permission created without ticking Administrator now hides its page from the mock user, as intended. A reload resets the mock.
+- **Easier to find** (2026-12-17): the user couldn't find role assignment, so Roles rows got a key icon and the role page an Edit permissions header button, both opening `/roles/:id/permissions`. Three row icons on Roles is a recorded exception in 01-design-system.md. Checked in headless Chrome, and the slice 1–3 checks pass again.
+- **Slice 4** (2026-12-17): every create, edit, delete, upload, and download control, cross-module link, breadcrumb, Dashboard widget, and quick action follows the mock user's permissions (details in the spec). `Access.canOpen(route)` was added for links built from data. Initial bundle 506.22 kB. Checked in headless Chrome: 85 slice 4 checks, and the slice 1–3 and Roles entry-point suites again (one slice 3 check now expects the hidden Create button).
+- **To note:** the mock's Administrator lacks the sample "Download materials" permission, so Library's Open and Download are hidden for the mock user. Groups Delete, Levels Delete, AI Dashboard's Change defaults, and My Profile have no permission yet, so they stay open to everyone (D9) until one is created.
+- **Open:** whether the pickers in the group, student, and teacher forms need their own rule, since they list students or groups to anyone who may edit.
+- **Pagination** (2026-12-17): the user asked for `/permissions` to be paginated, because the list can grow; this reverses D8 for Permissions only. The list still loads whole and searches in the browser, and pages there: 10, 25, or 50 rows, with `page` and `size` in the URL. Checked in headless Chrome (39 checks), and the earlier suites pass again; slice 1's checks now open the list with `size=50`.
+- **Next:** the user's review, then commit. Tajik and Uzbek text needs a native speaker.
+
 ## Next steps
 
 1. Write `05-library.md`, the first consumer of the Part B standards, and build it, including the shared `Intl` number and plural helper.
@@ -411,7 +430,6 @@ Carried from `product-overview.md` (not re-resolved here, just indexed):
 - Student authentication method; student self-registration vs. admin-created.
 - Password reset flow for all user types.
 - Activation-code workflow/expiration rules.
-- Whether permission deletion is supported (roles decided 2026-12-16).
 - Whether Users/Agents, Teachers, Students share one underlying `User` model.
 - Theme/task approval workflow and responsible roles; task-uniqueness definition.
 - Preference (language/theme) account-vs-device scoping. Interim: saved per browser.
@@ -513,6 +531,15 @@ New, from the Roles spec ([14-roles.md → Dependencies](./features/14-roles.md#
 | Who may manage roles, and the permission keys | Route access and action visibility | Mock user sees everything |
 | Whether a user whose role changes must sign in again (§A) | When a new role takes effect | Not built |
 | The backend contract, including how it identifies system roles | `RolesService` is the only integration point | In-memory mock |
+
+New, from the Permissions spec ([15-permissions.md → Dependencies](./features/15-permissions.md#dependencies)). D1–D10 were decided on 2026-12-16. Still open:
+
+| Question | Why it matters | Interim |
+|---|---|---|
+| The backend contract: real keys, how the catalogue of pages and actions is shared, and how 403 is returned | A permission protects data only if the backend checks it | Frontend's own ids, in-memory mock |
+| What the backend does with a request that no permission covers | Whether an uncontrolled action is really open | Open in the interface (D9) |
+| Which roles may manage permissions, and whether someone may give a permission they don't have | Privilege escalation | Mock user's role has everything |
+| When a permission change reaches users already signed in | Stale menus and access | The mock updates at once |
 
 Shell assumptions to confirm:
 - Sidebar sections, order, labels, and route paths are as in the shell spec.

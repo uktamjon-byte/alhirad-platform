@@ -5,6 +5,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { formatNumber } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
 import { EmptyState } from '../../../../../shared/ui/empty-state/empty-state';
+import { Access } from '../../../../access/access';
 import { DashboardOverview } from '../../data/dashboard.models';
 import { DashboardService } from '../../data/dashboard.service';
 import { prefersReducedMotion } from '../../reduced-motion';
@@ -33,6 +34,8 @@ interface Tile {
   route: string;
   queryParams?: Params;
   line: TileLine;
+  /** The module page the tile summarizes, as a permission target. */
+  target: string;
 }
 
 /**
@@ -46,6 +49,7 @@ interface Tile {
   host: { class: 'd-block' }
 })
 export class OverviewTiles {
+  private readonly access = inject(Access);
   private readonly service = inject(DashboardService);
   private readonly preferences = inject(Preferences);
 
@@ -65,9 +69,10 @@ export class OverviewTiles {
     const language = this.preferences.language();
     const count = (value: number) => formatNumber(value, language);
     const { students, teachers, groups, themes } = overview;
-    return [
+    const tiles: Tile[] = [
       {
         key: 'students',
+        target: 'students:view',
         icon: 'ti-users',
         tone: 'bg-label-primary',
         value: students.total,
@@ -85,6 +90,7 @@ export class OverviewTiles {
       },
       {
         key: 'teachers',
+        target: 'teachers:view',
         icon: 'ti-user',
         tone: 'bg-label-info',
         value: teachers.total,
@@ -102,6 +108,7 @@ export class OverviewTiles {
       },
       {
         key: 'groups',
+        target: 'groups:view',
         icon: 'ti-users-group',
         tone: 'bg-label-success',
         value: groups.total,
@@ -111,6 +118,7 @@ export class OverviewTiles {
       },
       {
         key: 'review',
+        target: 'themes:view',
         icon: 'ti-category',
         tone: 'bg-label-warning',
         value: themes.awaitingReview,
@@ -120,6 +128,7 @@ export class OverviewTiles {
         line: { text: 'dashboard.overview.themesTotal', count: count(themes.total), route: '/themes' }
       }
     ];
+    return tiles.filter(({ target }) => this.access.can(target));
   });
 
   constructor() {

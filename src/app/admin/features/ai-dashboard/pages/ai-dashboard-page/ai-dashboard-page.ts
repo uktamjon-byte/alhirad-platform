@@ -4,6 +4,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 
 import { EmptyState } from '../../../../../shared/ui/empty-state/empty-state';
 import { Toasts } from '../../../../../shared/ui/toasts/toasts';
+import { Access } from '../../../../access/access';
 import { AdminPageHeader } from '../../../../admin-page-header/admin-page-header';
 import { AiFeature, AiModel } from '../../data/ai-dashboard.models';
 import { AiDashboardService } from '../../data/ai-dashboard.service';
@@ -21,6 +22,12 @@ type LoadState = 'loading' | 'ready' | 'failed';
   host: { class: 'd-block' }
 })
 export class AiDashboardPage {
+  protected readonly access = inject(Access);
+  /** Shown instead of the select to users who may not change defaults. */
+  protected modelName(modelId: string): string {
+    return this.models().find(({ id }) => id === modelId)?.name ?? modelId;
+  }
+
   private readonly service = inject(AiDashboardService);
   private readonly toasts = inject(Toasts);
 
@@ -45,7 +52,7 @@ export class AiDashboardPage {
 
   /** The consuming page to open, when it exists. */
   protected launchRoute(feature: AiFeature) {
-    return feature.launch.kind === 'route' ? feature.launch : null;
+    return feature.launch.kind === 'route' && this.access.can(feature.launch.target) ? feature.launch : null;
   }
 
   /** Shown instead of a button while the consuming page doesn't exist, so none leads nowhere. */

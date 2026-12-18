@@ -22,6 +22,7 @@ ti-file-type-xls
 ti-file-x
 ti-inbox
 ti-info-circle
+ti-key
 ti-language
 ti-layout-grid
 ti-layout-sidebar-left-collapse

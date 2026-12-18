@@ -1,0 +1,19 @@
+@import '../../../../../../styles/tokens/sass-context';
+
+// Stat tiles: an icon circle beside a label and a value.
+.permission-stat {
+  display: flex;
+  align-items: center;
+  gap: map-get($spacers, 3);
+}
+
+// Lets long values wrap inside the flex row.
+.min-w-0 {
+  min-inline-size: 0;
+}
+
+// The description is plain multi-line text: keep its line breaks, and wrap long words.
+.permission-text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

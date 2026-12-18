@@ -1,19 +1,23 @@
-<a
-  class="btn btn-icon btn-icon-sm"
-  [routerLink]="['/users/students', student().id, 'edit']"
-  [attr.aria-label]="'students.actions.editFor' | transloco: { name: student().name }"
-  [ngbTooltip]="'students.actions.edit' | transloco"
-  container="body"
->
-  <i class="ti ti-pencil" aria-hidden="true"></i>
-</a>
-<button
-  type="button"
-  class="btn btn-icon btn-icon-sm btn-icon-danger"
-  [attr.aria-label]="'students.actions.deleteFor' | transloco: { name: student().name }"
-  [ngbTooltip]="'students.actions.delete' | transloco"
-  container="body"
-  (click)="delete.emit()"
->
-  <i class="ti ti-trash" aria-hidden="true"></i>
-</button>
+@if (access.can('students:edit')) {
+  <a
+    class="btn btn-icon btn-icon-sm"
+    [routerLink]="['/users/students', student().id, 'edit']"
+    [attr.aria-label]="'students.actions.editFor' | transloco: { name: student().name }"
+    [ngbTooltip]="'students.actions.edit' | transloco"
+    container="body"
+  >
+    <i class="ti ti-pencil" aria-hidden="true"></i>
+  </a>
+}
+@if (access.can('students:delete')) {
+  <button
+    type="button"
+    class="btn btn-icon btn-icon-sm btn-icon-danger"
+    [attr.aria-label]="'students.actions.deleteFor' | transloco: { name: student().name }"
+    [ngbTooltip]="'students.actions.delete' | transloco"
+    container="body"
+    (click)="delete.emit()"
+  >
+    <i class="ti ti-trash" aria-hidden="true"></i>
+  </button>
+}

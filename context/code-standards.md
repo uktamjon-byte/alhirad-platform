@@ -31,7 +31,7 @@ Already enforced by `tsconfig.json` — write code that satisfies these, don't r
   - The feature owns the data, filters, sort, and page, keeps them in the URL through `shared/list/list-params.ts`, and never hand-writes pagination, sort headers, or toolbar inputs.
   - Option labels are translated in TypeScript (as in `library-toolbar.ts`), so PrimeNG's type-ahead and screen readers get real words.
   - `admin/features/library/` is the reference.
-  - Exception: Roles loads its short list whole, with no paginator or sorting ([14-roles.md](./features/14-roles.md), D8).
+  - Exception: Roles loads its short list whole, with no paginator or sorting ([14-roles.md](./features/14-roles.md), D8). Permissions also loads whole and has no sorting, but pages in the browser ([15-permissions.md](./features/15-permissions.md)).
 - **A new PrimeNG component needs its theme tokens:** add `@primeuix/themes/aura/<name>` to `shared/primeng/app-preset.ts`, or it renders unstyled.
 - **Modals:** pass `injector: inject(Injector)` to `NgbModal.open()`. `NgbModal` creates content with the root injector, where Transloco doesn't exist, so a modal using the `transloco` pipe would render blank with `NG0201`. `ConfirmDialog` does this for you, because it's provided on the interface route.
 - **Opening a modal from a dropdown item:** close the dropdown and focus its toggle first, then open the modal. A dropdown left open keeps its `Esc` handling, which steals `Esc` from the modal. Focusing the toggle gives NgbModal a live element to return focus to; the menu item it would otherwise use is already gone. `admin/features/library/components/material-actions/` is the reference.

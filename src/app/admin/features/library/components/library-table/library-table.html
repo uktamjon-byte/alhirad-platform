@@ -27,9 +27,11 @@
       <th pSortableColumn="uploadedAt" class="d-none d-md-table-cell">
         {{ 'library.columns.uploaded' | transloco }} <p-sortIcon field="uploadedAt" />
       </th>
-      <th class="table-actions">
-        <span class="visually-hidden">{{ 'library.actions.column' | transloco }}</span>
-      </th>
+      @if (showActions()) {
+        <th class="table-actions">
+          <span class="visually-hidden">{{ 'library.actions.column' | transloco }}</span>
+        </th>
+      }
     </tr>
   </ng-template>
 
@@ -39,7 +41,7 @@
         <div class="d-flex align-items-center gap-3">
           <app-format-tile [family]="material.family" />
           <div class="material-text">
-            @if (material.hasFile) {
+            @if (material.hasFile && access.can('library:download')) {
               <button
                 type="button"
                 class="btn btn-link p-0 fw-medium text-start text-decoration-none"
@@ -65,9 +67,11 @@
       <td class="d-none d-xl-table-cell text-uppercase">{{ material.extension }}</td>
       <td class="d-none d-md-table-cell text-end text-nowrap text-tabular">{{ size(material) }}</td>
       <td class="d-none d-md-table-cell text-nowrap" [attr.title]="dateTime(material)">{{ date(material) }}</td>
-      <td class="table-actions">
-        <app-material-actions [material]="material" (action)="action.emit({ material, action: $event })" />
-      </td>
+      @if (showActions()) {
+        <td class="table-actions">
+          <app-material-actions [material]="material" (action)="action.emit({ material, action: $event })" />
+        </td>
+      }
     </tr>
   </ng-template>
 </p-table>

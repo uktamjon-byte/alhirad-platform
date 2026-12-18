@@ -59,7 +59,7 @@ Staff view the platform's roles, and create, edit, and delete custom ones, on a 
   | Description | Muted, clamped to two lines, full text in `title`; "—" when empty | Start | `lg` |
   | Users | `userCount`, tabular | End | `md` |
   | Updated | Localized date, date and time in `title` | Start | `xl` |
-  | Actions | `ti-pencil` Edit and `ti-trash` Delete with tooltips. Custom roles only; empty for system roles | End | Always |
+  | Actions | `ti-key` Edit permissions, on every role that can have permissions (all but Student), then `ti-pencil` Edit and `ti-trash` Delete, custom roles only. All with tooltips. The key icon came with [15-permissions.md](./15-permissions.md) | End | Always |
 
 - **Order:** system roles first, in the §B.2 order, then custom roles by name. No sortable headers and no paginator, because the list is short (D8).
 - **URL state:** `q` and `type`, through `shared/list/list-params.ts`.
@@ -72,7 +72,7 @@ A page rather than a modal, so a role has a link and the Permissions module has 
 - **Body** (restyled 2026-12-16 to match the group page):
   1. **Summary card,** three stat tiles: Type (`ti-shield-lock`, the badge), Users (`ti-users`, the count), and Updated (`ti-calendar-check`, the date).
   2. **About card:** the description with its line breaks, or "No description".
-- **System role:** the About card's footer says "This is a built-in role. It can't be edited or deleted." (`role="note"`), and there are no header actions.
+- **System role:** the About card's footer says "This is a built-in role. Its name can't be changed, and it can't be deleted." (`role="note"`), and there are no header actions.
 - The count is not a link, and users aren't listed, until Users/Agents exists (D6).
 
 ### Create and edit
@@ -135,7 +135,7 @@ A visually hidden live region announces the result count after each search or fi
 - Permissions become a new card on `/roles/:id`, or a child route of it. The dialog, list, and `Role` fields don't change.
 - Locking a system role covers its name, description, and existence. Whether its *permissions* can be edited is for that module.
 - If Permissions needs its own page, the Roles link becomes a menu group holding both, and `/roles` stays the same.
-- Nothing is built for this now: no empty card, disabled tab, or "coming soon" text.
+- Built 2026-12-16 as a card on `/roles/:id` and the child route `/roles/:id/permissions`, for system roles too. See [15-permissions.md](./15-permissions.md).
 
 ### Mock and the service boundary
 
@@ -185,6 +185,6 @@ A visually hidden live region announces the result count after each search or fi
   - **D5 — Role rules:** one role per user, and custom roles are for staff accounts only.
   - **D6 — Assignment:** built with Users/Agents, not here. Until then this page shows sample user counts.
   - **D7 — Menu:** a top-level **Roles** link at `/roles`, in Management after Users.
-  - **D8 — Short list:** load all roles at once, in a fixed order, with no paginator or sortable headers. This departs from B8 and B9 and from the lazy-table rule in `code-standards.md`, for this page only.
+  - **D8 — Short list:** load all roles at once, in a fixed order, with no paginator or sortable headers. This departs from B8 and B9 and from the lazy-table rule in `code-standards.md`, for this page only. Permissions followed D8 until 2026-12-17, when the user asked for its list to be paginated ([15-permissions.md](./15-permissions.md)).
 - **Still open, not blocking:** who may manage roles, and the permission keys; how Admin, Main admin, and Administrator differ, and whether "top management" is a role; whether a user changing role must sign in again (§A); the backend contract, including how it identifies system roles. `RolesService` is the only integration point.
 - **Unblocks:** the Role field in Users/Agents, and the Permissions module.

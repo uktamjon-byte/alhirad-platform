@@ -1,8 +1,10 @@
 <app-admin-page-header [title]="'admin.nav.groups' | transloco">
   <div class="d-flex flex-wrap align-items-start gap-2">
-    <a class="btn btn-primary" routerLink="/groups/new">
-      <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createGroup' | transloco }}
-    </a>
+    @if (access.can('groups:create')) {
+      <a class="btn btn-primary" routerLink="/groups/new">
+        <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createGroup' | transloco }}
+      </a>
+    }
   </div>
 </app-admin-page-header>
 
@@ -60,9 +62,11 @@
           [title]="'groups.states.emptyTitle'"
           [message]="'groups.states.emptyMessage'"
         >
-          <a class="btn btn-primary" routerLink="/groups/new">
-            <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createGroup' | transloco }}
-          </a>
+          @if (access.can('groups:create')) {
+            <a class="btn btn-primary" routerLink="/groups/new">
+              <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createGroup' | transloco }}
+            </a>
+          }
         </app-empty-state>
       }
     } @else {

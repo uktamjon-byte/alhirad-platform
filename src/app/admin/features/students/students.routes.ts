@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 
+import { requireAccess } from '../../access/access';
 import { Crumb } from '../../admin-navigation';
 import { unsavedChangesGuard } from '../../../shared/guards/unsaved-changes.guard';
 import { StudentsService } from './data/students.service';
@@ -31,6 +32,7 @@ export const studentsRoutes: Routes = [
         component: StudentFormPage,
         title: 'admin.actions.addStudent',
         data: { breadcrumb: crumbs('students.crumbs.add') },
+        canActivate: [requireAccess('students:create')],
         canDeactivate: [unsavedChangesGuard]
       },
       {
@@ -44,6 +46,7 @@ export const studentsRoutes: Routes = [
         component: StudentFormPage,
         title: 'students.form.editTitle',
         data: { breadcrumb: crumbs('students.crumbs.edit') },
+        canActivate: [requireAccess('students:edit')],
         canDeactivate: [unsavedChangesGuard]
       }
     ]

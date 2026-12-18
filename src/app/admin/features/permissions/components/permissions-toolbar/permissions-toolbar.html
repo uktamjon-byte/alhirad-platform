@@ -1,0 +1,38 @@
+<p-iconfield class="permissions-search">
+  <p-inputicon class="ti ti-search" />
+  <input
+    pInputText
+    id="permissions-search"
+    type="search"
+    class="w-100"
+    autocomplete="off"
+    [attr.aria-label]="'permissions.toolbar.search' | transloco"
+    [placeholder]="'permissions.toolbar.searchPlaceholder' | transloco"
+    [value]="searchText()"
+    (input)="onSearchInput($any($event.target).value)"
+  />
+</p-iconfield>
+
+<p-select
+  inputId="permissions-module"
+  [options]="moduleOptions()"
+  optionLabel="label"
+  optionValue="value"
+  [ngModel]="state().module"
+  [showClear]="true"
+  [placeholder]="'permissions.toolbar.allModules' | transloco"
+  [ariaLabel]="'permissions.fields.module' | transloco"
+  (onChange)="stateChange.emit({ module: $event.value })"
+/>
+
+<p-select
+  inputId="permissions-action"
+  [options]="actionOptions()"
+  optionLabel="label"
+  optionValue="value"
+  [ngModel]="state().action"
+  [showClear]="true"
+  [placeholder]="'permissions.toolbar.allActions' | transloco"
+  [ariaLabel]="'permissions.fields.action' | transloco"
+  (onChange)="stateChange.emit({ action: $event.value })"
+/>

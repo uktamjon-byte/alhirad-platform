@@ -5,6 +5,7 @@ import { TableModule } from 'primeng/table';
 
 import { formatDate, formatDateTime, formatNumber } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
+import { Access } from '../../../../access/access';
 import { Level, LevelSort } from '../../data/levels.models';
 import { LevelActionEvent, LevelActions } from '../level-actions/level-actions';
 
@@ -29,6 +30,12 @@ const sortFields: Readonly<Record<LevelSort, { field: SortField; order: 1 | -1 }
   styleUrl: './levels-table.scss'
 })
 export class LevelsTable {
+  private readonly access = inject(Access);
+  /** The actions column is left out when the user may do none of its actions. */
+  protected readonly showActions = computed(() =>
+    ['levels:edit', 'levels:delete'].some((target) => this.access.can(target))
+  );
+
   private readonly preferences = inject(Preferences);
 
   readonly items = input.required<readonly Level[]>();

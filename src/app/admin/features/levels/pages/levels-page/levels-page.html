@@ -1,8 +1,10 @@
 <app-admin-page-header [title]="'admin.nav.levels' | transloco">
   <div class="d-flex flex-wrap align-items-start gap-2">
-    <button type="button" class="btn btn-primary" (click)="openDialog()">
-      <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.addLevel' | transloco }}
-    </button>
+    @if (access.can('levels:create')) {
+      <button type="button" class="btn btn-primary" (click)="openDialog()">
+        <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.addLevel' | transloco }}
+      </button>
+    }
   </div>
 </app-admin-page-header>
 
@@ -55,9 +57,11 @@
           [title]="'levels.states.emptyTitle'"
           [message]="'levels.states.emptyMessage'"
         >
-          <button type="button" class="btn btn-primary" (click)="openDialog()">
-            <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.addLevel' | transloco }}
-          </button>
+          @if (access.can('levels:create')) {
+            <button type="button" class="btn btn-primary" (click)="openDialog()">
+              <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.addLevel' | transloco }}
+            </button>
+          }
         </app-empty-state>
       }
     } @else {

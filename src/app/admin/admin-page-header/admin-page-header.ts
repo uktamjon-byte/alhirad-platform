@@ -2,6 +2,7 @@ import { Component, inject, input } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 
+import { Access } from '../access/access';
 import { Crumb } from '../admin-navigation';
 
 @Component({
@@ -15,6 +16,7 @@ import { Crumb } from '../admin-navigation';
   }
 })
 export class AdminPageHeader {
+  protected readonly access = inject(Access);
   readonly title = input.required<string>();
 
   // The page's own route, so pages don't pass it in. A new page means a new header.

@@ -5,6 +5,7 @@ import { TableModule } from 'primeng/table';
 
 import { formatDate, formatDateTime, formatFileSize } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
+import { Access } from '../../../../access/access';
 import { categoryLabel } from '../../data/library-options';
 import { Material, SortOption } from '../../data/library.models';
 import { FormatTile } from '../format-tile/format-tile';
@@ -31,6 +32,12 @@ const sortFields: Readonly<Record<SortOption, { field: SortField; order: 1 | -1 
   styleUrl: './library-table.scss'
 })
 export class LibraryTable {
+  protected readonly access = inject(Access);
+  /** The actions column is left out when the user may do none of its actions. */
+  protected readonly showActions = computed(() =>
+    ['library:download', 'library:edit', 'library:delete'].some((target) => this.access.can(target))
+  );
+
   private readonly preferences = inject(Preferences);
 
   readonly items = input.required<readonly Material[]>();

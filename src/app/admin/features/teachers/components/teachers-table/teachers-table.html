@@ -32,9 +32,11 @@
       <th pSortableColumn="createdAt" class="d-none d-xxl-table-cell">
         {{ 'teachers.columns.added' | transloco }} <p-sortIcon field="createdAt" />
       </th>
-      <th class="table-actions">
-        <span class="visually-hidden">{{ 'teachers.columns.actions' | transloco }}</span>
-      </th>
+      @if (showActions()) {
+        <th class="table-actions">
+          <span class="visually-hidden">{{ 'teachers.columns.actions' | transloco }}</span>
+        </th>
+      }
     </tr>
   </ng-template>
 
@@ -86,9 +88,11 @@
         }
       </td>
       <td class="d-none d-xxl-table-cell text-nowrap" [attr.title]="dateTime(teacher)">{{ date(teacher) }}</td>
-      <td class="table-actions">
-        <app-teacher-actions [teacher]="teacher" (delete)="delete.emit(teacher)" />
-      </td>
+      @if (showActions()) {
+        <td class="table-actions">
+          <app-teacher-actions [teacher]="teacher" (delete)="delete.emit(teacher)" />
+        </td>
+      }
     </tr>
   </ng-template>
 </p-table>

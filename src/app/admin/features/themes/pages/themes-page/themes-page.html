@@ -1,8 +1,10 @@
 <app-admin-page-header [title]="'admin.nav.themes' | transloco">
   <div class="d-flex flex-wrap align-items-start gap-2">
-    <a class="btn btn-primary" routerLink="/themes/new">
-      <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createTheme' | transloco }}
-    </a>
+    @if (access.can('themes:create')) {
+      <a class="btn btn-primary" routerLink="/themes/new">
+        <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createTheme' | transloco }}
+      </a>
+    }
   </div>
 </app-admin-page-header>
 
@@ -59,9 +61,11 @@
           [title]="'themes.states.emptyTitle'"
           [message]="'themes.states.emptyMessage'"
         >
-          <a class="btn btn-primary" routerLink="/themes/new">
-            <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createTheme' | transloco }}
-          </a>
+          @if (access.can('themes:create')) {
+            <a class="btn btn-primary" routerLink="/themes/new">
+              <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createTheme' | transloco }}
+            </a>
+          }
         </app-empty-state>
       }
     } @else {

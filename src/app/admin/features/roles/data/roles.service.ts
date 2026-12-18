@@ -10,7 +10,8 @@ import {
   SystemRoleError
 } from './roles.models';
 
-// The Roles feature's only data access. Provided on the feature's parent route.
+// The Roles feature's only data access. Provided on the admin route, because
+// PermissionsService and the permission pages list roles too.
 //
 // MOCK: an in-memory store with simulated latency. Moving to HTTP changes only this file. It is NOT
 // an API contract; see 14-roles.md. The backend must enforce every rule here itself.

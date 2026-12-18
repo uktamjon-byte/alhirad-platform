@@ -1,15 +1,4 @@
-import {
-  Component,
-  ElementRef,
-  Injector,
-  afterNextRender,
-  computed,
-  effect,
-  inject,
-  signal,
-  untracked,
-  viewChild
-} from '@angular/core';
+import { Component, ElementRef, Injector, afterNextRender, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -19,6 +8,7 @@ import { map } from 'rxjs';
 
 import { formatNumber, pluralKey } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
+import { Access } from '../../../../access/access';
 import { AdminPageHeader } from '../../../../admin-page-header/admin-page-header';
 import { ConfirmDialog } from '../../../../../shared/ui/confirm-dialog/confirm-dialog';
 import { EmptyState } from '../../../../../shared/ui/empty-state/empty-state';
@@ -55,6 +45,7 @@ import { LibraryService } from '../../data/library.service';
   }
 })
 export class LibraryPage {
+  protected readonly access = inject(Access);
   private readonly library = inject(LibraryService);
   private readonly preferences = inject(Preferences);
   private readonly route = inject(ActivatedRoute);
@@ -215,7 +206,7 @@ export class LibraryPage {
   }
 
   protected onDragEnter(event: DragEvent): void {
-    if (carriesFiles(event)) {
+    if (carriesFiles(event) && this.access.can('library:upload')) {
       event.preventDefault();
       this.dragDepth++;
       this.dragging.set(true);
@@ -223,7 +214,7 @@ export class LibraryPage {
   }
 
   protected onDragOver(event: DragEvent): void {
-    if (carriesFiles(event)) {
+    if (carriesFiles(event) && this.access.can('library:upload')) {
       event.preventDefault();
       event.dataTransfer!.dropEffect = 'copy';
     }
@@ -239,7 +230,7 @@ export class LibraryPage {
   }
 
   protected onDrop(event: DragEvent): void {
-    if (carriesFiles(event)) {
+    if (carriesFiles(event) && this.access.can('library:upload')) {
       event.preventDefault();
       this.dragDepth = 0;
       this.dragging.set(false);

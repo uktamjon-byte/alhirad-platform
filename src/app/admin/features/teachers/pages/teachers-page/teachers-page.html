@@ -1,8 +1,10 @@
 <app-admin-page-header [title]="'admin.nav.teachers' | transloco">
   <div class="d-flex flex-wrap align-items-start gap-2">
-    <a class="btn btn-primary" routerLink="/users/teachers/new">
-      <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.addTeacher' | transloco }}
-    </a>
+    @if (access.can('teachers:create')) {
+      <a class="btn btn-primary" routerLink="/users/teachers/new">
+        <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.addTeacher' | transloco }}
+      </a>
+    }
   </div>
 </app-admin-page-header>
 
@@ -60,9 +62,11 @@
           [title]="'teachers.states.emptyTitle'"
           [message]="'teachers.states.emptyMessage'"
         >
-          <a class="btn btn-primary" routerLink="/users/teachers/new">
-            <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.addTeacher' | transloco }}
-          </a>
+          @if (access.can('teachers:create')) {
+            <a class="btn btn-primary" routerLink="/users/teachers/new">
+              <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.addTeacher' | transloco }}
+            </a>
+          }
         </app-empty-state>
       }
     } @else {

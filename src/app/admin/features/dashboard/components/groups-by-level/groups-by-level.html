@@ -38,9 +38,11 @@
           [title]="'dashboard.levels.emptyTitle'"
           [message]="'dashboard.levels.emptyMessage'"
         >
-          <a class="btn btn-primary" routerLink="/groups/new">
-            <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createGroup' | transloco }}
-          </a>
+          @if (access.can('groups:create')) {
+            <a class="btn btn-primary" routerLink="/groups/new">
+              <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createGroup' | transloco }}
+            </a>
+          }
         </app-empty-state>
       } @else {
         <ul class="list-group list-group-flush" [class.opacity-50]="refreshing()">

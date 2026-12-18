@@ -1,12 +1,16 @@
 <app-admin-page-header [title]="student()?.name ?? ('students.crumbs.student' | transloco)">
   @if (student(); as current) {
     <div class="d-flex flex-wrap align-items-start gap-2">
-      <button type="button" class="btn btn-label-danger" (click)="delete(current)">
-        <i class="ti ti-trash me-1" aria-hidden="true"></i>{{ 'students.actions.delete' | transloco }}
-      </button>
-      <a class="btn btn-primary" [routerLink]="['/users/students', current.id, 'edit']">
-        <i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ 'students.actions.edit' | transloco }}
-      </a>
+      @if (access.can('students:delete')) {
+        <button type="button" class="btn btn-label-danger" (click)="delete(current)">
+          <i class="ti ti-trash me-1" aria-hidden="true"></i>{{ 'students.actions.delete' | transloco }}
+        </button>
+      }
+      @if (access.can('students:edit')) {
+        <a class="btn btn-primary" [routerLink]="['/users/students', current.id, 'edit']">
+          <i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ 'students.actions.edit' | transloco }}
+        </a>
+      }
     </div>
   }
 </app-admin-page-header>
@@ -123,16 +127,18 @@
                 [title]="'students.view.noGroupsTitle'"
                 [message]="'students.view.noGroupsMessage'"
               >
-                <a class="btn btn-label-primary" [routerLink]="['/users/students', current.id, 'edit']">
-                  <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'students.form.addGroups' | transloco }}
-                </a>
+                @if (access.can('students:edit')) {
+                  <a class="btn btn-label-primary" [routerLink]="['/users/students', current.id, 'edit']">
+                    <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'students.form.addGroups' | transloco }}
+                  </a>
+                }
               </app-empty-state>
             } @else {
               <div class="card-body">
                 <ul class="student-groups list-unstyled mb-0">
                   @for (group of current.groups; track group.id) {
                     <li class="student-group">
-                      <a class="student-group-name fw-medium text-body-emphasis" [routerLink]="['/groups', group.id]">{{ group.name }}</a>
+                      @if (access.can('groups:view')) {<a class="student-group-name fw-medium text-body-emphasis" [routerLink]="['/groups', group.id]">{{ group.name }}</a>} @else {<span class="student-group-name fw-medium text-body-emphasis">{{ group.name }}</span>}
                       <div class="d-flex flex-wrap align-items-center gap-2 small">
                         <span class="badge bg-label-primary">{{ group.level.code }}</span>
                         <span class="text-body-secondary">{{ group.level.name }}</span>

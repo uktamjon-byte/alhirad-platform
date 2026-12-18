@@ -40,18 +40,21 @@ src/
     app.routes.ts     — one lazy route to core/foundation.routes.ts
     app.config.ts     — zoneless, router, Preferences initializer, PageTitleStrategy
     core/             — the shared foundation: used by every interface, never interface-specific
-      foundation.routes.ts — shared parent route: i18n providers, language resolver, title sync, Not Found
+      foundation.routes.ts — shared parent route: i18n providers, language resolver, title sync, Access Denied, Not Found
       i18n/           — languages, Transloco setup, language resolver and sync, translation files
       preferences/    — theme and language, and where they are saved
       page-title/     — title strategy (root) and title translation (shared route)
       not-found/      — the shared Not Found page
+      access-denied/  — the shared Access Denied page
     shared/
-      ui/logo/        — the logo mark, used by admin and Not Found
+      ui/logo/        — the logo mark, used by admin, Not Found, and Access Denied
       ui/confirm-dialog/, ui/toasts/, ui/empty-state/, ui/form-field/
                       — application-wide UI pieces, presentation only (01-design-system.md, Part B)
     admin/            — the admin interface: admin.routes.ts and the admin-* shell (layout,
                         sidebar, topbar, page header, greeting, placeholder page, navigation,
                         mock data)
+      access/         — the catalogue of controllable pages and actions, PermissionsService,
+                        and Access with its requireAccess() guard
       features/       — admin business features, such as library/
   main.ts
   styles.scss         — global style entry point
@@ -68,7 +71,7 @@ There is no backend in this repository. The admin panel is a pure Angular SPA; A
 ## Storage model, authentication, and access control
 
 - **Authentication:** `product-overview.md` §A confirms email/password + JWT, two login tabs (staff vs. student), and an email-activation gate for staff accounts. Nothing about **how** the JWT is stored client-side (memory, `localStorage`, cookie), refreshed, or attached to requests has been decided — do not implement a specific approach without raising it first.
-- **Access control:** Confirmed roles are Admin, Main admin, Administrator, Teacher, Student, with both role-based and permission-based checks expected, backed by server-seeded defaults (`product-overview.md` §B.2). No frontend guard/interceptor/permission-directive pattern exists yet in code.
+- **Access control:** Confirmed roles are Admin, Main admin, Administrator, Teacher, Student, with both role-based and permission-based checks expected, backed by server-seeded defaults (`product-overview.md` §B.2). Permissions are managed in `admin/access/` and `/permissions` ([15-permissions.md](./features/15-permissions.md)), and `Access` applies them to the sidebar and routes, for the mock user's role. Features hide buttons and links with `access.can(target)`. Nothing protects data until the backend checks every request.
 - **Hiding UI is never access control.** Hiding a menu item or action is a convenience; access is decided by authenticated identity and server-provided roles/permissions.
 - **Storage model (database, file storage for the Library, etc.):** not decided anywhere in the available requirements. Do not assume a specific database or file-storage technology.
 
@@ -151,27 +154,28 @@ Decided and implemented 2026-11-12, through [04-application-foundation.md](./fea
 ├─ (future) login         public, on the shared route
 ├─ (future) student       its own prefix, layout, guard, and lazy routes
 ├─ ''                     lazy admin/admin.routes.ts → AdminLayout
-│  ├─ '' → dashboard
+│  ├─ '' → the first page in the menu the user may open, or /no-access
 │  ├─ feature routes      listed first, each claiming its path and everything under it
 │  ├─ placeholders        generated from admin-navigation.ts for unclaimed pages, plus profile
 │  └─ (no '**')
+├─ access-denied, no-access   AccessDeniedPage, outside every layout
 └─ '**'                   NotFoundPage, outside every layout
 ```
 
 - **Each interface is its own lazy chunk** under the shared route, so the login page won't download admin code, and the admin chunk carries `ng-bootstrap` and CDK.
 - **Setup never runs in guards.** Preferences restore in the app initializer and the language in a resolver, which runs only after every guard passes. Guards decide access only, with one exception: a feature's `canDeactivate` may ask "Discard changes?" before leaving a dirty form (decided 2026-12-02).
 - **Not Found** catches what no interface matched. Its link goes to `/`, where the app decides each user's landing page, so it needs no knowledge of roles. An interface that wants Not Found inside its own layout can add its own `'**'` child reusing `NotFoundPage`, once its guard exists.
-- **Not Found and Access Denied stay separate.** A missing route is Not Found. A permission guard must redirect to an explicit Access Denied state, never fall through to `'**'`, which would report a forbidden page as missing.
+- **Not Found and Access Denied stay separate.** A missing route is Not Found. A permission guard must redirect to an explicit Access Denied state, never fall through to `'**'`, which would report a forbidden page as missing. `admin.routes.ts` adds the page guard to every admin page by matching its route to the catalogue, and fails at startup if a page isn't in it. Form routes add `requireAccess()` for their action in the feature's own routes.
 - **Page titles:** routes set a translation key in Angular's `title`. `PageTitleStrategy` (root) records the key, and `provideTranslatedTitle()` (shared route) sets `<Page> · alhirad AI`, again on language change. Pages without a title show `alhirad AI`.
 - **Placeholders to features:** add a feature to `featureRoutes` in `admin.routes.ts`, and no placeholder is generated for its pages. When none remain, delete `placeholderRoute`, `AdminPlaceholderPage`, and `admin-shell.mock.ts`, and `admin-navigation.ts` describes only the menu.
 - **Breadcrumbs** come from the page's own route `data.breadcrumb`, read by `AdminPageHeader` through `ActivatedRoute`. Angular doesn't pass `data` down to children with a non-empty path, so nested feature routes set it on each leaf. Detail pages such as a student's name will need a resolved last crumb, built with the first detail page.
 - **Theme flash:** the initializer applies the saved theme before any lazy chunk loads (measured at 42 ms), but after the first paint (32 ms), so a dark-mode reload can show the light background for a frame. Only an inline script in `index.html` removes that. It's deferred: it duplicates the storage key outside `Preferences`, needs a hash or nonce under a Content-Security-Policy (the builder's experimental `security.autoCsp` can hash it), and can only ever read the device's value, not an account's.
 
-**Future authentication and authorization** (architecture only; nothing is implemented):
+**Future authentication and authorization** (architecture only; permission guards and sidebar filtering exist, against the mock):
 
-- A public `login` route on the shared route, and a guard on each interface's parent route. Role-based landing replaces the `'' → dashboard` redirect with a redirect function.
-- A root session service in `core/auth/`, an interceptor that sends 401 to login and 403 to Access Denied, and permission guards on feature routes.
-- Sidebar filtering is a pure function over `navigation`, whose types become readonly at the same time. Permission metadata goes on `NavLink` and `NavChild`. Permission and role names come from the backend contract only.
+- A public `login` route on the shared route, and a guard on each interface's parent route. The `/` redirect already picks a page by permission; landing by role, such as students on their own interface, is still to come.
+- A root session service in `core/auth/`, and an interceptor that sends 401 to login and 403 to Access Denied. `PermissionsService.deniedTargets` then reads the session instead of the mock user's role, and access loads before the first guard.
+- `menuWith()` in `admin-navigation.ts` adds the links created with permissions and leaves out the ones the user can't open. Links match their catalogue entry by route. Permission and role names come from the backend contract only.
 
 ## Open architectural questions (do not resolve silently)
 

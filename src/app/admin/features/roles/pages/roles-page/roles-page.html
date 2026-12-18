@@ -1,8 +1,10 @@
 <app-admin-page-header [title]="'admin.nav.roles' | transloco">
   <div class="d-flex flex-wrap align-items-start gap-2">
-    <button type="button" class="btn btn-primary" (click)="openDialog()">
-      <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createRole' | transloco }}
-    </button>
+    @if (access.can('roles:create')) {
+      <button type="button" class="btn btn-primary" (click)="openDialog()">
+        <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createRole' | transloco }}
+      </button>
+    }
   </div>
 </app-admin-page-header>
 
@@ -49,9 +51,11 @@
         [title]="state().type === 'custom' ? 'rolesPage.states.noCustomTitle' : 'rolesPage.states.emptyTitle'"
         [message]="'rolesPage.states.emptyMessage'"
       >
-        <button type="button" class="btn btn-primary" (click)="openDialog()">
-          <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createRole' | transloco }}
-        </button>
+        @if (access.can('roles:create')) {
+          <button type="button" class="btn btn-primary" (click)="openDialog()">
+            <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createRole' | transloco }}
+          </button>
+        }
       </app-empty-state>
     } @else {
       <app-empty-state

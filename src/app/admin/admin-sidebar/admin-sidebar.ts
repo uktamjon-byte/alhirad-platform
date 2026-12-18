@@ -11,7 +11,8 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { filter } from 'rxjs';
 
 import { Logo } from '../../shared/ui/logo/logo';
-import { NavGroup, NavItem, navigation } from '../admin-navigation';
+import { Access } from '../access/access';
+import { NavGroup } from '../admin-navigation';
 
 const activeMatch: IsActiveMatchOptions = {
   paths: 'subset',
@@ -40,14 +41,14 @@ export class AdminSidebar {
   readonly closeRequest = output<void>();
   readonly navigated = output<void>();
 
-  protected readonly sections = navigation;
+  protected readonly sections = inject(Access).menu;
   protected readonly activeGroup = computed(() => {
     this.navigationEnd();
-    return navigation
+    return this.sections()
       .flatMap((section) => section.items)
-      .find((item) =>
-        item.children?.some((child) => this.router.isActive(child.route, activeMatch))
-      )?.label;
+      .find((item): item is NavGroup =>
+        !!item.children?.some((child) => this.router.isActive(child.route, activeMatch))
+      )?.id;
   });
 
   constructor() {
@@ -59,15 +60,15 @@ export class AdminSidebar {
     });
   }
 
-  protected isOpen(item: NavItem): boolean {
-    return this.openGroups().has(item.label);
+  protected isOpen(group: NavGroup): boolean {
+    return this.openGroups().has(group.id);
   }
 
   protected toggleGroup(group: NavGroup): void {
     this.openGroups.update((open) => {
       const next = new Set(open);
-      if (!next.delete(group.label)) {
-        next.add(group.label);
+      if (!next.delete(group.id)) {
+        next.add(group.id);
       }
       return next;
     });

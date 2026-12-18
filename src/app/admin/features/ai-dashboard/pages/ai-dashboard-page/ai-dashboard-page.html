@@ -57,26 +57,31 @@
                   </div>
                 </div>
                 <div class="flex-shrink-0">
-                  <label class="form-label small d-flex align-items-center gap-2" [for]="'ai-default-' + feature.key">
-                    {{ 'aiDashboard.defaults.label' | transloco }}
-                    @if (busy) {
-                      <span class="spinner-border spinner-border-sm text-primary" role="status">
-                        <span class="visually-hidden">{{ 'aiDashboard.defaults.saving' | transloco }}</span>
-                      </span>
-                    }
-                  </label>
-                  <select
-                    #modelSelect
-                    class="form-select"
-                    [id]="'ai-default-' + feature.key"
-                    [attr.aria-label]="feature.selectLabel | transloco"
-                    [disabled]="busy"
-                    (change)="changeDefault(feature, modelSelect)"
-                  >
-                    @for (model of models(); track model.id) {
-                      <option [value]="model.id" [selected]="model.id === feature.defaultModelId">{{ model.name }}</option>
-                    }
-                  </select>
+                  @if (!access.can('aiDashboard:changeDefaults')) {
+                    <div class="small text-body-secondary">{{ 'aiDashboard.defaults.label' | transloco }}</div>
+                    <div class="fw-medium">{{ modelName(feature.defaultModelId) }}</div>
+                  } @else {
+                    <label class="form-label small d-flex align-items-center gap-2" [for]="'ai-default-' + feature.key">
+                      {{ 'aiDashboard.defaults.label' | transloco }}
+                      @if (busy) {
+                        <span class="spinner-border spinner-border-sm text-primary" role="status">
+                          <span class="visually-hidden">{{ 'aiDashboard.defaults.saving' | transloco }}</span>
+                        </span>
+                      }
+                    </label>
+                    <select
+                      #modelSelect
+                      class="form-select"
+                      [id]="'ai-default-' + feature.key"
+                      [attr.aria-label]="feature.selectLabel | transloco"
+                      [disabled]="busy"
+                      (change)="changeDefault(feature, modelSelect)"
+                    >
+                      @for (model of models(); track model.id) {
+                        <option [value]="model.id" [selected]="model.id === feature.defaultModelId">{{ model.name }}</option>
+                      }
+                    </select>
+                  }
                 </div>
               </div>
             </li>

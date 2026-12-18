@@ -14,7 +14,7 @@ The problem it solves: give a learning center a single system to manage staff an
 
 - Ship a working **admin panel** covering all functional areas marked Confirmed or Partially defined in `product-overview.md`.
 - Use a **Vuexy-inspired design system** (Bootstrap 5 based, not copied — see [ui-context.md](./ui-context.md)) so the UI has a consistent, professional admin-dashboard look.
-- Build the frontend with **role/permission-aware UI patterns** from the start, even though the permissions *editing* UI itself is future work.
+- Build the frontend with **role/permission-aware UI patterns** from the start.
 - Structure the codebase so the **future student interface** can be added later without rearchitecting (see [architecture.md](./architecture.md) §"Forward-compatibility constraints").
 
 ## Core user flows (current phase)
@@ -33,7 +33,7 @@ The problem it solves: give a learning center a single system to manage staff an
 |---|---|---|
 | Authorization & Authentication | Partially defined | `product-overview.md` §A |
 | Dashboard | Partially defined (widgets decided 2026-12-14; role matrix TODO) | §B.1 |
-| Roles & Permissions | Confirmed (roles management, enforcement) / Future (permissions editing UI) | §B.2 |
+| Roles & Permissions | Confirmed (roles and permissions management, enforcement) | §B.2 |
 | User Management (Users/Agents, Teachers, Students) | Confirmed | §B.3 |
 | Library | Confirmed | §B.4 |
 | Themes | Confirmed (workflow details TODO) | §B.5 |

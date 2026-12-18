@@ -1,15 +1,4 @@
-import {
-  Component,
-  ElementRef,
-  Injector,
-  afterNextRender,
-  computed,
-  effect,
-  inject,
-  signal,
-  untracked,
-  viewChild
-} from '@angular/core';
+import { Component, ElementRef, Injector, afterNextRender, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -21,6 +10,7 @@ import { Preferences } from '../../../../../core/preferences/preferences';
 import { ConfirmDialog } from '../../../../../shared/ui/confirm-dialog/confirm-dialog';
 import { EmptyState } from '../../../../../shared/ui/empty-state/empty-state';
 import { Toasts } from '../../../../../shared/ui/toasts/toasts';
+import { Access } from '../../../../access/access';
 import { AdminPageHeader } from '../../../../admin-page-header/admin-page-header';
 import { GroupsTable } from '../../components/groups-table/groups-table';
 import { GroupsToolbar } from '../../components/groups-toolbar/groups-toolbar';
@@ -43,6 +33,7 @@ import { GroupsService } from '../../data/groups.service';
   host: { class: 'd-block' }
 })
 export class GroupsPage {
+  protected readonly access = inject(Access);
   private readonly groups = inject(GroupsService);
   private readonly preferences = inject(Preferences);
   private readonly route = inject(ActivatedRoute);

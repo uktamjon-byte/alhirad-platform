@@ -1,15 +1,4 @@
-import {
-  Component,
-  ElementRef,
-  Injector,
-  afterNextRender,
-  computed,
-  effect,
-  inject,
-  signal,
-  untracked,
-  viewChild
-} from '@angular/core';
+import { Component, ElementRef, Injector, afterNextRender, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -21,6 +10,7 @@ import { Preferences } from '../../../../../core/preferences/preferences';
 import { ConfirmDialog } from '../../../../../shared/ui/confirm-dialog/confirm-dialog';
 import { EmptyState } from '../../../../../shared/ui/empty-state/empty-state';
 import { Toasts } from '../../../../../shared/ui/toasts/toasts';
+import { Access } from '../../../../access/access';
 import { AdminPageHeader } from '../../../../admin-page-header/admin-page-header';
 import { TeachersTable } from '../../components/teachers-table/teachers-table';
 import { TeachersToolbar } from '../../components/teachers-toolbar/teachers-toolbar';
@@ -43,6 +33,7 @@ import { TeachersService } from '../../data/teachers.service';
   host: { class: 'd-block' }
 })
 export class TeachersPage {
+  protected readonly access = inject(Access);
   private readonly teachers = inject(TeachersService);
   private readonly preferences = inject(Preferences);
   private readonly route = inject(ActivatedRoute);

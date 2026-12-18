@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 
+import { requireAccess } from '../../access/access';
 import { Crumb } from '../../admin-navigation';
 import { ThemesService } from './data/themes.service';
 import { unsavedChangesGuard } from '../../../shared/guards/unsaved-changes.guard';
@@ -30,6 +31,7 @@ export const themesRoutes: Routes = [
         component: ThemeFormPage,
         title: 'admin.actions.createTheme',
         data: { breadcrumb: crumbs('themes.crumbs.create') },
+        canActivate: [requireAccess('themes:create')],
         canDeactivate: [unsavedChangesGuard]
       },
       {
@@ -43,6 +45,7 @@ export const themesRoutes: Routes = [
         component: ThemeFormPage,
         title: 'themes.form.editTitle',
         data: { breadcrumb: crumbs('themes.crumbs.edit') },
+        canActivate: [requireAccess('themes:edit')],
         canDeactivate: [unsavedChangesGuard]
       }
     ]

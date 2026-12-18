@@ -3,6 +3,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 
 import { formatDate, formatDateTime, formatFileSize } from '../../../../../core/i18n/intl-format';
 import { Preferences } from '../../../../../core/preferences/preferences';
+import { Access } from '../../../../access/access';
 import { categoryLabel } from '../../data/library-options';
 import { Material } from '../../data/library.models';
 import { FormatTile } from '../format-tile/format-tile';
@@ -15,6 +16,7 @@ import { MaterialActionEvent, MaterialActions } from '../material-actions/materi
   styleUrl: './library-grid.scss'
 })
 export class LibraryGrid {
+  protected readonly access = inject(Access);
   private readonly preferences = inject(Preferences);
 
   readonly items = input.required<readonly Material[]>();

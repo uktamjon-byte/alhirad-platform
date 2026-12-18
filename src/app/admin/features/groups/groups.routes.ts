@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 
+import { requireAccess } from '../../access/access';
 import { Crumb } from '../../admin-navigation';
 import { unsavedChangesGuard } from '../../../shared/guards/unsaved-changes.guard';
 import { GroupsService } from './data/groups.service';
@@ -30,6 +31,7 @@ export const groupsRoutes: Routes = [
         component: GroupFormPage,
         title: 'admin.actions.createGroup',
         data: { breadcrumb: crumbs('groups.crumbs.create') },
+        canActivate: [requireAccess('groups:create')],
         canDeactivate: [unsavedChangesGuard]
       },
       {
@@ -43,6 +45,7 @@ export const groupsRoutes: Routes = [
         component: GroupFormPage,
         title: 'groups.form.editTitle',
         data: { breadcrumb: crumbs('groups.crumbs.edit') },
+        canActivate: [requireAccess('groups:edit')],
         canDeactivate: [unsavedChangesGuard]
       }
     ]

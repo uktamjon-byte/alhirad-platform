@@ -16,6 +16,7 @@ import { avatarTone, initials } from '../../../../../shared/ui/avatar/avatar';
 import { ConfirmDialog } from '../../../../../shared/ui/confirm-dialog/confirm-dialog';
 import { EmptyState } from '../../../../../shared/ui/empty-state/empty-state';
 import { Toasts } from '../../../../../shared/ui/toasts/toasts';
+import { Access } from '../../../../access/access';
 import { AdminPageHeader } from '../../../../admin-page-header/admin-page-header';
 import { confirmTeacherDelete } from '../../data/confirm-teacher-delete';
 import { Teacher, TeacherGroup, TeacherNotFoundError, maxScore } from '../../data/teachers.models';
@@ -36,6 +37,7 @@ type LoadState = 'loading' | 'ready' | 'notFound' | 'failed';
   host: { class: 'd-block' }
 })
 export class TeacherProfilePage {
+  protected readonly access = inject(Access);
   private readonly teachers = inject(TeachersService);
   private readonly preferences = inject(Preferences);
   private readonly router = inject(Router);

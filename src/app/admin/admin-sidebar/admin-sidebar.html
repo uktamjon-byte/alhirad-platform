@@ -1,6 +1,6 @@
 <div class="sidebar" [class.sidebar-rail]="rail()">
   <div class="sidebar-header">
-    <a id="sidebar-brand" class="sidebar-brand" routerLink="/dashboard" (click)="navigated.emit()">
+    <a id="sidebar-brand" class="sidebar-brand" routerLink="/" (click)="navigated.emit()">
       <app-logo />
       <span class="sidebar-brand-name">alhirad AI</span>
     </a>
@@ -32,18 +32,18 @@
   </div>
 
   <nav class="sidebar-nav" [attr.aria-label]="'admin.shell.mainNavigation' | transloco">
-    @for (section of sections; track $index) {
+    @for (section of sections(); track section.id) {
       @if (section.label) {
         <p class="sidebar-section">{{ section.label | transloco }}</p>
       }
       <ul class="sidebar-list">
-        @for (item of section.items; track item.label) {
+        @for (item of section.items; track item.route ?? item.id) {
           <li>
             @if (item.children) {
               <button
                 type="button"
                 class="sidebar-link"
-                [class.sidebar-link-parent-active]="activeGroup() === item.label"
+                [class.sidebar-link-parent-active]="activeGroup() === item.id"
                 [attr.aria-expanded]="isOpen(item)"
                 (click)="toggleGroup(item)"
               >
@@ -68,7 +68,7 @@
                           (click)="navigated.emit()"
                         >
                           <span class="sidebar-bullet" aria-hidden="true"></span>
-                          <span class="sidebar-label">{{ child.label | transloco }}</span>
+                          <span class="sidebar-label">{{ child.text ?? (child.label | transloco) }}</span>
                         </a>
                       </li>
                     }
@@ -84,7 +84,7 @@
                 (click)="navigated.emit()"
               >
                 <i [class]="'ti sidebar-icon ' + item.icon" aria-hidden="true"></i>
-                <span class="sidebar-label">{{ item.label | transloco }}</span>
+                <span class="sidebar-label">{{ item.text ?? (item.label | transloco) }}</span>
               </a>
             }
           </li>

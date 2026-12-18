@@ -16,9 +16,11 @@
       <th class="d-none d-lg-table-cell">{{ 'rolesPage.fields.description' | transloco }}</th>
       <th class="d-none d-md-table-cell text-end">{{ 'rolesPage.fields.users' | transloco }}</th>
       <th class="d-none d-xl-table-cell">{{ 'rolesPage.fields.updated' | transloco }}</th>
-      <th class="table-actions">
-        <span class="visually-hidden">{{ 'rolesPage.columns.actions' | transloco }}</span>
-      </th>
+      @if (showActions()) {
+        <th class="table-actions">
+          <span class="visually-hidden">{{ 'rolesPage.columns.actions' | transloco }}</span>
+        </th>
+      }
     </tr>
   </ng-template>
 
@@ -46,11 +48,25 @@
       </td>
       <td class="d-none d-md-table-cell text-end text-tabular">{{ number(role.userCount) }}</td>
       <td class="d-none d-xl-table-cell text-nowrap" [attr.title]="dateTime(role)">{{ date(role) }}</td>
-      <td class="table-actions">
-        @if (!role.systemKey) {
-          <app-role-actions [name]="row.name" (action)="action.emit({ role, action: $event })" />
-        }
-      </td>
+      @if (showActions()) {
+        <td class="table-actions">
+          <!-- Three icons, an exception to the two-icon rule (01-design-system.md, B8). -->
+          @if (canEditPermissions(role)) {
+            <a
+              class="btn btn-icon btn-icon-sm"
+              [routerLink]="['/roles', role.id, 'permissions']"
+              [attr.aria-label]="'rolesPage.actions.editPermissionsFor' | transloco: { name: row.name }"
+              [ngbTooltip]="'rolesPage.permissions.edit' | transloco"
+              container="body"
+            >
+              <i class="ti ti-key" aria-hidden="true"></i>
+            </a>
+          }
+          @if (!role.systemKey) {
+            <app-role-actions [name]="row.name" (action)="action.emit({ role, action: $event })" />
+          }
+        </td>
+      }
     </tr>
   </ng-template>
 </p-table>

@@ -4,14 +4,16 @@
       <article class="h-100 d-flex flex-column gap-3 p-3 border rounded">
         <div class="d-flex align-items-start justify-content-between gap-2">
           <app-format-tile [family]="material.family" size="lg" />
-          <app-material-actions
-            [material]="material"
-            (action)="action.emit({ material, action: $event })"
-          />
+          @if (access.can('library:download') || access.can('library:edit') || access.can('library:delete')) {
+            <app-material-actions
+              [material]="material"
+              (action)="action.emit({ material, action: $event })"
+            />
+          }
         </div>
         <div class="flex-grow-1">
           <h2 class="material-title h6 mb-1" [attr.title]="material.title">
-            @if (material.hasFile) {
+            @if (material.hasFile && access.can('library:download')) {
               <button
                 type="button"
                 class="btn btn-link p-0 fw-medium text-start text-decoration-none"

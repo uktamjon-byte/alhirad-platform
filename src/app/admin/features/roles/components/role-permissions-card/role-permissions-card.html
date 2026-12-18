@@ -1,0 +1,58 @@
+<section class="card-body" aria-labelledby="role-permissions-title">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h2 id="role-permissions-title" class="h5 mb-0">
+      {{ 'admin.nav.permissions' | transloco }}
+      @if (view(); as current) {
+        @if (!current.allLocked) {
+          <span class="text-body-secondary fw-normal fs-6 ms-1 text-tabular">
+            {{ 'rolesPage.permissions.count' | transloco: { count: current.count, total: current.total } }}
+          </span>
+        }
+      }
+    </h2>
+    @if (view(); as current) {
+      @if (!current.allLocked) {
+        @if (access.can('permissions:assign')) {
+          <a class="btn btn-label-primary" [routerLink]="['/roles', roleId(), 'permissions']">
+            <i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ 'rolesPage.permissions.edit' | transloco }}
+          </a>
+        }
+      }
+    }
+  </div>
+
+  @if (failed()) {
+    <app-empty-state
+      variant="error"
+      [title]="'permissions.states.errorTitle'"
+      [message]="'permissions.states.errorMessage'"
+    >
+      <button type="button" class="btn btn-label-secondary" (click)="load()">
+        <i class="ti ti-refresh me-1" aria-hidden="true"></i>{{ 'common.tryAgain' | transloco }}
+      </button>
+    </app-empty-state>
+  } @else if (view(); as current) {
+    @if (current.allLocked) {
+      <p class="text-body-secondary mb-0">{{ 'rolesPage.permissions.allLocked' | transloco }}</p>
+    } @else if (current.modules.length > 0) {
+      <ul class="list-unstyled row gx-4 gy-2 mb-0">
+        @for (group of current.modules; track group.module.id) {
+          <li class="col-sm-6 col-xl-4 d-flex justify-content-between gap-3">
+            <span>{{ group.module.label | transloco }}</span>
+            <span class="text-body-secondary text-nowrap text-tabular">
+              {{ 'rolesPage.permissions.count' | transloco: { count: group.count, total: group.total } }}
+            </span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="text-body-secondary mb-0">{{ 'rolesPage.permissions.none' | transloco }}</p>
+    }
+  } @else {
+    <div class="d-flex justify-content-center py-4" aria-busy="true">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+      </div>
+    </div>
+  }
+</section>

@@ -23,14 +23,14 @@ Give every interface (admin now; authentication and student later) one shared fo
 ## Out of scope
 
 - Login, the student interface, guards, sessions, and permissions.
-- A 403 Access Denied page. It will be a separate page, sharing only presentation with Not Found.
+- A 403 Access Denied page. Built later, with [15-permissions.md](./15-permissions.md), as a separate page that shares only presentation with Not Found.
 - An inline theme script in `index.html`. See [architecture.md](../architecture.md#routing-and-interfaces).
 - Data-driven breadcrumbs and readonly navigation types, which come with detail pages and permission filtering.
 
 ## Acceptance criteria
 
 - Every existing admin URL, including deep links such as `/users/agents`, renders as before inside the admin layout.
-- `/`, and only `/`, redirects to `/dashboard`. Unknown URLs, including `/users`, show Not Found without the admin layout, in the saved language and theme.
+- `/`, and only `/`, redirects to `/dashboard` (since [15-permissions.md](./15-permissions.md), to the first page in the menu the user may open). Unknown URLs, including `/users`, show Not Found without the admin layout, in the saved language and theme.
 - Saved dark mode and language apply on reload, and switching language updates all text and the tab title.
 - The tab title follows the format above on every route, including Not Found.
 - A failed language download still renders the app, in English.

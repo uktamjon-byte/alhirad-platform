@@ -1,0 +1,86 @@
+<app-admin-page-header [title]="'admin.nav.permissions' | transloco">
+  <div class="d-flex flex-wrap align-items-start gap-2">
+    @if (access.can('permissions:create')) {
+      <a class="btn btn-primary" routerLink="/permissions/new">
+        <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createPermission' | transloco }}
+      </a>
+    }
+  </div>
+</app-admin-page-header>
+
+<section #results class="card" tabindex="-1" [attr.aria-label]="'admin.nav.permissions' | transloco">
+  <app-permissions-toolbar class="card-body" [state]="state()" (stateChange)="update($event)" />
+
+  <p class="visually-hidden" aria-live="polite">
+    @if (rows() && !loading() && !failed()) {
+      {{ resultCount().key | transloco: { count: resultCount().count } }}
+    }
+  </p>
+
+  @if (failed()) {
+    <app-empty-state
+      class="border-top"
+      variant="error"
+      [title]="'permissions.states.errorTitle'"
+      [message]="'permissions.states.errorMessage'"
+    >
+      <button type="button" class="btn btn-label-secondary" [disabled]="loading()" (click)="load()">
+        @if (loading()) {
+          <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+        } @else {
+          <i class="ti ti-refresh me-1" aria-hidden="true"></i>
+        }
+        {{ 'common.tryAgain' | transloco }}
+      </button>
+    </app-empty-state>
+  } @else if (rows(); as list) {
+    @if (list.length > 0) {
+      <div [class.opacity-50]="loading()" [attr.aria-busy]="loading()">
+        <app-permissions-table [items]="pageRows()" (delete)="delete($event)" />
+      </div>
+      <p-paginator
+        [first]="(state().page - 1) * state().pageSize"
+        [rows]="state().pageSize"
+        [totalRecords]="list.length"
+        [rowsPerPageOptions]="pageSizes"
+        [templateLeft]="rangeText"
+        (onPageChange)="onPageChange($event)"
+      />
+      <ng-template #rangeText>
+        <span class="text-body-secondary text-tabular">
+          {{ 'common.pagination.range' | transloco: range() }}
+        </span>
+      </ng-template>
+    } @else if (items()?.length === 0) {
+      <app-empty-state
+        class="border-top"
+        icon="ti-key"
+        [title]="'permissions.states.emptyTitle'"
+        [message]="'permissions.states.emptyMessage'"
+      >
+        @if (access.can('permissions:create')) {
+          <a class="btn btn-primary" routerLink="/permissions/new">
+            <i class="ti ti-plus me-1" aria-hidden="true"></i>{{ 'admin.actions.createPermission' | transloco }}
+          </a>
+        }
+      </app-empty-state>
+    } @else {
+      <app-empty-state
+        class="border-top"
+        icon="ti-search"
+        [title]="'permissions.states.noResultsTitle'"
+        [message]="'permissions.states.noResultsMessage'"
+      >
+        <button type="button" class="btn btn-link" (click)="clearFilters()">
+          {{ 'common.clearFilters' | transloco }}
+        </button>
+      </app-empty-state>
+    }
+  } @else {
+    <div class="d-flex justify-content-center border-top py-5" aria-busy="true">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">{{ 'common.loading' | transloco }}</span>
+      </div>
+    </div>
+  }
+</section>

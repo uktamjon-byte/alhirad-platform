@@ -5,6 +5,7 @@ import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
 
 import { languages } from '../../core/i18n/languages';
 import { Preferences } from '../../core/preferences/preferences';
+import { Access } from '../access/access';
 import { AdminGreeting } from '../admin-greeting/admin-greeting';
 import { mockUser } from '../admin-shell.mock';
 
@@ -15,6 +16,7 @@ import { mockUser } from '../admin-shell.mock';
   styleUrl: './admin-topbar.scss'
 })
 export class AdminTopbar {
+  protected readonly access = inject(Access);
   protected readonly preferences = inject(Preferences);
   protected readonly languages = languages;
   protected readonly user = mockUser;
